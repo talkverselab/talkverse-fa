@@ -2,6 +2,8 @@
 
 ## 2026-11-28 세션 닫음(uk: 베트남어·일본어만 남김) — 다시 열면 먼저 `~/talkverse/CHANGES.md`
 
+**11-29 임시 파일 정리(uk 전달 사용자 지시)**: `~/tts_work/fa`(11-07 시험 음성 13MB, 새 판 `~/tts_work/fa_v2` 는 둠)·`ios/Pods`·`.wrangler/`·`__pycache__`·scratchpad 삭제 → 약 13MB(build/·.dart_tool/ 은 이미 없었음). 작은 작업 로그(`data/grok/fix2.log`·`data/scene_batch.log`)는 Grok 기록이라 둠. 11-29 uk 가 fa 60편 음성을 돌림(NOTICES). 다시 빌드할 때 `flutter pub get`·`pod install`.
+
 **돌고 있는 작업: 없음.** 음성·그림·빌드·Grok·Gemini·크롬 모두 이 세션 것은 꺼져 있음(M6 의 9244 크롬은 다른 세션 것).
 
 **지금 상태**

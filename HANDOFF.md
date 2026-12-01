@@ -6,6 +6,8 @@
 
 **12-01 VI_STANDARD 반영(uk 공지, 사용자 지시)**: §1 절벽 구간 화면 이름 R1·R2·R3 → L0A·L0B·L1(`lib/core/cliff.dart` `cliffLabel`, 내부 키 그대로, 70% 밖은 전처럼 EXT 한 덩어리라 L2·L3 없음). 회화는 원래 초보·중급·고급으로만 보여 바꿀 글자 없음. §2 언어감각 S1~S10(`senseName`, id 는 L<n>). §3 무료 S5(앱 rev 4, 서버 rev 3). §4 열람 기록(`lib/usage_log.dart`·`services/usage.dart`·「내 정보」 열람률·결제 화면 한 줄, 목록 `tool/usage_catalog.json` 81개 = 무료 39·유료 42, 다시 내기 `python3 tools/usage_catalog_fa.py`). §5 해당 일 없음(음성은 11-29 uk). §6 메뉴 숨김이라 해당 없음. 회화 낱말이 구간 낱말로 읽히는 비율(글말 글자 그대로 견줌, 어미를 떼지 않아 실제보다 낮음): R1 회화 누적 L0A 13·L0B 23·L1 36·EXT 60%, R2 14·22·38·62, R3 13·22·35·63 — 옮기는 것은 사용자 확정 뒤.
 
+**12-01 절벽구간 분석 아티팩트(uk 공지, 사용자 지시 — 분석만, 앱 구간·키는 그대로)**: https://claude.ai/artifact/RNTV1waDFygCJ7tPX1dj2y . 끝 순위 L0A 49 · L0B 71 · L1 726 · L2 3,820 · L3 5,758 · L4 9,914(전체 누적 54.7/60.0/82.0/92.8/94.6/96.4%). 전체 빈도표(45만 종류)를 다시 내 `data/cliff_2026-11-03/full_all.csv`(로컬, 예전 2,500위 표와 글자까지 같음). 계산 `~/.venvs/fa/bin/python tools/freq/cliff_analysis_fa.py` → 페이지 `tools/freq/cliff_page_fa.py`(둘 다 로컬, 출력 경로는 스크립트 폴더). 독음·뜻은 1,500위까지만 있음.
+
 **돌고 있는 작업: 없음.** 음성·그림·빌드·Grok·Gemini·크롬 모두 이 세션 것은 꺼져 있음(M6 의 9244 크롬은 다른 세션 것).
 
 **지금 상태**

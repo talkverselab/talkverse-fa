@@ -12,6 +12,7 @@ import '../services/learner_prefs.dart';
 import '../services/tts_service.dart';
 import '../widgets/episode_play_pane.dart';
 import '../widgets/spanish_decor.dart';
+import '../services/usage.dart';
 import 'dialogue_card_screen.dart';
 
 /// 회화 홈(주제 목록) → 편 목록 → 편 화면 — 일본어앱 Grok UXUI 시안 02 「만화책 읽기형」을 옮김(2026-11-02).
@@ -222,6 +223,7 @@ class _DialogueScreenState extends State<DialogueScreen> {
   void initState() {
     super.initState();
     DialogueService.instance.setLastOpened(d.id);
+    if (RegExp(r'^r\d_').hasMatch(d.id)) Usage.dialogue(d.id); // 열람 기록 — 맞춤 회화는 빼고, 잠긴 편은 목록에서 막혀 여기 오지 않는다
   }
 
   @override

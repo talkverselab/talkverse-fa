@@ -14,6 +14,7 @@ import '../data/entitlement.dart';
 import '../data/purchase.dart';
 import '../services/ko_reading.dart';
 import '../services/learner_prefs.dart';
+import '../widgets/usage_rate_tile.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -79,6 +80,7 @@ class ProfileScreen extends StatelessWidget {
           _SectionTitle(tr('계정')),
           const SizedBox(height: 8),
           const _AccountSection(),
+          const UsageRateTile(),
           const SizedBox(height: 18),
           // 학습자 프로필(일본어앱 learner_prefs) — 이름 → 회화의 {name} 자리, 성별 → 학습자 목소리(새 회화 구조부터)
           _SectionTitle(tr('학습자')),

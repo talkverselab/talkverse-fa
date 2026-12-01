@@ -13,6 +13,7 @@ import '../widgets/spanish_decor.dart';
 import 'grammar_test_screen.dart';
 import '../core/platform.dart';
 import '../core/l10n.dart';
+import '../services/usage.dart';
 
 /// 문법 강의 자산 — `assets/data/grammar/lessonN.json`
 /// `{lesson, title, subtitle, stages:[{stage,title}],
@@ -131,13 +132,17 @@ class _GrammarHubScreenState extends State<GrammarHubScreen> {
                               : IconButton(
                                   tooltip: tr('테스트'),
                                   icon: const Icon(Icons.quiz, color: AppColors.rojo),
-                                  onPressed: () => Navigator.push(
-                                    context,
-                                    MaterialPageRoute(builder: (_) => GrammarTestScreen(lesson: l)),
-                                  ),
+                                  onPressed: () {
+                                    Usage.grammar(l.number);
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(builder: (_) => GrammarTestScreen(lesson: l)),
+                                    );
+                                  },
                                 ),
                           onTap: () async {
                             if (!await Access.ensure(context, Access.canStep(l.number)) || !context.mounted) return;
+                            Usage.grammar(l.number);
                             Navigator.push(
                               context,
                               MaterialPageRoute(builder: (_) => GrammarLessonScreen(lesson: l)),

@@ -4,6 +4,8 @@
 
 **11-29 임시 파일 정리(uk 전달 사용자 지시)**: `~/tts_work/fa`(11-07 시험 음성 13MB, 새 판 `~/tts_work/fa_v2` 는 둠)·`ios/Pods`·`.wrangler/`·`__pycache__`·scratchpad 삭제 → 약 13MB(build/·.dart_tool/ 은 이미 없었음). 작은 작업 로그(`data/grok/fix2.log`·`data/scene_batch.log`)는 Grok 기록이라 둠. 11-29 uk 가 fa 60편 음성을 돌림(NOTICES). 다시 빌드할 때 `flutter pub get`·`pod install`.
 
+**12-01 VI_STANDARD 반영(uk 공지, 사용자 지시)**: §1 절벽 구간 화면 이름 R1·R2·R3 → L0A·L0B·L1(`lib/core/cliff.dart` `cliffLabel`, 내부 키 그대로, 70% 밖은 전처럼 EXT 한 덩어리라 L2·L3 없음). 회화는 원래 초보·중급·고급으로만 보여 바꿀 글자 없음. §2 언어감각 S1~S10(`senseName`, id 는 L<n>). §3 무료 S5(앱 rev 4, 서버 rev 3). §4 열람 기록(`lib/usage_log.dart`·`services/usage.dart`·「내 정보」 열람률·결제 화면 한 줄, 목록 `tool/usage_catalog.json` 81개 = 무료 39·유료 42, 다시 내기 `python3 tools/usage_catalog_fa.py`). §5 해당 일 없음(음성은 11-29 uk). §6 메뉴 숨김이라 해당 없음. 회화 낱말이 구간 낱말로 읽히는 비율(글말 글자 그대로 견줌, 어미를 떼지 않아 실제보다 낮음): R1 회화 누적 L0A 13·L0B 23·L1 36·EXT 60%, R2 14·22·38·62, R3 13·22·35·63 — 옮기는 것은 사용자 확정 뒤.
+
 **돌고 있는 작업: 없음.** 음성·그림·빌드·Grok·Gemini·크롬 모두 이 세션 것은 꺼져 있음(M6 의 9244 크롬은 다른 세션 것).
 
 **지금 상태**
@@ -11,7 +13,7 @@
 - 빌드: Android APK 27(Zealot) · iOS 2611222355(TestFlight). 단독 iOS 빌드는 멈춤(uk 11-23), 출시는 통합 앱.
 
 **다음 할 일**
-1. 회화 음성 60편(909조각): uk 「fa 지금 시작」 뒤에만(fr → ru → fa). 시간대 무관(사용자 11-23). 명령·주의는 아래 「음성 시작 준비(11-24)」.
+1. 회화 음성 60편: 11-29 uk 가 다 만들어 올림(NOTICES) — 앱에서 소리 확인만 남음.
 2. 심사 빌드 뒤: 문장 카드·말하기·홈 「오늘의 학습」의 옛 L1 40줄 → R1~R3 줄로 교체 + 잠금. 옛 L1 5편은 다시 쓰지 않음(uk 11-24).
 3. 기기·샌드박스 결제 확인(안 함).
 

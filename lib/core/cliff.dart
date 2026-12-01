@@ -6,3 +6,7 @@ const int kWordCap = 1500;
 const double kWordCapPct = 87.3;
 const int kAt80 = 561; // 누적 80% 에 닿는 순위
 const int kUnit = 20; // 한 단원 단어 수
+
+/// 화면 이름: 절벽 구간 R1~R3 → L0A·L0B·L1(사용자 12-01, vi 579c4b4 기준). 내부 키 R1~R3 과 EXT(보충)는 그대로.
+const kCliffNames = {'R1': 'L0A', 'R2': 'L0B', 'R3': 'L1'};
+String cliffLabel(String region) => kCliffNames[region] ?? region;

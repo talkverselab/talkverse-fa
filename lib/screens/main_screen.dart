@@ -412,7 +412,7 @@ class _MenuGrid extends StatelessWidget {
     final sections = <(String, List<_MenuItem>)>[
       // 정규과정 — 언어감각 익히기(헝가리어앱·일본어앱 구조, 2026-11-22, 문장은 Claude 작성)
       (tr('정규과정'), [
-        _MenuItem(label: tr('언어감각 익히기'), sub: 'حس زبان', badge: 'L', color: AppColors.ai,
+        _MenuItem(label: tr('언어감각 익히기'), sub: 'حس زبان', badge: 'S', color: AppColors.ai,
           builder: (_) => const SenseCourseScreen()),
       ]),
       (tr('기초'), [
@@ -440,7 +440,7 @@ class _MenuGrid extends StatelessWidget {
             builder: (_) => const CustomScriptScreen()),
       ]),
       (tr('단어'), [
-        _MenuItem(label: tr('절벽 단어'), sub: 'R1~R3 · 1,500', badge: 'F', color: AppColors.farsi,
+        _MenuItem(label: tr('절벽 단어'), sub: 'L0A~L1 · 1,500', badge: 'F', color: AppColors.farsi,
           builder: (_) => const WordFreqScreen()),
         _MenuItem(label: tr('단어'), sub: 'واژه‌ها', badge: 'W', color: AppColors.oliva,
           builder: (_) => const TopicVocabScreen()),

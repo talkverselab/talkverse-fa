@@ -12,6 +12,7 @@ import 'screens/sync_screen.dart';
 import 'services/achievement_service.dart';
 import 'services/content_sync.dart';
 import 'services/script_sync.dart';
+import 'services/usage.dart';
 import 'services/ko_reading.dart';
 import 'services/learner_prefs.dart';
 
@@ -42,6 +43,7 @@ Future<void> embedInit({bool standalone = false}) async {
   await AchievementService.instance.load();
   // Talkverse ID(선택 로그인) — 기다리지 않는다(오프라인이어도 앱은 바로 뜬다)
   Account.load();
+  Usage.init().ignore(); // 화면 열람 기록(환불 규정의 열람률) — 실패해도 앱에는 영향 없음
   // 스토어 결제 — 통합 앱이면 구매 스트림은 공용 결제가 넘겨준다(Purchase.ownStream = false)
   Purchase.ownStream = standalone;
   // 가격·상품 ID = Talkverse 공통(~/talkverse/PRICING.md, 2026-11-09 확정). 스토어 등록은 사용자(docs/store/STORE_PRODUCTS.md).

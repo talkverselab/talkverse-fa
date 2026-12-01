@@ -5,6 +5,8 @@ import '../core/platform.dart';
 import '../core/theme.dart';
 import '../data/account.dart';
 import '../data/purchase.dart';
+import '../services/access.dart';
+import '../services/usage.dart';
 import '../widgets/legal_links.dart';
 import 'custom_script_screen.dart' show kCustomScriptLive;
 import 'login_screen.dart';
@@ -95,10 +97,10 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   _row(Icons.check_circle, tr('토크버스 커리큘럼 2단계 이상')),
                   _row(Icons.check_circle, tr('회화 2단계 이상(중급·고급) 모든 편')),
                   _row(Icons.check_circle, tr('문법 3스텝부터 끝까지')),
-                  _row(Icons.check_circle, tr('언어감각 익히기 2급부터 끝까지')),
+                  _row(Icons.check_circle, trf('언어감각 익히기 S{0}부터 끝까지', [Access.freeSenseLevels + 1])),
                   if (kCustomScriptLive) _row(Icons.check_circle, tr('맞춤 회화 만들기')),
                   _row(Icons.check_circle, (isIOS ? tr('로그인하면 아이폰·아이패드 어디서나') : tr('로그인하면 안드로이드 기기 어디서나'))),
-                  _row(Icons.check_circle_outline, tr('커리큘럼 1단계·회화 1단계·문자와 발음·단어·문법 1~2스텝·언어감각 1급은 무료'), muted: true),
+                  _row(Icons.check_circle_outline, trf('커리큘럼 1단계·회화 1단계·문자와 발음·단어·문법 1~2스텝·언어감각 S1~S{0} 무료', [Access.freeSenseLevels]), muted: true),
                   const SizedBox(height: 10),
                   Text(tr('페르시아어'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.sumiLight)),
                   const SizedBox(height: 6),
@@ -173,7 +175,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                         : Text(tr('로그인됨 — 구매는 Talkverse 계정에 기록되어 다른 기기에서도 열립니다.'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 12.5, color: AppColors.muted)),
                   ),
                   Text(
-                    (isIOS ? tr('결제는 App Store 에서 처리됩니다. 표시 가격은 스토어 가격을 따르며 세금이 포함될 수 있습니다. 숨은 요금은 없습니다.') : tr('결제는 Google Play 에서 처리됩니다. 표시 가격은 스토어 가격을 따르며 세금이 포함될 수 있습니다. 숨은 요금은 없습니다.')),
+                    '${isIOS ? tr('결제는 App Store 에서 처리됩니다. 표시 가격은 스토어 가격을 따르며 세금이 포함될 수 있습니다. 숨은 요금은 없습니다.') : tr('결제는 Google Play 에서 처리됩니다. 표시 가격은 스토어 가격을 따르며 세금이 포함될 수 있습니다. 숨은 요금은 없습니다.')} ${Usage.storeRefundLine}',
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.4),
                   ),

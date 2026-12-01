@@ -52,7 +52,7 @@ void main() {
     expect(Access.canStep(9), isTrue);
   });
 
-  test('언어감각 1급 열림 · 2급 잠김, 급 번호는 데이터 순서', () {
+  test('언어감각 S5 까지 열림 · S6 잠김(기본·서버 값), 급 번호는 데이터 순서', () {
     svc.cfg = null;
     Access.premiumOverride = false;
     final d = {
@@ -63,10 +63,12 @@ void main() {
     };
     final all = SenseCourse.flat(d);
     expect([for (var i = 0; i < all.length; i++) SenseCourse.levelNo(all, i)], [1, 1, 2]);
-    expect(Access.canSense(1), isTrue);
+    expect(Access.canSense(5), isTrue);
+    expect(Access.canSense(6), isFalse);
+    svc.cfg = {'rev': 2, 'freeSenseLevels': 1, 'stages': [{'n': 1, 'dialogueIds': []}]};
     expect(Access.canSense(2), isFalse);
     Access.premiumOverride = true;
-    expect(Access.canSense(2), isTrue);
+    expect(Access.canSense(6), isTrue);
   });
 
   test('회화: R1 무료 · R2 잠김', () {

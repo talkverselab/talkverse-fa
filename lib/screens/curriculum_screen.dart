@@ -8,6 +8,7 @@ import '../services/access.dart';
 import '../services/curriculum_service.dart';
 import '../services/dialogue_service.dart';
 import '../services/tts_service.dart';
+import '../services/usage.dart';
 import '../widgets/spanish_decor.dart';
 
 /// 회화 한 줄을 기기 TTS 로 읽고 끝날 때까지 기다린다(녹음 없음 — 11-22 전 언어 지시). 끝 신호가 안 오면 글 길이로 넘어간다.
@@ -460,6 +461,12 @@ class _CurriculumPracticeScreenState extends State<CurriculumPracticeScreen> {
   bool _stop = false;
 
   Dialogue get d => widget.dialogue;
+
+  @override
+  void initState() {
+    super.initState();
+    Usage.dialogue(d.id); // 열람 기록 — 연습도 편 하나를 여는 것(잠긴 단계는 앞에서 막힘)
+  }
 
   @override
   void dispose() {

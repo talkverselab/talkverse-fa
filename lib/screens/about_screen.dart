@@ -38,10 +38,10 @@ class AboutScreen extends StatelessWidget {
             _P(tr('말뭉치 — 영화·드라마의 페르시아어 대사 약 1,300만 줄(8,400만 토큰). 소리 설명·기호·숫자는 뺐습니다.')),
             _P(tr('단어 세기 — 동사는 부정사 하나로 묶고, 붙어 나오는 접사도 각각 하나로 셉니다.')),
             _P(tr('빈도 — 각 단어의 등장 횟수 ÷ 전체 등장 횟수. 가중치 없음.')),
-            _P(tr('구간 — 빈도순으로 누적해 55%·60%·70%에 처음 닿는 순위가 R1·R2·R3 의 끝. 이 비율은 Talkverse 언어 공통 기준입니다(2026-11-03).')),
+            _P(tr('구간 — 빈도순으로 누적해 55%·60%·70%에 처음 닿는 순위가 L0A·L0B·L1 의 끝. 이 비율은 Talkverse 언어 공통 기준입니다(2026-11-03).')),
             const SizedBox(height: 18),
             _H(tr('3. 앱에서 쓰는 곳')),
-            _P(tr('절벽 단어 — R1→R3, EXT 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.')),
+            _P(tr('절벽 단어 — L0A→L0B→L1, EXT 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.')),
             _P(tr('회화 — 문장의 단어를 누르면 뜻이, 길게 누르면 글자 모양이 나옵니다.')),
           ],
         ),
@@ -79,7 +79,7 @@ class _CliffTable extends StatelessWidget {
     final rows = <(String, String, String, String)>[];
     var prev = 0;
     for (var i = 0; i < kCliffs.length; i++) {
-      rows.add(('R${i + 1}', '${prev + 1}-${kCliffs[i]}', trf('{0}어', [kCliffs[i] - prev]), '${kCliffPct[i]}%'));
+      rows.add((cliffLabel('R${i + 1}'), '${prev + 1}-${kCliffs[i]}', trf('{0}어', [kCliffs[i] - prev]), '${kCliffPct[i]}%'));
       prev = kCliffs[i];
     }
     rows.add(('EXT', '${prev + 1}-$kWordCap', trf('{0}어', [kWordCap - prev]), '$kWordCapPct%'));
@@ -105,7 +105,7 @@ class _CliffTable extends StatelessWidget {
             decoration: BoxDecoration(border: Border(top: BorderSide(color: AppColors.line, width: i == 0 ? 0 : 0.6))),
             child: Row(children: [
               Container(
-                width: 34,
+                width: 40,
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(color: _colors[i], borderRadius: BorderRadius.circular(2)),
@@ -122,7 +122,7 @@ class _CliffTable extends StatelessWidget {
           ),
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 6, 12, 12),
-          child: Text(tr('R1~R3 밖은 EXT(보충)로 묶고, 1,500위에서 끊습니다.'), style: const TextStyle(color: AppColors.sumiLight, fontSize: 11, height: 1.5)),
+          child: Text(tr('L0A~L1 밖은 EXT(보충)로 묶고, 1,500위에서 끊습니다.'), style: const TextStyle(color: AppColors.sumiLight, fontSize: 11, height: 1.5)),
         ),
       ]),
     );

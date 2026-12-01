@@ -4,7 +4,7 @@ import '../data/entitlement.dart';
 import 'curriculum_service.dart';
 
 /// 무료/유료 경계 — ~/talkverse/PAYWALL_SPEC.md §2(2026-11-23, uk 정함, 사용자 「1 2 모두 진행」).
-/// 무료: 커리큘럼 1단계·회화 R0·R1·문법 1~2스텝·언어감각 1급. 나머지는 이용권.
+/// 무료: 커리큘럼 1단계·회화 R0·R1·문법 1~2스텝·언어감각 S1~S5(12-01 전 언어 통일). 나머지는 이용권.
 /// 잠금 값은 서버(커리큘럼 JSON: 단계 free, 최상위 freeSteps·freeSenseLevels)가 주고, 없으면 기본값.
 /// 잠긴 곳은 숨기지 않고 자물쇠 → 누르면 결제 화면.
 class Access {
@@ -23,8 +23,8 @@ class Access {
   /// 문법 무료 스텝 수(기본 2).
   static int get freeSteps => _int(_cfg?['freeSteps'], 2);
 
-  /// 언어감각 무료 급 수(기본 1).
-  static int get freeSenseLevels => _int(_cfg?['freeSenseLevels'], 1);
+  /// 언어감각 무료 급 수(기본 5).
+  static int get freeSenseLevels => _int(_cfg?['freeSenseLevels'], 5);
 
   /// 커리큘럼 단계가 무료인가 — 단계 JSON 의 free, 없으면 1단계만. 옛 회화 레벨(R0·R1)도 무료.
   static bool stageFree(String? lv) {

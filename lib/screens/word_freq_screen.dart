@@ -32,9 +32,9 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
 
   static Map<String, _Region> get _regions => {
         'ALL': _Region(tr('전체'), AppColors.sumi),
-        'R1': _Region('R1 · 1-${kCliffs[0]}', AppColors.beni),
-        'R2': _Region('R2 · ${kCliffs[0] + 1}-${kCliffs[1]}', AppColors.beniLight),
-        'R3': _Region('R3 · ${kCliffs[1] + 1}-${kCliffs[2]}', AppColors.beniDeep),
+        'R1': _Region('${cliffLabel('R1')} · 1-${kCliffs[0]}', AppColors.beni),
+        'R2': _Region('${cliffLabel('R2')} · ${kCliffs[0] + 1}-${kCliffs[1]}', AppColors.beniLight),
+        'R3': _Region('${cliffLabel('R3')} · ${kCliffs[1] + 1}-${kCliffs[2]}', AppColors.beniDeep),
         'EXT': _Region('EXT · ${kCliffs[2] + 1}-$kWordCap', AppColors.muted),
         'C': _Region(tr('회화'), AppColors.ai),
       };
@@ -225,7 +225,7 @@ class _UnitBlock extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
               decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2)),
-              child: Text(conv ? tr('회화') : first.region, style: const TextStyle(color: AppColors.washi, fontSize: 10, fontWeight: FontWeight.w800)),
+              child: Text(conv ? tr('회화') : cliffLabel(first.region), style: const TextStyle(color: AppColors.washi, fontSize: 10, fontWeight: FontWeight.w800)),
             ),
           ]),
         ),

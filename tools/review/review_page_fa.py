@@ -13,11 +13,16 @@ for k in range(0, len(S), 20):
     note = re.sub(r'^<!--.*?-->\s*', '', open(g, encoding='utf-8').read()).replace('Gemini의 응답', '').strip() if os.path.exists(g) else ''
     groups.append({'tab': 'l0', 'id': f'l0_day{d}', 'title': f'{d}일차', 'sub': f'문장 {len(S[k:k + 20])}개', 'note': note,
                    'lines': [{'k': x['id'], 'fa': x['fa'], 'rd': x['rd'], 'ko': x['ko']} for x in S[k:k + 20]]})
+# {name} 자리(학습자 이름)는 리뷰에서 「알렉스」로 채워 보인다(사용자 12-02 「이름 그냥 정해서 진행해」) — 녹음 남성판과 같은 이름(data/tts/voices.json fill).
+_J = {'은': '는', '이': '가', '을': '를', '과': '와', '아': '야', '이랑': '랑', '이에요': '예요', '이라고': '라고'}
+def nm(s, key):
+    if key == 'ko': s = re.sub(r'\{name\}(이라고|이에요|이랑|은|이|을|과|아)(?![가-힣])', lambda m: '알렉스' + _J[m.group(1)], s)
+    return s.replace('{name}', 'الکس' if key == 'fa' else '알렉스')
 LV = {'R1': '초보', 'R2': '중급', 'R3': '고급'}; ISL = {'travel': '여행', 'survival': '생존', 'life': '생활', 'love': '연애', 'friends': '친구', 'culture': '문화', 'work': '일', 'study': '공부'}
 for f in sorted(glob.glob(R + '/assets/data/dialogues/R*/*/*.json')):
     e = J(f)
-    groups.append({'tab': 'dlg', 'id': e['id'], 'title': e['title'], 'sub': f"{LV.get(e['region'], e['region'])} · {ISL.get(e['island'], e['island'])} · {len(e['turns'])}턴", 'scene': e.get('scene', ''),
-                   'who': e.get('speakers', {}), 'lines': [{'k': f"{e['id']}.{t['num']}", 'sp': t['speaker'], 'fa': t['tl_col'], 'rd': t.get('rd', ''), 'ko': t['ko']} for t in e['turns']]})
+    groups.append({'tab': 'dlg', 'id': e['id'], 'title': e['title'], 'sub': f"{LV.get(e['region'], e['region'])} · {ISL.get(e['island'], e['island'])} · {len(e['turns'])}턴", 'scene': nm(e.get('scene', ''), 'ko'),
+                   'who': {k: nm(v, 'ko') for k, v in e.get('speakers', {}).items()}, 'lines': [{'k': f"{e['id']}.{t['num']}", 'sp': t['speaker'], 'fa': nm(t['tl_col'], 'fa'), 'rd': nm(t.get('rd', ''), 'rd'), 'ko': nm(t['ko'], 'ko')} for t in e['turns']]})
 with open(OUT + '/data.json', 'w', encoding='utf-8') as f:
     f.write('[\n' + ',\n'.join(json.dumps(g, ensure_ascii=False, separators=(',', ':')) for g in groups) + '\n]\n')
 PAGE = r'''<!DOCTYPE html>
@@ -68,7 +73,7 @@ textarea{grid-column:1/-1;width:100%;min-height:38px;resize:vertical;font:inheri
 <body>
 <main>
 <header><h1>페르시아어 리뷰</h1>
-<p class="mut">L0 「자주 쓰는 문장」 __NS__개와 회화 __ND__편입니다. 줄마다 「좋아요」나 「고칠 것」을 누르고, 고칠 내용은 메모에 적어 주세요. 적은 것은 저절로 저장되고 Claude 가 읽어 반영합니다. 소리는 이 페이지에서 나오지 않습니다.</p></header>
+<p class="mut">L0 「자주 쓰는 문장」 __NS__개와 회화 __ND__편입니다. 줄마다 「좋아요」나 「고칠 것」을 누르고, 고칠 내용은 메모에 적어 주세요. 적은 것은 저절로 저장되고 Claude 가 읽어 반영합니다. 학습자 이름 자리는 「알렉스」로 채워 보입니다(앱에서는 설정한 이름이 나옵니다). 소리는 이 페이지에서 나오지 않습니다.</p></header>
 <div class="bar"><button class="tab" id="t-l0" aria-pressed="true">L0 문장</button><button class="tab" id="t-dlg" aria-pressed="false">회화</button><span id="save" role="status">불러오는 중…</span><span class="stat" id="stat"></span></div>
 <div id="list"><p class="mut">목록을 불러오는 중입니다.</p></div>
 </main>

@@ -38,7 +38,9 @@ def run(c):
     # 로그인 판정(uk 11-23): 「로그인」 단추가 하나라도 있으면 로그아웃 — 재시도 없이 물러난다(PICKED 는 로그아웃에서도 나옴)
     if c.ev("[...document.querySelectorAll('a,button')].filter(e=>e.innerText.trim()==='로그인'||e.innerText.trim()==='Sign in').length") or 0:
         return 'LOGGEDOUT'
-    if 'Lite' in model or model.startswith(('Hydrogen', '자동')): return 'BADMODEL ' + model
+    # 2026-12-02 사용자(fa 창): Gemini 는 「자동 모드」로 쓴다 — 그 밖의 모드면 멈춘다(GEMINI_MODE 로 바꿀 수 있음)
+    want = os.environ.get('GEMINI_MODE', '자동')
+    if 'Lite' in model or not model.startswith(want): return 'BADMODEL ' + model
     c.ev(BOX + ".focus()")
     c.call('Input.insertText', text=open(src, encoding='utf-8').read().strip()); time.sleep(1)
     for _ in range(5):

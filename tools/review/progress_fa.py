@@ -56,10 +56,23 @@ domtxt = ' · '.join(f'{nm} {sum(isl.get(k, 0) for k in ks)}' for nm, ks in DOM)
 
 # ① 레벨의 뜻과 회화 목표
 G = [('L0', 'c0', '화자들이 가장 많이 쓰는 문장', '자주 쓰는 문장', f'문장 {len(L0S)}개', '—', '기기 음성'),
-     ('L1', 'c2', '챗으로 갈 수 있는 교두보', '짧은 채팅(8턴)', '0편<span class="sub">옛 0 · 새 0</span>', meter('c2', 0, 20), '—'),
+     ('L1', 'c2', '챗으로 갈 수 있는 교두보', '짧은 채팅(8턴)', '0편<span class="sub">옛 0 · 새 0</span>', meter('c2', 0, 20) + f'<span class="sub">초안 {len(glob.glob(R + "/data/review/l1chat/e[0-9][0-9]_gemini.md"))}편 리뷰 중</span>', '—'),
      ('L2', 'c3', '친구를 만들 수 있는 교두보', '연애 위주의 긴 채팅·대화(12턴)', '0편<span class="sub">옛 0 · 새 0</span>', meter('c3', 0, 30), '—'),
      ('L3', 'c5', '일상 회화 가능', f'장면 회화, 턴 수 제한 없이 주제별<span class="sub">임시 묶음: {domtxt}</span>', f'{len(EPS)}편<span class="sub">옛 {len(EPS)} · 새 0</span>', '—', f'녹음 {len(EPS)}편')]
 t1 = ''.join(f'<tr><th>{dot(c)}{l}</th><td class="tx">{a}</td><td class="tx">{b}</td><td>{now_}</td><td class="m">{goal}</td><td class="tx">{au}</td></tr>' for l, c, a, b, now_, goal, au in G)
+
+# 리뷰 진행률 — 리뷰 아티팩트 DB(review/<키>)를 읽어 둔 사본 data/review/review_marks.json 으로 센다(이 페이지는 다른 아티팩트의 DB 를 직접 못 읽음).
+REVIEW_URL = 'https://claude.ai/artifact/5Lzs7wGMnNxKT4a3cbp3pc'
+_rm = json.load(open(R + '/data/review/review_marks.json', encoding='utf-8')) if os.path.exists(R + '/data/review/review_marks.json') else {'at': '', 'marks': []}
+_new = sorted(glob.glob(R + '/data/review/l1chat/e[0-9][0-9]_gemini.md'))
+_tot = {'new': (f'새 회화 L1 {len(_new)}편', len(_new) * 8), 'l0': (f'L0 자주 쓰는 문장 {len(L0S)}개', len(L0S)), 'old': (f'옛 회화 {len(EPS)}편', sum(len(json.load(open(f, encoding="utf-8"))["turns"]) for f in glob.glob(R + '/assets/data/dialogues/R*/*/*.json')))}
+_grp = lambda k: 'new' if k.startswith('l1chat_') else 'l0' if re.fullmatch(r's\d+', k) or k.startswith('l0_day') else 'old'
+_line = lambda k: bool(re.fullmatch(r's\d+', k)) or '.' in k
+rv = ''
+for g, c in (('new', 'c2'), ('l0', 'c0'), ('old', 'c5')):
+    ms = [m for m in _rm['marks'] if _grp(m.get('key', '')) == g]
+    seen = sum(1 for m in ms if _line(m['key']) and m.get('status')); fix = sum(1 for m in ms if m.get('status') == 'fix'); memo = sum(1 for m in ms if m.get('memo'))
+    rv += f'<tr><th>{dot(c)}{_tot[g][0]}</th><td>{n(_tot[g][1])}</td><td class="m">{meter(c, seen, _tot[g][1])}</td><td>{fix}</td><td>{memo}</td></tr>'
 
 # ② 레벨별 낱말 목표
 LV = [('L0', 'c0', 1, E[1]), ('L1', 'c2', E[1] + 1, E[2]), ('L2', 'c3', E[2] + 1, E[3]), ('L3', 'c5', E[3] + 1, E[4])]
@@ -142,7 +155,7 @@ nometa = sum(1 for k in range(1, E[4] + 1) if W[k - 1] not in EX and W[k - 1] no
 
 sample = open(os.path.expanduser('~/talkverse/_shared/cliff_progress_sample_vi.html'), encoding='utf-8').read()
 style = sample[sample.index('<style>'):sample.index('</style>') + 8].replace('"Be Vietnam Pro","Noto Sans KR",system-ui,sans-serif', '"Vazirmatn","Geeza Pro","Noto Sans KR",Tahoma,sans-serif')
-css = sample[sample.index('<style>.mt{'):sample.index('<main>')]
+css = sample[sample.index('<style>.mt{'):sample.index('<main>')] + '<style>a{color:var(--c5);font-weight:700}</style>'
 now = datetime.datetime.now().strftime('%Y년 %-m월 %-d일 %H:%M')
 page = f'''<!DOCTYPE html>
 <html lang="ko">
@@ -158,7 +171,10 @@ page = f'''<!DOCTYPE html>
 <p class="mut">{now} 기준입니다. 페르시아어는 소수언어라 레벨이 L3 까지입니다. 절벽구간은 빈도 상위 {n(N)}개를 100%로 놓고 끊었습니다(L0 1~{E[1]}위 · L1 ~{n(E[2])} · L2 ~{n(E[3])} · L3 ~{n(E[4])}위). 그 뒤 L4(~{n(L4E)}위)는 구간으로만 두고 학습범위 밖입니다. 낱말은 기본형과 붙여 쓰는 접사로 셌습니다. 회화는 {len(EPS)}편입니다.</p></header>
 <section><h2>레벨의 뜻과 회화 목표</h2>
 <div class="tw"><table><thead><tr><th>레벨</th><th style="text-align:left">뜻</th><th style="text-align:left">형식</th><th>지금 있는 것</th><th style="text-align:left">새로 쓰는 회화 / 목표</th><th style="text-align:left">음성</th></tr></thead><tbody>{t1}</tbody></table></div>
-<p class="mut" style="margin-top:10px">옛 회화 {len(EPS)}편은 장면(여행·생활·연애 등)을 먼저 정하고 쓴 것이라 거의 다 L3 에 두고 주제별로 나눕니다. 주제 묶음의 이름과 개수는 아직 정해지지 않아 다른 언어의 다섯 주제를 임시로 썼습니다. L1·L2 에는 옛 회화 가운데 쓸 만한 편만 남기고 나머지는 절벽구간 낱말에 맞춰 새로 씁니다(L1 20편 × 8턴, L2 30편 × 12턴). L1·L2 에 남길 편은 아직 가리지 않았습니다. 새 회화는 아직 쓰지 않았습니다. L0 문장은 원어민 검수 없이 게시한 판입니다.</p></section>
+<p class="mut" style="margin-top:10px">옛 회화 {len(EPS)}편은 장면(여행·생활·연애 등)을 먼저 정하고 쓴 것이라 거의 다 L3 에 두고 주제별로 나눕니다. 주제 묶음의 이름과 개수는 아직 정해지지 않아 다른 언어의 다섯 주제를 임시로 썼습니다. L1·L2 에는 옛 회화 가운데 쓸 만한 편만 남기고 나머지는 절벽구간 낱말에 맞춰 새로 씁니다(L1 20편 × 8턴, L2 30편 × 12턴). L1·L2 에 남길 편은 아직 가리지 않았습니다. L1 새 회화는 Gemini 가 쓴 초안 20편을 리뷰하는 중이고(앱에 들어간 뒤에 셉니다), L2 는 아직 쓰지 않았습니다. L0 문장은 Gemini 검수에서 맞는 지적을 반영한 판입니다.</p></section>
+<section><h2>리뷰 진행률</h2>
+<div class="tw"><table><thead><tr><th>묶음</th><th>줄 수</th><th style="text-align:left">본 줄 / 전체</th><th>고칠 것</th><th>메모</th></tr></thead><tbody>{rv}</tbody></table></div>
+<p class="mut" style="margin-top:10px">리뷰는 <a href="{REVIEW_URL}">「페르시아어 리뷰」 페이지</a>에서 합니다. 줄마다 「좋아요」나 「고칠 것」을 누른 수를 셉니다. 이 표는 {_rm['at'] or '아직 읽지 않음'} 에 읽은 값이라 그 뒤에 누른 것은 다음에 고칠 때 들어갑니다. 새 회화는 Gemini 가 쓴 초안이고 앱에는 아직 넣지 않았습니다.</p></section>
 <section><h2>레벨별 낱말 목표</h2>
 <div class="tw"><table><thead><tr><th>레벨</th><th>회화 편 수(지금)</th><th>회화 편 수(예정)</th><th>학습 낱말</th><th>제외</th><th>목표(95%)</th><th style="text-align:left">그 레벨까지 배우면서 만나는 낱말 / 목표</th><th>더 넣을 낱말</th><th style="text-align:left">전체 회화 어디에든 나오는 낱말</th></tr></thead><tbody>{t2}</tbody></table></div>
 <p class="mut" style="margin-top:10px">「그 레벨까지 배우면서 만나는 낱말」은 이런 뜻입니다. 예를 들어 L1 줄은, L0 문장과 L1 회화를 모두 공부한 사람이 L1 낱말 가운데 실제로 한 번이라도 본 낱말 수입니다. 지금은 L1·L2 회화가 없어 L0 문장에서 만난 낱말만 셉니다. 목표 95%는 다른 언어의 기준을 그대로 적은 것이고, 소수언어에도 둘지는 아직 정해지지 않았습니다. L3 는 주제별로 골라 배우는 단계라 낱말 목표를 두지 않았습니다. 오른쪽 칸은 레벨과 상관없이 L0 문장과 회화 어디에든 나오는 낱말 수입니다. 뜻풀이와 독음이 없는 학습 낱말이 {n(nometa)}개 있습니다.</p></section>

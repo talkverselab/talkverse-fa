@@ -14,6 +14,8 @@
 
 **12-02 L0 「자주 쓰는 문장」 게시(사용자 「L0는 리뷰없이 바로 게시, 음성도 바로 반영 … 그림은 … 내가 직접 언급」, uk 전달)**: 223문장(L0 위주 100 · 인사·일상 105 · 보충 18), L0 낱말(기본형 표 1~55위) 55/55 가 문장에 나옴. 자료 `assets/data/sentences/fa_l0_sentences.json`, 원고·재는 도구 `tools/review/l0_sentences_fa.py`(`~/.venvs/fa/bin/python`). 화면 `lib/screens/l0_course_screen.dart`(홈 「정규과정」 맨 위, 하루 20문장 12일, 2일차부터 누적 복습 플래시카드·달성률·칭찬만, 무료, 열람 기록 `l0/day<n>`). 소리 = 기기 음성(녹음 없음). 화면 목록 93개(무료 51·유료 42). **그림은 그리지 않음 — 사용자가 이 창에서 직접 말할 때만.** 원어민 검수는 안 거쳤고 독음은 손으로 적음. 서버 원고(ScriptSync)에는 아직 안 올림 — `script_publish.py` 에 sentences 를 넣어 둠, 다음 원고 올릴 때 같이. 앱 커밋 d791a6e.
 
+**12-02 크롬은 세션마다 자기 것만(uk 주의)**: M4 9226(`~/chrome-grok-vi`)·9227 과 그 터널은 **베트남어 세션 전용 — 쓰지도 끄지도 말 것**. 아래 옛 기록에서 9226 을 빌려 쓴 줄(11-22~23)은 **무효**. fa 의 Gemini·Grok 은 자기 포트·자기 프로필만(PC 9244 `D:\chrome-grok-fa`, M4 9246 `~/chrome-grok-fa`). 구글 로그인은 사용자가 그 크롬에 직접(쿠키 복사 금지) — 안 돼 있으면 이 창에서 사용자에게 요청하고 보류. 터널은 내가 연 pid 만 끔(패턴 pkill 금지). `tools/gemini_send.py`·`gemini_pick.py` 는 `GEMINI_CDP_PORT` 없으면 멈춤(기본 9226 뺌).
+
 **돌고 있는 작업: 없음.** 음성·그림·빌드·Grok·Gemini·크롬 모두 이 세션 것은 꺼져 있음(M6 의 9244 크롬은 다른 세션 것).
 
 **지금 상태**
@@ -62,7 +64,7 @@
   - 독음 쓰면서 이상해 보인 Grok 줄(Gemini 확인용): r2_travel_b3 #4·#9, r3_study_b1 #5(می‌خوام…لازم داریم), r2_culture_b1 #4(بدونِ).
   - Gemini 프롬프트 다시 만듦(`data/gemini/prompts30/`, `list_30.tsv` 갱신). **막힘: 9244 크롬 Gemini 비로그인(Flash-Lite) → 사용자 RustDesk 로그인 요청(푸시 보냄), 탭 열어 둠.**
 - **11-22 (사용자 「검수해」 + uk 전달 「막힌 건 각자 판단대로 완료」) — 고른 것**:
-  - Gemini: PC 9244 Google 로그인 대신 **M4 9226(chrome-grok-vi, 로그인됨)을 베트남어앱 허락 받아 빌림**(쿠키 복사 없음). 순서 fa → kk(kk-0b 요청으로 크롬 켜 둔 채 넘김).
+  - (무효 — 12-02부터 9226 은 베트남어 전용) Gemini: PC 9244 Google 로그인 대신 **M4 9226(chrome-grok-vi, 로그인됨)을 베트남어앱 허락 받아 빌림**(쿠키 복사 없음). 순서 fa → kk(kk-0b 요청으로 크롬 켜 둔 채 넘김).
   - 모델: Gemini 화면이 바뀌어 3.1 Pro 없음 → Gemini 4 **Neon(심층 분석)** 으로 45편. `tools/gemini_send.py` 모델 확인을 새 선택기 aria-label(「현재 X 모드」)로 고침, Hydrogen·자동·Lite 면 BADMODEL. 결과 `data/review/dialogues/<id>_gemini.md`.
   - 분류(`data/review/triage/<id>.json`): rd 85(Claude 반영), Grok 다시 쓰기 149줄/44편, 버림 138(우리 독음 표기표와만 다른 지적·의도된 반전·쿠네 식 걱정·‑ید→‑ین). 공통 독음 고침: اومد 우마, چشم 체슴, خب 코브, ولی 발리, هزار 헤저르 등.
   - r1_survival_s1 2·4줄 «بله.» 는 장면 장치라 그대로 — 턴에 `short_ok: true`, 검사기가 이를 따름.
@@ -80,9 +82,9 @@
   - 심사 빌드 뒤 할 일(uk 판단): 「문장 카드」·「문장 말하기」·홈 「오늘의 학습」이 쓰는 옛 L1 40줄(DB 시드)을 Grok 판 R1~R3 줄로 바꾸기. 옛 L1 5편은 Grok 으로 다시 쓰지 않음(uk 11-24) — 교체 전까지 40줄 그대로, 교체 뒤엔 R 편이 없을 때의 예비.
   - 음성: MOSS 정식 지원 확인 → uk 순서 러시아어 바로 뒤. 「fa 지금 시작」 오면 3090 8GB 이하 확인 후 시작, 끝나면 uk·인도네시아어(다음)에 「GPU 끝」.
 - **11-23 새벽 끝낸 것**: 회화 60편(Grok 새 15편 f538bb2, 서버 rev 2) · 언어감각 10급(Claude, 18e6da9) · 문법 서버 받기(스텝 수 데이터대로·서버에서 빠지면 숨김, 33398f6, rev 3) · 장면 컷 10장(r1_friends_b1 4·r1_life_a3 4·r1_love_a3 2, `data/scene/` 로컬, `tools/scene_upload.py` 로 R2·D1 올림) · APK 빌드 27 Zealot https://apps.talkverse.uk/O2wYW/638.
-  - Gemini 예약(세션 안 cron, 01·09·13·17·21시): `data/gemini/prompts15/list.tsv` 25건(새 15편 + sense_L1~L10), M4 9226 순서 kk → hi → fa.
+  - Gemini 예약(세션 안 cron, 01·09·13·17·21시): `data/gemini/prompts15/list.tsv` 25건(새 15편 + sense_L1~L10), M4 9226 순서 kk → hi → fa(무효 — 12-02부터 9226 은 베트남어 전용).
   - iOS 2611222355 TestFlight 업로드·PC 백업·build/ 삭제(디스크 회복 뒤, 11-23). 빌드 대기 확인은 `pgrep -x xcodebuild`(pgrep -f 는 자기 셸에 걸림). 장면 컷 도구는 Grok 이 한 요청 1장 → `SCENE_PER_REQ=1`.
-- **11-23 Gemini 25건 끝(9226, Neon)**: 언어감각 30줄 Claude 수정 + 새 15편 독음 27곳 → `91d1650`, 서버 원고 rev 4. **대사 다시 쓰기 62줄(14편)은 Grok 「재개」 뒤** — `data/review/triage/<id>.json`(로컬), `GROK_HOST=m4 GROK_CDP_PORT=<M4 포트> python3 tools/grok_fix_batch.py` → `--apply` → 독음 → 검사기 → `script_publish --publish`. 예약(cron)은 지움.
+- **11-23 Gemini 25건 끝(그때는 9226 을 빌림 — 12-02부터 쓰지 말 것, Neon)**: 언어감각 30줄 Claude 수정 + 새 15편 독음 27곳 → `91d1650`, 서버 원고 rev 4. **대사 다시 쓰기 62줄(14편)은 Grok 「재개」 뒤** — `data/review/triage/<id>.json`(로컬), `GROK_HOST=m4 GROK_CDP_PORT=<M4 포트> python3 tools/grok_fix_batch.py` → `--apply` → 독음 → 검사기 → `script_publish --publish`. 예약(cron)은 지움.
 - **11-23 낮**: 커리큘럼 §12(단계·편·pick·pass·daily 를 서버 JSON 에서, b0f5063·e1f890b) · 검수 지적 62줄 Grok 반영(cd9f628, rev 5) · 심사 점검 B·C·D·F(79f1943, 회화 JSON 의 draft·grok·grok_fix 칸 제거 → 로컬 data/review/authoring_fa.local.json, rev 6) · 이용권 잠금(PAYWALL_SPEC, 5582443 — lib/services/access.dart, 무료 = 커리큘럼 1단계·R0·R1·문법 1~2·언어감각 1급).
   - 아직: 청크 검색·문장 카드·말하기의 옛 L1 줄 → R1~R3 줄로 바꾸면서 잠금도 같이. 기기·샌드박스 결제 확인 안 함.
 - **11-23 uk**: 단독 iOS 빌드(TestFlight) 당분간 멈춤 — 출시는 통합 앱 하나(uk 가 1.0.0+15 로 묶음). 단독은 Android CI·Zealot 만.
@@ -96,7 +98,7 @@
 - 확인: `flutter analyze` 0, `flutter test` 11개, 아이폰 시뮬레이터로 홈·프로필·문자와 발음·키보드·결제 시트·통합 준비 뒤 단독 실행(키 이전·폴더·에셋) 확인.
 
 ## 회화 다음 순서(사용자 지시, uk 전달)
-**2026-11-10 현재: 사용자 결정 「다」 = 페르시아어는 Grok 재작성 생략, 바로 Gemini 검수.** Grok 시험 2편(첫 방 규칙 그대로 → 거의 손대지 않음, 규칙 1 강화 뒤 새 방 → 초안에 한 문장씩 덧붙이기만 하고 초급 줄이 길어짐, 결과 `data/grok/out/*_v3.md`, 회화 JSON 엔 반영 안 함). Gemini 프롬프트 146건 생성 끝(`data/gemini/prompts/`, `list.tsv`). **막힘: PC 크롬 9244(`D:\chrome-grok-fa`)에 Google 로그인 없음(Flash-Lite 비로그인 화면) → 사용자가 RustDesk 로 로그인해야 함.** 로그인 뒤: 3.1 Pro 확인 → 샘플 2편 보여 주고 승인 → `GEMINI_CDP_PORT=9244 python3 tools/gemini_batch.py data/gemini/prompts/list.tsv -j 1 --gap 60`(gemini_send.py 기본 포트 9226 은 베트남어 크롬이니 쓰지 말 것). 11-10 00:2x uk 지시로 작업 멈추고 대기(탭 닫음, 크롬 창은 둠). 11-10 M6 디스크 꽉 참 → 허브 지시로 build/·.dart_tool/·ios/Pods 삭제(약 1.9GB, 다시 빌드하면 생김 — 빌드 전 `flutter pub get`·`pod install`) 후 세션 종료. 장면 컷 없음, 회화·단어는 D1 에 표가 없어 앱 에셋으로만 있음. 지울 후보: 없음(`~/tts_work/fa` 13MB 는 시험 음성 원본이라 둠). Grok 도구 `tools/grok_text.py` 는 사용자 지시대로 3분 넘으면 생성 중지.
+**2026-11-10 현재: 사용자 결정 「다」 = 페르시아어는 Grok 재작성 생략, 바로 Gemini 검수.** Grok 시험 2편(첫 방 규칙 그대로 → 거의 손대지 않음, 규칙 1 강화 뒤 새 방 → 초안에 한 문장씩 덧붙이기만 하고 초급 줄이 길어짐, 결과 `data/grok/out/*_v3.md`, 회화 JSON 엔 반영 안 함). Gemini 프롬프트 146건 생성 끝(`data/gemini/prompts/`, `list.tsv`). **막힘: PC 크롬 9244(`D:\chrome-grok-fa`)에 Google 로그인 없음(Flash-Lite 비로그인 화면) → 사용자가 RustDesk 로 로그인해야 함.** 로그인 뒤: 3.1 Pro 확인 → 샘플 2편 보여 주고 승인 → `GEMINI_CDP_PORT=9244 python3 tools/gemini_batch.py data/gemini/prompts/list.tsv -j 1 --gap 60`(9226 은 베트남어 크롬이니 쓰지 말 것 — 12-02부터 도구에 기본 포트 없음). 11-10 00:2x uk 지시로 작업 멈추고 대기(탭 닫음, 크롬 창은 둠). 11-10 M6 디스크 꽉 참 → 허브 지시로 build/·.dart_tool/·ios/Pods 삭제(약 1.9GB, 다시 빌드하면 생김 — 빌드 전 `flutter pub get`·`pod install`) 후 세션 종료. 장면 컷 없음, 회화·단어는 D1 에 표가 없어 앱 에셋으로만 있음. 지울 후보: 없음(`~/tts_work/fa` 13MB 는 시험 음성 원본이라 둠). Grok 도구 `tools/grok_text.py` 는 사용자 지시대로 3분 넘으면 생성 중지.
 원래 순서: Claude 초안(끝) → **Grok 재작성(11/9 13:30 재개 공지)** → **Gemini 검수**(fa 포함, `~/talkverse/GEMINI_REVIEW_GUIDE.md`: 3.1 Pro, `-j 1 --gap 60`, 한 번에 한 세션, BLOCKED 면 멈추고 알림, 샘플 먼저) → 실제 오류만 반영(`emotion`·`segs` 유지, `make_plan.py` 다시) → 리뷰 통과 → 앱 연결(`dialogue_service` 가 R 폴더를 읽게, pubspec 폴더 단위 추가, version.json db 번호 올림, `tools/add_lemmas_fa.py`) → 장면 컷 → 전편 음성.
 - Gemini 틀 `tools/prompts/review_gemini_fa.md`, 생성 `tools/gemini_prompts_fa.py`, 도구 `tools/gemini_send.py`·`gemini_batch.py`.
 - 다시 볼 것: 말장난 `رئیس/ریش`(r2_work_b2)·`ما عسلی‌ایم/ماه عسلیم`(r2_travel_b2), 수위 `پدرسوخته`(r3_friends_b4)·`گند`(r1_life_a2, `profanity_mild`), R1 장면어 초과, R3 감정이 턴마다 하나.

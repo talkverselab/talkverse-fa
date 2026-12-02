@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Gemini(M4 Chrome, GEMINI_CDP_PORT 기본 9226 — ssh -L 터널)에 프롬프트 파일을 보내고 답을 저장한다.
+"""Gemini(M4 Chrome, GEMINI_CDP_PORT 필수 — fa 자기 크롬, 9226 은 베트남어 전용)에 프롬프트 파일을 보내고 답을 저장한다.
   /usr/bin/python3 tools/gemini_send.py <프롬프트> <저장>
 건마다 전용 백그라운드 탭을 열고 끝나면 닫는다(새 창은 M4 화면을 가린다) — 그래서 여러 건을 동시에 돌릴 수 있다(tools/gemini_batch.py).
 마지막 줄: OK <저장> | TIMEOUT | NOINPUT | BLOCKED(Google 로봇 확인) | NOSEND | BADMODEL <모델> | REFUSED <답 앞부분>
@@ -8,7 +8,7 @@
 import json, os, sys, time, urllib.request
 sys.path.insert(0, '/Users/talkverse/Hanja/tools'); import grok_cdp as g
 import websocket
-PORT = os.environ.get('GEMINI_CDP_PORT', '9226'); g.PORT = PORT; g.BASE = 'http://127.0.0.1:' + PORT
+PORT = (os.environ.get('GEMINI_CDP_PORT') or sys.exit('GEMINI_CDP_PORT 를 주세요 — fa 자기 포트·자기 프로필만(9226·9227 은 베트남어 세션 전용, 2026-12-02)')); g.PORT = PORT; g.BASE = 'http://127.0.0.1:' + PORT
 src, dst = sys.argv[1], sys.argv[2]
 ANS = "[...document.querySelectorAll('model-response')].map(e=>e.innerText)"
 BOX = "document.querySelector('rich-textarea .ql-editor, div[contenteditable=true]')"

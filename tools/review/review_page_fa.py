@@ -23,6 +23,18 @@ for f in sorted(glob.glob(R + '/assets/data/dialogues/R*/*/*.json')):
     e = J(f)
     groups.append({'tab': 'dlg', 'id': e['id'], 'title': e['title'], 'sub': f"{LV.get(e['region'], e['region'])} · {ISL.get(e['island'], e['island'])} · {len(e['turns'])}턴", 'scene': nm(e.get('scene', ''), 'ko'),
                    'who': {k: nm(v, 'ko') for k, v in e.get('speakers', {}).items()}, 'lines': [{'k': f"{e['id']}.{t['num']}", 'sp': t['speaker'], 'fa': nm(t['tl_col'], 'fa'), 'rd': nm(t.get('rd', ''), 'rd'), 'ko': nm(t['ko'], 'ko')} for t in e['turns']]})
+# 새 회화(Gemini 작성, 리뷰 전) — data/review/l1chat/e<NN>_gemini.md, 독음은 rd.json(손으로 적음). 키 = l1chat_e<NN>.<줄>
+_L = re.compile(r'^\s*([AB])\s*[:：]\s*(.+)$'); _RD = J(R + '/data/review/l1chat/rd.json') if os.path.exists(R + '/data/review/l1chat/rd.json') else {}
+_PL = {e['ep']: e for e in J(R + '/data/review/l1chat/plan.json')['episodes']} if os.path.exists(R + '/data/review/l1chat/plan.json') else {}
+_BN = {'s': 'سارا', 'n': 'نگار', 'a': 'آرش', 'r': 'رضا'}; new = []
+for f in sorted(glob.glob(R + '/data/review/l1chat/e[0-9][0-9]_gemini.md')):
+    k = int(os.path.basename(f)[1:3]); raw = [l for l in open(f, encoding='utf-8').read().split('\n') if l.strip() and not l.startswith('<!--') and 'Gemini의 응답' not in l]
+    ms = [m for m in map(_L.match, raw) if m]; title = next((l.lstrip('# ').strip() for l in raw if not _L.match(l) and not l.startswith('반전')), f'{k}편')
+    pl = _PL.get(k, {}); rd = _RD.get(f'e{k:02d}', [])
+    new.append({'tab': 'new', 'id': f'l1chat_e{k:02d}', 'title': f'L1 {k}. {title}', 'sub': f"{pl.get('who', '')} · 8턴", 'scene': f"상황: {pl.get('situation', '')} / 반전: {pl.get('twist', '')} / 넣어 달라고 한 낱말: " + ', '.join(w[1] for w in pl.get('words', [])),
+                'who': {'A': '알렉스', 'B': _BN.get(pl.get('b'), 'B')},
+                'lines': [{'k': f'l1chat_e{k:02d}.{i + 1}', 'sp': m.group(1), 'fa': m.group(2).split('|')[0].strip(), 'rd': rd[i] if i < len(rd) else '', 'ko': m.group(2).split('|')[-1].strip(), 'lit': m.group(2).split('|')[1].strip() if m.group(2).count('|') >= 2 else ''} for i, m in enumerate(ms)]})
+groups = new + groups
 with open(OUT + '/data.json', 'w', encoding='utf-8') as f:
     f.write('[\n' + ',\n'.join(json.dumps(g, ensure_ascii=False, separators=(',', ':')) for g in groups) + '\n]\n')
 PAGE = r'''<!DOCTYPE html>
@@ -73,8 +85,8 @@ textarea{grid-column:1/-1;width:100%;min-height:38px;resize:vertical;font:inheri
 <body>
 <main>
 <header><h1>페르시아어 리뷰</h1>
-<p class="mut">L0 「자주 쓰는 문장」 __NS__개와 회화 __ND__편입니다. 줄마다 「좋아요」나 「고칠 것」을 누르고, 고칠 내용은 메모에 적어 주세요. 적은 것은 저절로 저장되고 Claude 가 읽어 반영합니다. 학습자 이름 자리는 「알렉스」로 채워 보입니다(앱에서는 설정한 이름이 나옵니다). 소리는 이 페이지에서 나오지 않습니다.</p></header>
-<div class="bar"><button class="tab" id="t-l0" aria-pressed="true">L0 문장</button><button class="tab" id="t-dlg" aria-pressed="false">회화</button><span id="save" role="status">불러오는 중…</span><span class="stat" id="stat"></span></div>
+<p class="mut">새로 쓴 회화(Gemini 작성, 리뷰 전), L0 「자주 쓰는 문장」 __NS__개, 옛 회화 __ND__편입니다. 줄마다 「좋아요」나 「고칠 것」을 누르고, 고칠 내용은 메모에 적어 주세요. 적은 것은 저절로 저장되고 Claude 가 읽어 반영합니다. 학습자 이름 자리는 「알렉스」로 채워 보입니다(앱에서는 설정한 이름이 나옵니다). 소리는 이 페이지에서 나오지 않습니다.</p></header>
+<div class="bar"><button class="tab" id="t-new" aria-pressed="false">새 회화</button><button class="tab" id="t-l0" aria-pressed="true">L0 문장</button><button class="tab" id="t-dlg" aria-pressed="false">회화</button><span id="save" role="status">불러오는 중…</span><span class="stat" id="stat"></span></div>
 <div id="list"><p class="mut">목록을 불러오는 중입니다.</p></div>
 </main>
 <script>
@@ -118,26 +130,27 @@ function count(d){if(!d)return;const g=DATA.find(x=>x.id===d.dataset.g);if(!g)re
   d.querySelector('.cnt').textContent=done+'/'+g.lines.length+(fix?' · 고칠 것 '+fix:'')}
 function fill(d,g){
   const b=d.querySelector('.body');if(b.dataset.done)return;b.dataset.done='1';
+  if(g.tab==='new'&&!DATA.some(x=>x.tab==='new')){}
   if(g.scene){const who=Object.entries(g.who||{}).map(([a,n])=>a+' = '+n).join(' · ');b.appendChild($('p','scene',g.scene+(who?'  ('+who+')':'')))}
   for(const l of g.lines){
     const r=$('div','ln'),t=$('div','tx');
     if(l.sp)t.appendChild($('div','who',(g.who&&g.who[l.sp]?g.who[l.sp]:l.sp)));
     const fa=$('div','fa',l.fa);fa.lang='fa';t.appendChild(fa);
-    if(l.rd)t.appendChild($('div','rd',l.rd));t.appendChild($('div','ko',l.ko));
+    if(l.rd)t.appendChild($('div','rd',l.rd));if(l.lit){const x=$('div','rd','글말: '+l.lit);x.dir='auto';t.appendChild(x)}t.appendChild($('div','ko',l.ko));
     r.appendChild(t);r.appendChild(marks(l.k));r.appendChild(memo(l.k,'고칠 내용(비워 둬도 됩니다)'));b.appendChild(r)}
   const w=$('div','whole');w.appendChild(memo(g.id,g.tab==='l0'?'이날 문장 전체에 대한 의견':'이 편 전체에 대한 의견'));b.appendChild(w);
   if(g.note){const n=$('div','gm');n.appendChild($('b',null,'Gemini 검수 답(참고)'));n.appendChild(document.createTextNode(g.note));b.appendChild(n)}
 }
 function render(){
-  const box=document.getElementById('list');box.textContent='';
+  const box=document.getElementById('list');box.textContent='';if(!DATA.some(x=>x.tab===tab)){box.appendChild($('p','mut','아직 없습니다.'));}
   for(const g of DATA.filter(x=>x.tab===tab)){
     const d=$('details');d.dataset.g=g.id;const s=$('summary');
     s.appendChild($('span',null,g.title));s.appendChild($('span','sub',g.sub));s.appendChild($('span','cnt',''));
     d.appendChild(s);d.appendChild($('div','body'));d.addEventListener('toggle',()=>d.open&&fill(d,g));box.appendChild(d);count(d)}
-  document.getElementById('t-l0').setAttribute('aria-pressed',tab==='l0');document.getElementById('t-dlg').setAttribute('aria-pressed',tab==='dlg');stat()}
+  document.getElementById('t-new').setAttribute('aria-pressed',tab==='new');document.getElementById('t-l0').setAttribute('aria-pressed',tab==='l0');document.getElementById('t-dlg').setAttribute('aria-pressed',tab==='dlg');stat()}
 function stat(){const ls=DATA.flatMap(g=>g.lines);const done=ls.filter(l=>(MARK[l.k]||{}).s).length,fix=ls.filter(l=>(MARK[l.k]||{}).s==='fix').length;
   document.getElementById('stat').textContent='본 줄 '+done+'/'+ls.length+' · 고칠 것 '+fix}
-document.getElementById('t-l0').onclick=()=>{tab='l0';render()};document.getElementById('t-dlg').onclick=()=>{tab='dlg';render()};
+document.getElementById('t-new').onclick=()=>{tab='new';render()};document.getElementById('t-l0').onclick=()=>{tab='l0';render()};document.getElementById('t-dlg').onclick=()=>{tab='dlg';render()};
 (async()=>{
   try{DATA=await (await fetch('data.json')).json()}catch(e){document.getElementById('list').textContent='목록을 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.';return}
   render();

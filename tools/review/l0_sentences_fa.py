@@ -211,7 +211,7 @@ S2 = '''سلام.|살럼.|안녕.
 قابلی نداره.|거벨리 나더레.|별거 아니에요.(사양하는 말)
 بفرما.|베파르머.|자, 여기. · 어서.'''
 S3 = '''من و تو.|만 오 토.|나랑 너.
-آره و نه.|어레 오 나.|그렇기도 하고 아니기도 해.
+سلام و خسته نباشید.|살럼 오 카스테 나버시드.|안녕하세요, 수고 많으세요.
 خونه‌ی ما اینجاست.|쿠네예 머 인저스트.|우리 집은 여기야.
 اون کیه؟|운 키예?|저 사람 누구야?
 اون رو بده.|운 로 베데.|저거 줘.
@@ -236,7 +236,7 @@ for sid, title, src in (('l0', '자주 쓰는 문장 1', S1), ('l0b', '자주 �
         ss.append({'id': f's{n:03d}', 'fa': fa, 'rd': rd, 'ko': ko})
     sets.append({'id': sid, 'title': title, 'sentences': ss})
 assert len({s['fa'] for x in sets for s in x['sentences']}) == n, '겹치는 문장'
-out = {'_meta': '자주 쓰는 문장(테헤란 입말) — 초안, 원어민 검수 전. sets[0] = L0 낱말 위주, sets[1] = 인사·일상에서 조금 높은 낱말이 든 문장, sets[2] = 앞에서 빠지거나 한 번만 나온 L0 낱말을 채우는 문장. fa = 입말 본문, rd = 한글 독음, ko = 뜻. 앱에는 아직 넣지 않음.', 'sets': sets}
+out = {'_meta': '자주 쓰는 문장(테헤란 입말) — 원어민 검수 전(사용자 12-02: 리뷰 없이 바로 게시). sets[0] = L0 낱말 위주, sets[1] = 인사·일상에서 조금 높은 낱말이 든 문장, sets[2] = 앞에서 빠지거나 한 번만 나온 L0 낱말을 채우는 문장. fa = 입말 본문, rd = 한글 독음, ko = 뜻. 화면 = lib/screens/l0_course_screen.dart.', 'sets': sets}
 os.makedirs(R + '/assets/data/sentences', exist_ok=True)
 json.dump(out, open(R + '/assets/data/sentences/fa_l0_sentences.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('문장', n, [len(x['sentences']) for x in sets])

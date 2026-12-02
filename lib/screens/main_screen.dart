@@ -1,3 +1,4 @@
+import 'l0_course_screen.dart';
 import 'sense_course_screen.dart';
 import 'custom_script_screen.dart';
 import 'curriculum_screen.dart';
@@ -412,6 +413,8 @@ class _MenuGrid extends StatelessWidget {
     final sections = <(String, List<_MenuItem>)>[
       // 정규과정 — 언어감각 익히기(헝가리어앱·일본어앱 구조, 2026-11-22, 문장은 Claude 작성)
       (tr('정규과정'), [
+        _MenuItem(label: tr('L0 자주 쓰는 문장'), sub: 'جمله‌های پرکاربرد', badge: '۰', color: AppColors.farsi,
+          builder: (_) => const L0CourseScreen()),
         _MenuItem(label: tr('언어감각 익히기'), sub: 'حس زبان', badge: 'S', color: AppColors.ai,
           builder: (_) => const SenseCourseScreen()),
       ]),

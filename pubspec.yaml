@@ -59,6 +59,7 @@ flutter:
   assets:
     - assets/data/audio_manifest.json
     - assets/data/version.json
+    - assets/data/sentences/
     - assets/data/dialogues/
     - assets/data/dialogues/R1/culture/
     - assets/data/dialogues/R1/friends/

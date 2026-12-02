@@ -10,7 +10,7 @@ import '../usage_log.dart';
 
 /// 화면 열람 기록(~/talkverse/_shared/talkverse_usage/USAGE_LOG.md, 2026-11-28 — 독일어앱 71076b4 를 옮김, 2026-12-01).
 /// 학습 화면 한 단위를 열 때 한 줄. 화면 ID 는 `tools/usage_catalog_fa.py` 가 내보내는 목록(tool/usage_catalog.json)과 글자까지 같아야 한다.
-///   회화 편 = 편 id(r1_culture_a1) · 언어감각 = sense/<회 id> · 문법 스텝 = grammar/lesson<번호>
+///   회화 편 = 편 id(r1_culture_a1) · 언어감각 = sense/<회 id> · 문법 스텝 = grammar/lesson<번호> · 자주 쓰는 문장 = l0/day<일차>
 class Usage {
   Usage._();
 
@@ -41,6 +41,7 @@ class Usage {
   static void dialogue(String id) => UsageLog.view(id);
   static void sense(String lessonId) => UsageLog.view('sense/$lessonId');
   static void grammar(int number) => UsageLog.view('grammar/lesson$number');
+  static void l0(int day) => UsageLog.view('l0/day$day');
 
   /// 유료 화면 중 연 수·전체(로그인했고 서버가 답할 때만). 못 받으면 null.
   static Future<({int viewed, int total, int cut})?> summary() async {

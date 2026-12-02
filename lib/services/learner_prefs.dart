@@ -32,10 +32,10 @@ class LearnerPrefs {
   /// 화자 코드 → 목소리 성별. A = 학습자(프로필), C = 남성 조연, 그 밖(B·D) = 여성.
   static String voiceGender(String speaker) => speaker == 'A' ? gender.value : (speaker == 'C' ? 'male' : 'female');
 
-  /// 본문의 `{name}` 치환. 이름이 없으면 「○○」.
+  /// 본문의 `{name}` 치환. 이름이 없으면 기본 이름 — 남 알렉스(الکس)·여 스텔라(استلا)(전 언어 공통, 사용자 2026-12-02). [ko] = 한글 칸(독음·뜻).
   static String fill(String text, {bool ko = false}) {
     if (!text.contains('{')) return text;
-    final n = name.value.isNotEmpty ? name.value : '○○';
+    final n = name.value.isNotEmpty ? name.value : (ko ? (isFemale ? '스텔라' : '알렉스') : (isFemale ? 'استلا' : 'الکس'));
     return text.replaceAll('{name}', n).replaceAll(RegExp(r'\{(country|city|lang)\}'), '○○');
   }
 }

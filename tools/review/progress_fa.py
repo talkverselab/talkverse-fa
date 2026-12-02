@@ -68,11 +68,15 @@ _new = sorted(glob.glob(R + '/data/review/l1chat/e[0-9][0-9]_gemini.md'))
 _tot = {'new': (f'새 회화 L1 {len(_new)}편', len(_new) * 8), 'l0': (f'L0 자주 쓰는 문장 {len(L0S)}개', len(L0S)), 'old': (f'옛 회화 {len(EPS)}편', sum(len(json.load(open(f, encoding="utf-8"))["turns"]) for f in glob.glob(R + '/assets/data/dialogues/R*/*/*.json')))}
 _grp = lambda k: 'new' if k.startswith('l1chat_') else 'l0' if re.fullmatch(r's\d+', k) or k.startswith('l0_day') else 'old'
 _line = lambda k: bool(re.fullmatch(r's\d+', k)) or '.' in k
-rv = ''
-for g, c in (('new', 'c2'), ('l0', 'c0'), ('old', 'c5')):
+def _row(g, c, name, written, done_total, lines, inapp):
     ms = [m for m in _rm['marks'] if _grp(m.get('key', '')) == g]
-    seen = sum(1 for m in ms if _line(m['key']) and m.get('status')); fix = sum(1 for m in ms if m.get('status') == 'fix'); memo = sum(1 for m in ms if m.get('memo'))
-    rv += f'<tr><th>{dot(c)}{_tot[g][0]}</th><td>{n(_tot[g][1])}</td><td class="m">{meter(c, seen, _tot[g][1])}</td><td>{fix}</td><td>{memo}</td></tr>'
+    seen = sum(1 for m in ms if _line(m['key']) and m.get('status')); fix = sum(1 for m in ms if _line(m['key']) and m.get('status') == 'fix')
+    done = sum(1 for m in ms if not _line(m['key']) and m.get('status'))
+    return f'<tr><th>{dot(c)}{name}</th><td class="m">{written}</td><td class="m">{meter(c, done, done_total) if done_total else "—"}</td><td class="m">{meter(c, seen, lines) if lines else "—"}</td><td>{fix if lines else "—"}</td><td>{inapp}</td></tr>'
+rv = (_row('new', 'c2', 'L1 새 회화(8턴)', meter('c2', len(_new), 20), len(_new), len(_new) * 8, '0편') +
+      _row('l2', 'c3', 'L2 새 회화(12턴)', meter('c3', 0, 30), 0, 0, '0편') +
+      _row('l0', 'c0', 'L0 자주 쓰는 문장', f'문장 {len(L0S)}개', -(-len(L0S) // 20), len(L0S), '전부(게시)') +
+      _row('old', 'c5', '옛 회화(L3 로 갈 것)', f'{len(EPS)}편', len(EPS), _tot['old'][1], f'{len(EPS)}편'))
 
 # ② 레벨별 낱말 목표
 LV = [('L0', 'c0', 1, E[1]), ('L1', 'c2', E[1] + 1, E[2]), ('L2', 'c3', E[2] + 1, E[3]), ('L3', 'c5', E[3] + 1, E[4])]
@@ -172,9 +176,9 @@ page = f'''<!DOCTYPE html>
 <section><h2>레벨의 뜻과 회화 목표</h2>
 <div class="tw"><table><thead><tr><th>레벨</th><th style="text-align:left">뜻</th><th style="text-align:left">형식</th><th>지금 있는 것</th><th style="text-align:left">새로 쓰는 회화 / 목표</th><th style="text-align:left">음성</th></tr></thead><tbody>{t1}</tbody></table></div>
 <p class="mut" style="margin-top:10px">옛 회화 {len(EPS)}편은 장면(여행·생활·연애 등)을 먼저 정하고 쓴 것이라 거의 다 L3 에 두고 주제별로 나눕니다. 주제 묶음의 이름과 개수는 아직 정해지지 않아 다른 언어의 다섯 주제를 임시로 썼습니다. L1·L2 에는 옛 회화 가운데 쓸 만한 편만 남기고 나머지는 절벽구간 낱말에 맞춰 새로 씁니다(L1 20편 × 8턴, L2 30편 × 12턴). L1·L2 에 남길 편은 아직 가리지 않았습니다. L1 새 회화는 Gemini 가 쓴 초안 20편을 리뷰하는 중이고(앱에 들어간 뒤에 셉니다), L2 는 아직 쓰지 않았습니다. L0 문장은 Gemini 검수에서 맞는 지적을 반영한 판입니다.</p></section>
-<section><h2>리뷰 진행률</h2>
-<div class="tw"><table><thead><tr><th>묶음</th><th>줄 수</th><th style="text-align:left">본 줄 / 전체</th><th>고칠 것</th><th>메모</th></tr></thead><tbody>{rv}</tbody></table></div>
-<p class="mut" style="margin-top:10px">리뷰는 <a href="{REVIEW_URL}">「페르시아어 리뷰」 페이지</a>에서 합니다. 줄마다 「좋아요」나 「고칠 것」을 누른 수를 셉니다. 이 표는 {_rm['at'] or '아직 읽지 않음'} 에 읽은 값이라 그 뒤에 누른 것은 다음에 고칠 때 들어갑니다. 새 회화는 Gemini 가 쓴 초안이고 앱에는 아직 넣지 않았습니다.</p></section>
+<section><h2>새 회화 리뷰 진행</h2>
+<div class="tw"><table><thead><tr><th>묶음</th><th style="text-align:left">쓴 편 수 / 목표</th><th style="text-align:left">리뷰를 마친 편</th><th style="text-align:left">본 줄 / 전체</th><th>고칠 줄</th><th>앱에 넣은 것</th></tr></thead><tbody>{rv}</tbody></table></div>
+<p class="mut" style="margin-top:10px">리뷰 페이지: <a href="{REVIEW_URL}">「페르시아어 리뷰」</a> — 줄마다 「좋아요 / 고칠 것」과 메모, 편마다 전체 판정 칸이 있습니다. 「리뷰를 마친 편」은 편 전체 판정을 누른 편 수이고, L0 는 하루치(20문장) 묶음으로 셉니다. 이 표는 {_rm['at'] or '아직 읽지 않음'} 에 읽은 값이라 그 뒤에 누른 것은 다음에 고칠 때 들어갑니다. L1 새 회화는 Gemini 가 쓴 초안이고 리뷰를 마친 뒤 앱에 넣습니다. L2 는 아직 쓰지 않았습니다.</p></section>
 <section><h2>레벨별 낱말 목표</h2>
 <div class="tw"><table><thead><tr><th>레벨</th><th>회화 편 수(지금)</th><th>회화 편 수(예정)</th><th>학습 낱말</th><th>제외</th><th>목표(95%)</th><th style="text-align:left">그 레벨까지 배우면서 만나는 낱말 / 목표</th><th>더 넣을 낱말</th><th style="text-align:left">전체 회화 어디에든 나오는 낱말</th></tr></thead><tbody>{t2}</tbody></table></div>
 <p class="mut" style="margin-top:10px">「그 레벨까지 배우면서 만나는 낱말」은 이런 뜻입니다. 예를 들어 L1 줄은, L0 문장과 L1 회화를 모두 공부한 사람이 L1 낱말 가운데 실제로 한 번이라도 본 낱말 수입니다. 지금은 L1·L2 회화가 없어 L0 문장에서 만난 낱말만 셉니다. 목표 95%는 다른 언어의 기준을 그대로 적은 것이고, 소수언어에도 둘지는 아직 정해지지 않았습니다. L3 는 주제별로 골라 배우는 단계라 낱말 목표를 두지 않았습니다. 오른쪽 칸은 레벨과 상관없이 L0 문장과 회화 어디에든 나오는 낱말 수입니다. 뜻풀이와 독음이 없는 학습 낱말이 {n(nometa)}개 있습니다.</p></section>

@@ -85,7 +85,7 @@ textarea{grid-column:1/-1;width:100%;min-height:38px;resize:vertical;font:inheri
 <body>
 <main>
 <header><h1>페르시아어 리뷰</h1>
-<p class="mut">새로 쓴 회화(Gemini 작성, 리뷰 전), L0 「자주 쓰는 문장」 __NS__개, 옛 회화 __ND__편입니다. 줄마다 「좋아요」나 「고칠 것」을 누르고, 고칠 내용은 메모에 적어 주세요. 적은 것은 저절로 저장되고 Claude 가 읽어 반영합니다. 학습자 이름 자리는 「알렉스」로 채워 보입니다(앱에서는 설정한 이름이 나옵니다). 소리는 이 페이지에서 나오지 않습니다.</p></header>
+<p class="mut">새로 쓴 회화(Gemini 작성, 리뷰 전), L0 「자주 쓰는 문장」 __NS__개, 옛 회화 __ND__편입니다. 줄마다 「좋아요」나 「고칠 것」을 누르고, 고칠 내용은 메모에 적어 주세요. 편을 다 보면 맨 아래 「이 편 전체 판정」을 눌러 주세요. 적은 것은 저절로 저장되고 Claude 가 읽어 반영합니다. 학습자 이름 자리는 「알렉스」로 채워 보입니다(앱에서는 설정한 이름이 나옵니다). 소리는 이 페이지에서 나오지 않습니다.</p></header>
 <div class="bar"><button class="tab" id="t-new" aria-pressed="false">새 회화</button><button class="tab" id="t-l0" aria-pressed="true">L0 문장</button><button class="tab" id="t-dlg" aria-pressed="false">회화</button><span id="save" role="status">불러오는 중…</span><span class="stat" id="stat"></span></div>
 <div id="list"><p class="mut">목록을 불러오는 중입니다.</p></div>
 </main>
@@ -127,7 +127,7 @@ function marks(k){
 function memo(k,ph){const t=$('textarea');t.id='m-'+id(k);t.placeholder=ph;t.value=(MARK[k]||{}).m||'';t.setAttribute('aria-label',ph);t.oninput=()=>change(k,'m',t.value.trim());return t}
 function count(d){if(!d)return;const g=DATA.find(x=>x.id===d.dataset.g);if(!g)return;
   const done=g.lines.filter(l=>(MARK[l.k]||{}).s).length,fix=g.lines.filter(l=>(MARK[l.k]||{}).s==='fix').length;
-  d.querySelector('.cnt').textContent=done+'/'+g.lines.length+(fix?' · 고칠 것 '+fix:'')}
+  const v=(MARK[g.id]||{}).s;d.querySelector('.cnt').textContent=(v==='ok'?'통과 · ':v==='fix'?'고칠 것 · ':'')+done+'/'+g.lines.length+(fix?' · 줄 고칠 것 '+fix:'')}
 function fill(d,g){
   const b=d.querySelector('.body');if(b.dataset.done)return;b.dataset.done='1';
   if(g.tab==='new'&&!DATA.some(x=>x.tab==='new')){}
@@ -138,7 +138,7 @@ function fill(d,g){
     const fa=$('div','fa',l.fa);fa.lang='fa';t.appendChild(fa);
     if(l.rd)t.appendChild($('div','rd',l.rd));if(l.lit){const x=$('div','rd','글말: '+l.lit);x.dir='auto';t.appendChild(x)}t.appendChild($('div','ko',l.ko));
     r.appendChild(t);r.appendChild(marks(l.k));r.appendChild(memo(l.k,'고칠 내용(비워 둬도 됩니다)'));b.appendChild(r)}
-  const w=$('div','whole');w.appendChild(memo(g.id,g.tab==='l0'?'이날 문장 전체에 대한 의견':'이 편 전체에 대한 의견'));b.appendChild(w);
+  const w=$('div','whole ln'),wt=$('div','tx');wt.appendChild($('div','ko',g.tab==='l0'?'이날 문장 전체 판정':'이 편 전체 판정'));w.appendChild(wt);w.appendChild(marks(g.id));w.appendChild(memo(g.id,g.tab==='l0'?'이날 문장 전체에 대한 의견':'이 편 전체에 대한 의견'));b.appendChild(w);
   if(g.note){const n=$('div','gm');n.appendChild($('b',null,'Gemini 검수 답(참고)'));n.appendChild(document.createTextNode(g.note));b.appendChild(n)}
 }
 function render(){

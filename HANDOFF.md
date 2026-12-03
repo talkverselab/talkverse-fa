@@ -4,6 +4,7 @@
 - **화면 문구 Fable 로 전부 다시 옮기기(「메뉴전부다시」, NOTICES e4801da1) — 21개 언어 중 2개에서 멈춤.** 끝난 것: `en`·`ja`(각 839 + 빈 값 2, `tr_all.py check` OK → `data/i18n/tr/en.json`·`ja.json` 은 새 판으로 바뀜, **아직 `pack_ui.py`·서버 올리기 안 함 — 앱·서버는 옛 haiku 판 그대로**). 돌다 끊긴 것: `zh-Hant`·`es`(Fable 한도 429, 12-08 09:00 풀림 — `data/i18n/tr_in2/<코드>/` 에 구간 파일이 일부만 있을 수 있음, 다시 할 때는 그 폴더를 비우고 처음부터). 안 한 것: fr de it pt nl id ms th vi fil my km lo hi uz kk mn.
 - 방법: 지침 `data/i18n/TRANSLATE_ALL_NOTE.md` + `TRANSLATE_BRIEF.md`, 구간 파일 `data/i18n/tr_in2/<코드>/0…800.json`(git 제외) → `python3 tools/i18n/tr_all.py check <코드>`(옛 번역·vi 번역을 끌어오지 않음) → 다 끝나면 `python3 tools/i18n/pack_ui.py` → `python3 tools/script_publish.py --publish` → uk 에 「메뉴 다시 옮김 — n문구 × 20」. 하위 에이전트는 Fable, 한 번에 2개.
 - 끝난 뒤 볼 것: 뜻이 갈리는 한 글자 항목(405 「시」·473 「예」·308 「목」·642 「최상급」), 812번 「한국어와 비교」(🇰🇷 이모지가 남아 번역과 어긋남 — 원문을 고칠지).
+- **12-03 밤 뒷말(uk 전달 「회화만 쓰고 마무리」)**: 새 회화 목표 50편 다 씀 — 비어 있던 `l1_01`(아침 인사)을 밑글 → 바꿔쓰기 → 검토로 채움(`pick_src/l1_e.txt`, 예전 다른 모델 판 `l1_01_gemini.md` 는 안 씀). 50편 520줄 모두 검수 모델 검수 전 — **앱·서버에는 안 넣음(사용자 「진행」 대기).** 빌드는 지금 든 회화 그대로인 54 가 최신이라 새로 안 함(`~/talkverse/BUILD_DONE.tsv` 에 적음, 사용자 알림 보냄). 메뉴 다시 옮기기·음성·번역은 멈춘 그대로.
 - 같은 날 끝낸 것: 진행률 아티팩트 갱신(cc3179a, 주소 그대로) · 글쓴이 표시(`~/talkverse/train/written_by/fa.tsv` 149줄: c 18 · cg 49 · x 81 · ? 1, 새 회화 49편에만 `written_by` 칸 562a615) · 새 회화 49편은 검수 모델 검수 전이라 그대로 둠(사용자 「진행」 대기, 검수 뒤에는 사용자 검토 없이 앱·서버·음성으로 — NOTICES 45f54f75).
 
 

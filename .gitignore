@@ -92,3 +92,4 @@ data/i18n/content_in/
 
 # 바꿔쓰기 학습셋 — 공개 저장소라 올리지 않는다(M6 ~/talkverse/train/paraphrase 에 복사)
 data/train/
+data/i18n/tr_in2/

@@ -1,5 +1,7 @@
 # HANDOFF — talkverse-fa (페르시아어 유니버스)
 
+**출시국 43개국(12-02 확정, uk 전달 12-03) — 전체 표 `~/talkverse/LAUNCH_COUNTRIES.md`**: 첫 출시는 한국 1개국, 중국 본토 제외, 스토어 등록은 이 43개국만, 인도는 현지 가격. 페르시아어에 걸리는 점: 이란은 출시국이 아니다(가르치는 언어와 출시국은 별개) — 스토어 설명문·등록 문서에 이란을 판매 지역으로 적지 않고, 나라는 목록대로만 쓴다.
+
 ## 2026-11-28 세션 닫음(uk: 베트남어·일본어만 남김) — 다시 열면 먼저 `~/talkverse/CHANGES.md`
 
 **11-29 임시 파일 정리(uk 전달 사용자 지시)**: `~/tts_work/fa`(11-07 시험 음성 13MB, 새 판 `~/tts_work/fa_v2` 는 둠)·`ios/Pods`·`.wrangler/`·`__pycache__`·scratchpad 삭제 → 약 13MB(build/·.dart_tool/ 은 이미 없었음). 작은 작업 로그(`data/grok/fix2.log`·`data/scene_batch.log`)는 Grok 기록이라 둠. 11-29 uk 가 fa 60편 음성을 돌림(NOTICES). 다시 빌드할 때 `flutter pub get`·`pod install`.

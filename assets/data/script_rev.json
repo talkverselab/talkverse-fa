@@ -62,11 +62,17 @@
 "dialogues/R3/work/r3_work_b2.json": "8d009eb4832c",
 "grammar/lesson1.json": "04a290f3073e",
 "grammar/sense_course.json": "257e79af468d",
+"i18n/de.json": "b8756adaefde",
+"i18n/en.json": "85e43d52fe45",
+"i18n/es.json": "48bd8b3bcf08",
+"i18n/ja.json": "0b291ee02a52",
+"i18n/pt.json": "6e150d0e5f79",
+"i18n/zh-Hant.json": "77af6ae7fdf6",
 "sentences/fa_l0_sentences.json": "5b932ea72aa9",
 "sentences/fa_l0_situations.json": "ae3890ef6a3b",
 "sentences/fa_l0_words.json": "adedb28b275c",
 "vocab/episode_words.json": "8cb80cd95f65",
 "vocab/turn_lemmas.json": "fdc34151191c"
 },
-"rev": 12
+"rev": 13
 }

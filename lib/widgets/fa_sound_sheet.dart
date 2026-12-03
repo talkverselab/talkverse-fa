@@ -140,7 +140,7 @@ class _FaSoundSheetState extends State<_FaSoundSheet> {
           ],
           const SizedBox(height: 16),
           _section(tr('👄 소리 나는 곳 · 입 모양'),
-              spots == null ? s.place : '${s.place}\n\n${tr('그림 번호')}: ${spots.map((n) => '$n ${tr(_spotKo[n] ?? '')}').join(' · ')}', color),
+              spots == null ? tr(s.place) : '${tr(s.place)}\n\n${tr('그림 번호')}: ${spots.map((n) => '$n ${tr(_spotKo[n] ?? '')}').join(' · ')}', color),
           if (vc != null) ...[
             const SizedBox(height: 14),
             Container(
@@ -173,12 +173,12 @@ class _FaSoundSheetState extends State<_FaSoundSheet> {
             ],
           ],
           const SizedBox(height: 14),
-          _section(tr('🇰🇷 한국어와 비교'), trf('비슷한 소리: {0}\n\n{1}', [s.korSim, s.korDiff]), color),
+          _section(tr('🇰🇷 한국어와 비교'), trf('비슷한 소리: {0}\n\n{1}', [tr(s.korSim), tr(s.korDiff)]), color),
           const SizedBox(height: 14),
           InkWell(
             borderRadius: BorderRadius.circular(10),
             onTap: () => TtsService.instance.speak(s.example.split('=').first.split('·').first.trim()),
-            child: _section(tr('예'), s.example, color, trailing: Icon(Icons.volume_up, size: 18, color: color)),
+            child: _section(tr('예'), tr(s.example), color, trailing: Icon(Icons.volume_up, size: 18, color: color)),
           ),
           ...widget.extra,
         ],

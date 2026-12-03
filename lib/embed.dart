@@ -16,6 +16,7 @@ import 'services/content_sync.dart';
 import 'services/dialogue_audio.dart';
 import 'services/script_sync.dart';
 import 'services/usage.dart';
+import 'screens/ui_lang_select_screen.dart';
 import 'services/turn_lemmas.dart';
 import 'services/ko_reading.dart';
 import 'services/learner_prefs.dart';
@@ -42,7 +43,7 @@ Future<void> embedInit({bool standalone = false}) async {
   appDb = AppDatabase();
   await SeedLoader(appDb).seedIfNeeded();
   await KoReadingPrefs.load();
-  await AppLangPrefs.load();
+  await UiLang.init(); // 화면 언어(설명 언어) — 번역 묶음은 서버 원고로도 받는다
   await LearnerPrefs.load();
   await AchievementService.instance.load();
   // Talkverse ID(선택 로그인) — 기다리지 않는다(오프라인이어도 앱은 바로 뜬다)
@@ -80,8 +81,8 @@ class PersianUniverseApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // 표시 언어가 바뀌면 key 가 바뀌어 앱 전체가 새로 그려진다 (홈으로 돌아감).
-    return ValueListenableBuilder<AppLang>(
-      valueListenable: AppLangPrefs.lang,
+    return ValueListenableBuilder<String>(
+      valueListenable: UiLang.notifier,
       builder: (context, lang, _) => MaterialApp(
         key: ValueKey(lang),
         title: tr('페르시아어유니버스'),
@@ -98,8 +99,21 @@ class PersianUniverseApp extends StatelessWidget {
             child: child ?? const SizedBox.shrink(),
           );
         },
-        home: syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen(),
+        home: _FirstLang(child: syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen()),
       ),
     );
   }
+}
+
+/// 처음 켰을 때 화면 언어를 고르게 하고(한 번), 고르면 본 화면으로.
+class _FirstLang extends StatefulWidget {
+  final Widget child;
+  const _FirstLang({required this.child});
+  @override
+  State<_FirstLang> createState() => _FirstLangState();
+}
+
+class _FirstLangState extends State<_FirstLang> {
+  @override
+  Widget build(BuildContext context) => UiLang.chosen ? widget.child : UiLangSelectScreen(onDone: () => setState(() {}));
 }

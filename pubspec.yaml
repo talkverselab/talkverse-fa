@@ -86,6 +86,7 @@ flutter:
     - assets/data/freq/
     - assets/data/grammar/
     - assets/data/vocab/
+    - assets/data/i18n/
     - assets/images/ipa/
 
 flutter_launcher_icons:

@@ -51,7 +51,7 @@ def main():
         files = [base] if a.endswith('.json') else sorted(Path(p) for p in glob.glob(str(base / '**/*'), recursive=True) if p.endswith(('.json', '.csv')))
         out = []
         for p in files:
-            if p.name in ('turn_lemmas.json', 'audio_manifest.json'): continue
+            if p.name in ('turn_lemmas.json', 'audio_manifest.json', '_meta.json'): continue
             if p.suffix == '.csv':
                 for r in csv.DictReader(open(p, encoding='utf-8')):
                     if HAN.search(r.get('ko') or '') and not r['ko'].startswith('제외'): out.append((r['ko'], r.get('word', '')))

@@ -1,6 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
 
 import '../services/script_sync.dart';
 import 'prefs.dart';
@@ -46,6 +49,8 @@ class UiLang {
 
   static const _key = 'ui_lang', _oldKey = 'app_lang';
   static Map<String, String> _s = const {};
+  static List<(RegExp, String)> _t = const [];
+  static final Map<String, String> _memo = {};
   static final _hangul = RegExp('[가-힣]');
 
   static String nameOf(String c) => langs.firstWhere((l) => l.$1 == c, orElse: () => langs.first).$2;
@@ -82,21 +87,67 @@ class UiLang {
     notifier.value = c;
   }
 
-  static Future<void> _load() async {
+  static Future<void> _load({bool fetch = true}) async {
+    _memo.clear();
     _s = const {};
+    _t = const [];
     if (code == 'ko') return;
+    // 화면 문구 묶음(앱 안 + 서버 원고) → 학습 자료 뜻풀이 묶음(기기에 받아 둔 것, 고른 언어 것만)
     try {
       apply(await ScriptSync.instance.load('i18n/$code.json'));
     } catch (_) {/* 묶음이 없으면 한국어 그대로 */}
+    try {
+      final f = await _contentFile(code);
+      if (f.existsSync()) apply(await f.readAsString(), add: true);
+    } catch (_) {}
+    if (fetch) _fetchContent(code).ignore();
   }
 
+  /// 묶음 한 개를 얹는다. `s` = {한국어: 번역}, `t` = [[틀, 번역 틀]] (`{0}` 자리에 학습자 이름 등이 들어간 문장).
   @visibleForTesting
-  static void apply(String raw) {
-    final s = <String, String>{};
-    ((json.decode(raw) as Map<String, dynamic>)['s'] as Map<String, dynamic>? ?? const {}).forEach((k, v) {
-      if (v is String && v.isNotEmpty) s[k] = v;
+  static void apply(String raw, {bool add = false}) {
+    final j = json.decode(raw) as Map<String, dynamic>;
+    final s = add ? Map<String, String>.of(_s) : <String, String>{};
+    final t = add ? List<(RegExp, String)>.of(_t) : <(RegExp, String)>[];
+    (j['s'] as Map<String, dynamic>? ?? const {}).forEach((k, v) {
+      if (v is String && v.isNotEmpty) s.putIfAbsent(k, () => v);   // 먼저 얹은 화면 문구가 이긴다
     });
+    for (final e in (j['t'] as List? ?? const [])) {
+      final ko = e[0] as String, tr = e[1] as String;
+      if (tr.isEmpty) continue;
+      final parts = ko.split(RegExp(r'\{\d+\}'));
+      final order = RegExp(r'\{(\d+)\}').allMatches(ko).map((m) => m[1]!).toList();
+      var out = tr;
+      for (var i = 0; i < order.length; i++) {
+        out = out.replaceAll('{${order[i]}}', '\u0001$i\u0002');
+      }
+      t.add((RegExp('^${parts.map(RegExp.escape).join('(.+?)')}\$', dotAll: true), out));
+    }
+    _memo.clear();
     _s = s;
+    _t = t;
+  }
+
+  /// 학습 자료 뜻풀이 묶음(회화 뜻·낱말 뜻·문법 설명) — 언어마다 크므로 고른 언어 것만, 서버 자리
+  /// `script/fa/i18n_content/<코드>.json` 에서 받는다. 서버 파일이 바뀌면(ETag) 다시 받아 다음 화면부터 쓴다.
+  static Future<File> _contentFile(String c) async => File('${(await getApplicationSupportDirectory()).path}/fa_i18n_content_$c.json');
+
+  static Future<void> _fetchContent(String c) async {
+    try {
+      final p = await Prefs.getInstance();
+      final tagKey = 'i18n_content_etag_$c';
+      final f = await _contentFile(c);
+      final r = await http.get(
+        Uri.parse('${ScriptSync.root}/i18n_content/$c.json'),
+        headers: {if (f.existsSync() && p.getString(tagKey) != null) 'If-None-Match': p.getString(tagKey)!},
+      ).timeout(const Duration(seconds: 40));
+      if (r.statusCode != 200) return;
+      json.decode(utf8.decode(r.bodyBytes)); // 깨진 것은 쓰지 않는다
+      await f.writeAsBytes(r.bodyBytes, flush: true);
+      final tag = r.headers['etag'];
+      if (tag != null) await p.setString(tagKey, tag);
+      if (c == code) await _load(fetch: false);   // 다음에 그리는 화면부터 쓴다(지금 화면을 갈아엎지 않는다)
+    } catch (_) {/* 없거나 끊기면 다음에 */}
   }
 
   /// 「맥락@문구」 꼴 — 한 글자짜리처럼 뜻이 갈리는 문구에 번역 담당이 볼 맥락을 붙인 것(예: `요일@월`, `모음도@앞`).
@@ -111,8 +162,22 @@ class UiLang {
     final hit = _s[ko];
     if (hit != null) return hit;
     if (_ctx.hasMatch(ko)) return _plain(ko);
+    final m = _memo[ko];
+    if (m != null) return m;
+    var out = ko;
     final trimmed = ko.trim();
     final h2 = trimmed.length != ko.length ? _s[trimmed] : null;
-    return h2 == null ? ko : ko.replaceFirst(trimmed, h2);
+    if (h2 != null) {
+      out = ko.replaceFirst(trimmed, h2);
+    } else {
+      for (final (re, tpl) in _t) {
+        final mm = re.firstMatch(ko);
+        if (mm == null) continue;
+        out = tpl.replaceAllMapped(RegExp('\u0001(\\d+)\u0002'), (x) => tr(mm.group(int.parse(x[1]!) + 1) ?? ''));
+        break;
+      }
+    }
+    if (_memo.length > 4000) _memo.clear();
+    return _memo[ko] = out;
   }
 }

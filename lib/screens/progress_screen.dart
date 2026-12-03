@@ -1,5 +1,7 @@
 import 'package:drift/drift.dart' hide Column;
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../core/tr_text.dart';
 
 import '../widgets/achievement_desk.dart';
 import '../widgets/achieve_panel.dart';

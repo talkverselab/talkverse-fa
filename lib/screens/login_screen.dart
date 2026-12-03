@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../core/tr_text.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../core/l10n.dart';

@@ -1,6 +1,8 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../core/tr_text.dart';
 
 import 'package:flutter/services.dart';
 import '../core/embed_env.dart';

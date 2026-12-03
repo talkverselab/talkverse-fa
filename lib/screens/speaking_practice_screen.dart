@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:drift/drift.dart' hide Column;
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../core/tr_text.dart';
 
 import '../services/achievements.dart';
 import '../core/prefs.dart';

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:persian_universe/core/tr_text.dart' as tt;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:persian_universe/core/l10n.dart';
 import 'package:persian_universe/core/theme.dart';
@@ -31,6 +32,19 @@ void main() {
     expect(tr('سلام'), 'سلام');
     UiLang.code = 'ko';
     expect(tr('저장'), '저장');
+  });
+
+  testWidgets('뜻풀이 묶음: 화면 문구 뒤에 얹고(화면 문구가 이김), 이름 틀과 Text 가 따라간다', (t) async {
+    UiLang.code = 'en';
+    UiLang.apply('{"s":{"저장":"Save"}}');
+    UiLang.apply('{"s":{"저장":"Store","안녕하세요":"Hello"},"t":[["{0} 씨, 반가워요","Nice to meet you, {0}"]]}', add: true);
+    expect(tr('저장'), 'Save');
+    expect(tr('안녕하세요'), 'Hello');
+    expect(tr('Alex 씨, 반가워요'), 'Nice to meet you, Alex');
+    await t.pumpWidget(const MaterialApp(home: tt.Text('안녕하세요')));
+    expect(find.text('Hello'), findsOneWidget);
+    UiLang.code = 'ko';
+    UiLang.apply('{"s":{}}');
   });
 
   testWidgets('고르기 화면: 언어를 누르고 OK → 저장되고 onDone', (t) async {

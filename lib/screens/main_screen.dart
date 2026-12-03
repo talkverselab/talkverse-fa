@@ -2,7 +2,9 @@ import 'l0_course_screen.dart';
 import 'sense_course_screen.dart';
 import 'custom_script_screen.dart';
 import 'curriculum_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../core/tr_text.dart';
 
 import 'alphabet_screen.dart';
 import 'keyboard_screen.dart';

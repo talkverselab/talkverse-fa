@@ -1,7 +1,9 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart' hide Column;
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../core/tr_text.dart';
 
 import '../core/theme.dart';
 import '../data/db/app_database.dart';

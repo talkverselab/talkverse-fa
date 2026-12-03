@@ -4,6 +4,8 @@
 
 **12-03 따라 말하기(섀도잉)용 새 회화 프롬프트(전자책 세션 전달 — fa 창 사용자 확인 전)**: `tools/gemini_shadow_fa.py`(`build` → `data/review/shadow/<편id>_prompt.md` 50편: L1 20편×8줄·핵심 표현 3, L2 30편×12줄·핵심 표현 5, 주제 6묶음, 얼굴 보고 하는 입말, 핵심 표현 굵게+풀이). **12-03 1편(`l1_01`)만 시험으로 받음 — 형식 통과, 구글 로그인 살아 있음. 나머지 49편은 자동 모드가 막아 사용자 「진행」 대기**(`GEMINI_CDP_PORT=9246 /usr/bin/python3 tools/gemini_shadow_fa.py send`, 크롬·터널은 닫아 둠). 핵심 표현 표시는 대괄호(굵은 글씨는 답에서 사라짐). uk 12-03: 지울 것은 Gemini 가 **쓴** 회화만 = fa 는 리뷰 대기 L1 채팅 20편(앱에 안 들어감), 앱 회화 60편은 대상 아님. 옛 도구 `tools/gemini_write_fa.py`(언어교류 앱 채팅 20편)와 받은 답 `data/review/l1chat/` 는 지우지 않았다 — 사용자가 이 창에서 ① 옛 프롬프트 삭제 ② 리뷰 대기 중인 L1 20편을 버릴지 ③ 편 수·줄 수 ④ 보내기를 정하면 진행.
 
+**12-03 새 회화 방식 바뀜(uk 전달: Gemini 작성 멈춤 → Claude 밑글 → GB10 젬마 바꿔 말하기 → Claude 검토 → Gemini 검수 → 저장소에만 저장)**: 밑글 49편 씀(`data/review/shadow/draft_src/l1.txt·l2a.txt·l2b.txt` → `tools/shadow_draft_fa.py` → `draft/<편id>.json`; L1 19편×8줄·표현 3, L2 30편×12줄·표현 5). `l1_01` 은 Gemini 가 쓴 것(`l1_01_gemini.md`)이라 따로 둠 — 쓸지는 사용자가 정함. 젬마: `python3 tools/gemma_para_fa.py [편id…]` → `gemma/<편id>.json`(줄마다 변형 2개, 한 편 4분쯤, 여러 언어 세션이 같은 서비스를 써서 줄이 김; 이미 받은 편은 건너뜀). **남은 것**: ① 젬마 49편 받기(L1 먼저 돌리는 중, 끝나면 L2) ② 줄마다 변형 검토해 본문 고르기(통과한 변형이 없으면 밑글을 두고 표시) ③ Gemini 검수(보내기는 자동 모드가 막을 수 있음 — 사용자 확인) ④ `final/` 로 저장·커밋. 앱·운영 서버·리뷰 페이지·음성에는 넣지 않는다. 49편을 Gemini 에 쓰게 하던 일은 취소.
+
 ## 2026-11-28 세션 닫음(uk: 베트남어·일본어만 남김) — 다시 열면 먼저 `~/talkverse/CHANGES.md`
 
 **11-29 임시 파일 정리(uk 전달 사용자 지시)**: `~/tts_work/fa`(11-07 시험 음성 13MB, 새 판 `~/tts_work/fa_v2` 는 둠)·`ios/Pods`·`.wrangler/`·`__pycache__`·scratchpad 삭제 → 약 13MB(build/·.dart_tool/ 은 이미 없었음). 작은 작업 로그(`data/grok/fix2.log`·`data/scene_batch.log`)는 Grok 기록이라 둠. 11-29 uk 가 fa 60편 음성을 돌림(NOTICES). 다시 빌드할 때 `flutter pub get`·`pod install`.

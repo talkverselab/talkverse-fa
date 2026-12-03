@@ -446,7 +446,7 @@ const Map<String, String> kDictEn = {
   '회화 2단계 이상(중급·고급) 모든 편': 'All conversations from level 2 (intermediate · advanced)',
   '문법 3스텝부터 끝까지': 'Grammar from step 3 to the end',
   '언어감각 익히기 S{0}부터 끝까지': 'Language Sense from S{0} to the end',
-  '커리큘럼 1단계·회화 1단계·문자와 발음·단어·문법 1~2스텝·언어감각 S1~S{0} 무료': 'Curriculum stage 1, conversation level 1, letters & pronunciation, words, grammar steps 1–2 and Language Sense S1–S{0} are free',
+  'L0 문장 전부·회화 1단계 절반·2~3단계 다섯 편씩·문자와 발음·단어·문법 1~2스텝·언어감각 S1~S{0} 무료': 'Free: all L0 sentences, half of conversation level 1, five episodes each in levels 2–3, letters & pronunciation, words, grammar steps 1–2, Language Sense S1–S{0}',
   '지금 스토어에 연결할 수 없습니다. 잠시 뒤 다시 시도해 주세요.': 'Can\'t reach the store right now. Please try again in a moment.',
   '다시 시도': 'Try again',
 };
@@ -870,7 +870,7 @@ const Map<String, String> kDictJa = {
   '회화 2단계 이상(중급·고급) 모든 편': '会話2段階以上(中級・上級)の全編',
   '문법 3스텝부터 끝까지': '文法 ステップ3から最後まで',
   '언어감각 익히기 S{0}부터 끝까지': '言語感覚 S{0}から最後まで',
-  '커리큘럼 1단계·회화 1단계·문자와 발음·단어·문법 1~2스텝·언어감각 S1~S{0} 무료': 'カリキュラム1段階・会話1段階・文字と発音・単語・文法ステップ1〜2・言語感覚S1〜S{0}は無料',
+  'L0 문장 전부·회화 1단계 절반·2~3단계 다섯 편씩·문자와 발음·단어·문법 1~2스텝·언어감각 S1~S{0} 무료': 'L0の文すべて・会話1段階の半分・2~3段階は5編ずつ・文字と発音・単語・文法ステップ1~2・言語感覚S1~S{0}は無料',
   '지금 스토어에 연결할 수 없습니다. 잠시 뒤 다시 시도해 주세요.': '現在ストアに接続できません。しばらくしてからもう一度お試しください。',
   '다시 시도': 'もう一度',
 };
@@ -1294,7 +1294,7 @@ const Map<String, String> kDictZh = {
   '회화 2단계 이상(중급·고급) 모든 편': '第2阶段以上(中级·高级)的全部对话',
   '문법 3스텝부터 끝까지': '语法 第3步到最后',
   '언어감각 익히기 S{0}부터 끝까지': '语感训练 S{0}到最后',
-  '커리큘럼 1단계·회화 1단계·문자와 발음·단어·문법 1~2스텝·언어감각 S1~S{0} 무료': '课程第1阶段、会话第1阶段、文字与发音、单词、语法第1~2步、语感S1~S{0}免费',
+  'L0 문장 전부·회화 1단계 절반·2~3단계 다섯 편씩·문자와 발음·단어·문법 1~2스텝·언어감각 S1~S{0} 무료': 'L0句子全部、会话第1阶段的一半、第2~3阶段各5篇、文字与发音、单词、语法第1~2步、语感S1~S{0}免费',
   '지금 스토어에 연결할 수 없습니다. 잠시 뒤 다시 시도해 주세요.': '暂时无法连接商店，请稍后再试。',
   '다시 시도': '重试',
 };

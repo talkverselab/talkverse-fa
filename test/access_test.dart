@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:persian_universe/screens/sense_course_screen.dart';
 import 'package:persian_universe/services/access.dart';
 import 'package:persian_universe/services/curriculum_service.dart';
+import 'package:persian_universe/services/dialogue_service.dart';
 
 /// 무료/유료 경계 — PAYWALL_SPEC §2(2026-11-23).
 void main() {
@@ -69,6 +70,17 @@ void main() {
     expect(Access.canSense(2), isFalse);
     Access.premiumOverride = true;
     expect(Access.canSense(6), isTrue);
+  });
+
+  test('회화 편: 편 파일의 free 표시가 먼저, 없으면 레벨 규칙', () {
+    Dialogue d(String r, bool? f) => Dialogue(id: 'x', region: r, island: 'life', title: '', emoji: '', scene: '', speakers: const {}, genders: const {}, expressions: const [], turns: const [], free: f);
+    Access.premiumOverride = false;
+    expect(Access.canDialogue(d('R1', false)), isFalse);
+    expect(Access.canDialogue(d('R3', true)), isTrue);
+    expect(Access.canDialogue(d('R1', null)), isTrue);
+    expect(Access.canDialogue(d('R2', null)), isFalse);
+    Access.premiumOverride = true;
+    expect(Access.canDialogue(d('R1', false)), isTrue);
   });
 
   test('회화: R1 무료 · R2 잠김', () {

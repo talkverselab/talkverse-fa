@@ -105,7 +105,7 @@ class _TodayCut extends StatelessWidget {
       const SizedBox(height: 10),
       FilledButton.icon(
         onPressed: () async {
-          if (await Access.ensure(context, Access.canRegion(d.region)) && context.mounted) openPane(context, (_) => DialogueScreen(dialogue: d));
+          if (await Access.ensure(context, Access.canDialogue(d)) && context.mounted) openPane(context, (_) => DialogueScreen(dialogue: d));
         },
         style: FilledButton.styleFrom(backgroundColor: AppColors.beni, foregroundColor: Colors.white, shape: const StadiumBorder(), visualDensity: VisualDensity.compact),
         icon: const Icon(Icons.menu_book_rounded, size: 18),
@@ -157,7 +157,7 @@ class _IslandRow extends StatelessWidget {
             leading: Text(DialogueService.islandEmoji[island] ?? '💬', style: const TextStyle(fontSize: 26)),
             title: Text(tr(DialogueService.islandKo[island] ?? island), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
             subtitle: Text(trf('{0}편', [count]), style: const TextStyle(fontSize: 11, color: AppColors.muted)),
-            trailing: Icon(Access.canRegion(lv) ? Icons.chevron_right : Icons.lock_outline, color: AppColors.muted),
+            trailing: Icon(DialogueService.instance.list(region: lv, island: island).any(Access.canDialogue) ? Icons.chevron_right : Icons.lock_outline, color: AppColors.muted),
           ),
         ),
       );
@@ -189,14 +189,14 @@ class DialogueListScreen extends StatelessWidget {
             child: Material(
               color: Colors.transparent,
               child: ListTile(
-                // R2 이상은 이용권(PAYWALL_SPEC §2) — 목록에는 자물쇠로 보이고, 누르면 결제 화면
+                // 무료 편(편 파일 free) 밖은 이용권 — 목록에는 자물쇠로 보이고, 누르면 결제 화면
                 onTap: () async {
-                  if (await Access.ensure(context, Access.canRegion(d.region)) && context.mounted) openPane(context, (_) => DialogueScreen(dialogue: d));
+                  if (await Access.ensure(context, Access.canDialogue(d)) && context.mounted) openPane(context, (_) => DialogueScreen(dialogue: d));
                 },
                 leading: Text(d.emoji, style: const TextStyle(fontSize: 24)),
                 title: Text(d.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
                 subtitle: Text(d.scene, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.3)),
-                trailing: Access.canRegion(d.region)
+                trailing: Access.canDialogue(d)
                     ? Text(trf('{0}턴', [d.turns.length]), style: const TextStyle(fontSize: 11, color: AppColors.muted))
                     : const Icon(Icons.lock_outline, size: 18, color: AppColors.muted),
               ),

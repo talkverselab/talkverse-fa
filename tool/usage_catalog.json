@@ -17,7 +17,7 @@
   },
   {
    "page": "r1_culture_a4",
-   "tier": "free",
+   "tier": "pro",
    "title": "딱 한 집만"
   },
   {
@@ -37,17 +37,17 @@
   },
   {
    "page": "r1_friends_a4",
-   "tier": "free",
+   "tier": "pro",
    "title": "이제 「토」"
   },
   {
    "page": "r1_friends_a5",
-   "tier": "free",
+   "tier": "pro",
    "title": "차 한 잔만"
   },
   {
    "page": "r1_friends_b1",
-   "tier": "free",
+   "tier": "pro",
    "title": "나는 사자"
   },
   {
@@ -62,17 +62,17 @@
   },
   {
    "page": "r1_life_a4",
-   "tier": "free",
+   "tier": "pro",
    "title": "배불러요, 정말로요"
   },
   {
    "page": "r1_life_a5",
-   "tier": "free",
+   "tier": "pro",
    "title": "곧 가요"
   },
   {
    "page": "r1_life_a6",
-   "tier": "free",
+   "tier": "pro",
    "title": "네 번 태운 수프"
   },
   {
@@ -87,17 +87,17 @@
   },
   {
    "page": "r1_love_a3",
-   "tier": "free",
+   "tier": "pro",
    "title": "내일도 와?"
   },
   {
    "page": "r1_love_a4",
-   "tier": "free",
+   "tier": "pro",
    "title": "차는 내가 쏜다"
   },
   {
    "page": "r1_love_a5",
-   "tier": "free",
+   "tier": "pro",
    "title": "아직 연습 중"
   },
   {
@@ -112,7 +112,7 @@
   },
   {
    "page": "r1_survival_s3",
-   "tier": "free",
+   "tier": "pro",
    "title": "안 멀다니까요"
   },
   {
@@ -127,22 +127,22 @@
   },
   {
    "page": "r1_travel_a3",
-   "tier": "free",
+   "tier": "pro",
    "title": "못 보신 겁니다"
   },
   {
    "page": "r1_travel_a4",
-   "tier": "free",
+   "tier": "pro",
    "title": "사진 한 장만"
   },
   {
    "page": "r1_travel_a5",
-   "tier": "free",
+   "tier": "pro",
    "title": "시장 어디예요?"
   },
   {
    "page": "r2_culture_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "파란 그림 얼마예요?"
   },
   {
@@ -152,7 +152,7 @@
   },
   {
    "page": "r2_friends_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "지는 사람이 산다"
   },
   {
@@ -167,7 +167,7 @@
   },
   {
    "page": "r2_life_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "열이야, 열둘이야?"
   },
   {
@@ -182,7 +182,7 @@
   },
   {
    "page": "r2_love_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "손 대신 스케치북"
   },
   {
@@ -197,7 +197,7 @@
   },
   {
    "page": "r2_study_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "그럼 지금 들어오세요"
   },
   {
@@ -227,7 +227,7 @@
   },
   {
    "page": "r3_culture_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "여기 제 자리인데요"
   },
   {
@@ -237,7 +237,7 @@
   },
   {
    "page": "r3_friends_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "딱 2분만"
   },
   {
@@ -252,7 +252,7 @@
   },
   {
    "page": "r3_life_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "관리비 내러 왔을 뿐인데"
   },
   {
@@ -262,7 +262,7 @@
   },
   {
    "page": "r3_love_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "커피 안 좋아해"
   },
   {
@@ -272,7 +272,7 @@
   },
   {
    "page": "r3_study_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "서명 한 장"
   },
   {

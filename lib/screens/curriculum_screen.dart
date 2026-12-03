@@ -78,7 +78,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
   }
 
   Future<void> _startCourse() async {
-    if (!await Access.ensure(context, Access.canStage(_st.level))) return;
+    if (!await Access.ensure(context, Access.canStage(_st.level) && _picked.every((id) => _free(id)))) return;
     await _svc.startCourse(_picked.toList());
     setState(() {
       _picking = false;
@@ -86,15 +86,21 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
     });
   }
 
+  /// 편 단위 잠금(무료 범위 12-03) — 무료 단계 안에서도 무료 표시가 없는 편은 이용권.
+  bool _free(String id) {
+    final d = DialogueService.instance.byId(id);
+    return d == null || Access.canDialogue(d);
+  }
+
   Future<void> _practice(Dialogue d) async {
-    if (!await Access.ensure(context, Access.canStage(_st.level)) || !mounted) return;
+    if (!await Access.ensure(context, Access.canStage(_st.level) && Access.canDialogue(d)) || !mounted) return;
     await openFull(context, (_) => CurriculumPracticeScreen(dialogue: d));
     if (mounted) setState(() {});
   }
 
   Future<void> _exam() async {
-    if (!await Access.ensure(context, Access.canStage(_st.level)) || !mounted) return;
     final c = _st.course!;
+    if (!await Access.ensure(context, Access.canStage(_st.level) && c.dialogueIds.every(_free)) || !mounted) return;
     final ds = [for (final id in c.dialogueIds) DialogueService.instance.byId(id)].whereType<Dialogue>().toList();
     final per = examPerDialogue(ds.length);
     final seed = DateTime.now().millisecondsSinceEpoch;

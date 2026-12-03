@@ -100,7 +100,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   _row(Icons.check_circle, trf('언어감각 익히기 S{0}부터 끝까지', [Access.freeSenseLevels + 1])),
                   if (kCustomScriptLive) _row(Icons.check_circle, tr('맞춤 회화 만들기')),
                   _row(Icons.check_circle, (isIOS ? tr('로그인하면 아이폰·아이패드 어디서나') : tr('로그인하면 안드로이드 기기 어디서나'))),
-                  _row(Icons.check_circle_outline, trf('커리큘럼 1단계·회화 1단계·문자와 발음·단어·문법 1~2스텝·언어감각 S1~S{0} 무료', [Access.freeSenseLevels]), muted: true),
+                  _row(Icons.check_circle_outline, trf('L0 문장 전부·회화 1단계 절반·2~3단계 다섯 편씩·문자와 발음·단어·문법 1~2스텝·언어감각 S1~S{0} 무료', [Access.freeSenseLevels]), muted: true),
                   const SizedBox(height: 10),
                   Text(tr('페르시아어'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.sumiLight)),
                   const SizedBox(height: 6),

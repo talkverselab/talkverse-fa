@@ -17,7 +17,7 @@ add = lambda page, tier, title: pages.append({'page': page, 'tier': tier, 'title
 
 for f in sorted(glob.glob(f'{A}/dialogues/*/*/*.json')):
     e = J(f)
-    add(e['id'], 'free' if e.get('region') == 'L1' or e['id'] in free_ids else 'pro', e.get('title') or e['id'])
+    add(e['id'], 'free' if e.get('region') == 'L1' or e.get('free', e['id'] in free_ids) else 'pro', e.get('title') or e['id'])
 
 levels = [l for l in J(f'{A}/grammar/sense_course.json')['levels'] if l.get('lessons')]
 for i, lv in enumerate(levels):

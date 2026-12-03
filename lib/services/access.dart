@@ -1,3 +1,4 @@
+import 'dialogue_service.dart';
 import 'package:flutter/widgets.dart';
 
 import '../data/entitlement.dart';
@@ -45,6 +46,10 @@ class Access {
 
   static bool canStage(String? lv) => premium || stageFree(lv);
   static bool canRegion(String region) => premium || regionFree(region);
+
+  /// 회화 한 편 — 편 파일의 free 표시가 먼저(무료 범위 12-03: 1단계 절반 · 2·3단계 다섯 편씩), 없으면 레벨 규칙.
+  static bool dialogueFree(Dialogue d) => d.free ?? regionFree(d.region);
+  static bool canDialogue(Dialogue d) => premium || dialogueFree(d);
   static bool canStep(int step) => premium || stepFree(step);
   static bool canSense(int index) => premium || senseFree(index);
 

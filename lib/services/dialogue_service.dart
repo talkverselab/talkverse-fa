@@ -87,6 +87,7 @@ class Dialogue {
   final List<String> expressions;
   final List<DialogueTurn> turns;
   final String? art;
+  final bool? free; // 이용권 없이 열리는 편인가(편 파일의 free — 서버 원고로 바꿀 수 있음). 없으면 레벨 규칙.
   const Dialogue({
     required this.id,
     required this.region,
@@ -99,6 +100,7 @@ class Dialogue {
     required this.expressions,
     required this.turns,
     this.art,
+    this.free,
   });
 
   /// 새 편 파일(`R<n>/<주제>/<편 id>.json`). 화자 성별은 편 `cast` 목소리 이름으로(없으면 학습자 설정).
@@ -117,6 +119,7 @@ class Dialogue {
       expressions: ((j['expressions'] as List?) ?? const []).map((e) => '$e').toList(),
       turns: ((j['turns'] as List?) ?? const []).map((t) => DialogueTurn.fromL1(t as Map<String, dynamic>)).toList(),
       art: j['art'] as String?,
+      free: j['free'] as bool?,
     );
   }
 

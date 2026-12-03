@@ -1,5 +1,6 @@
 {
   "id": "r2_life_b2",
+  "free": false,
   "region": "R2",
   "island": "life",
   "kind": "long",

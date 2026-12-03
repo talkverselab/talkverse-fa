@@ -1,5 +1,10 @@
 # HANDOFF — talkverse-fa (페르시아어 유니버스)
 
+**12-03 밤 — 세션 닫음(M6 허브 전달 사용자 지시). 다음에 열면 할 일, 차례대로:**
+1. **새 회화 검수 이어가기(사용자 fa 창 「검수 진행해」 12-03)**: 50편 가운데 7편 답 받음(`data/review/shadow/review/l1_01~l1_07_gemini.md`, 모드 「자동」). 남은 43편 = `data/gemini/shadow/list.tsv` 에서 답 파일이 없는 줄만 골라 `GEMINI_CDP_PORT=9246 /usr/bin/python3 tools/gemini_batch.py <목록> -j 1 --gap 60`(한 번에 한 편). 크롬: M4 에서 `open -na "Google Chrome" --args --remote-debugging-port=9246 --user-data-dir=$HOME/chrome-grok-fa --no-first-run https://gemini.google.com` + M6 에서 `ssh -f -N -L 9246:127.0.0.1:9246 macmini4`(끝나면 둘 다 끔 — 지금은 꺼 둠). 프롬프트 `data/gemini/shadow/<편>.txt`.
+2. 답에서 **실제 오류만** 반영해 `picked/<편>.json` 확정(깐깐한 취향 지적은 버림) → 사용자 검토를 기다리지 않고 앱·서버에 넣음(NOTICES 45f54f75; 앱 회화 JSON 꼴로 바꾸기·독음·turn_lock·script_publish 가 필요) → CI 빌드 → Zealot → `~/talkverse/BUILD_DONE.tsv` 한 줄 + 진행률 아티팩트 맨 위 두 줄 고침(휴대폰 알림은 보내지 않음).
+3. 화면 문구 Fable 다시 옮기기는 아래 「멈춤」 그대로(Fable 한도 12-08 09:00 풀림, 사용자 다음 지시 뒤).
+
 **12-03 밤 — 멈춤(uk 전달 사용자 「언어세션에 지금 하던 작업 다 멈추고」). 다음 지시가 올 때까지 새 작업·하위 에이전트·빌드·올리기 없음, uk 에 보고도 안 보냄.**
 - **화면 문구 Fable 로 전부 다시 옮기기(「메뉴전부다시」, NOTICES e4801da1) — 21개 언어 중 2개에서 멈춤.** 끝난 것: `en`·`ja`(각 839 + 빈 값 2, `tr_all.py check` OK → `data/i18n/tr/en.json`·`ja.json` 은 새 판으로 바뀜, **아직 `pack_ui.py`·서버 올리기 안 함 — 앱·서버는 옛 haiku 판 그대로**). 돌다 끊긴 것: `zh-Hant`·`es`(Fable 한도 429, 12-08 09:00 풀림 — `data/i18n/tr_in2/<코드>/` 에 구간 파일이 일부만 있을 수 있음, 다시 할 때는 그 폴더를 비우고 처음부터). 안 한 것: fr de it pt nl id ms th vi fil my km lo hi uz kk mn.
 - 방법: 지침 `data/i18n/TRANSLATE_ALL_NOTE.md` + `TRANSLATE_BRIEF.md`, 구간 파일 `data/i18n/tr_in2/<코드>/0…800.json`(git 제외) → `python3 tools/i18n/tr_all.py check <코드>`(옛 번역·vi 번역을 끌어오지 않음) → 다 끝나면 `python3 tools/i18n/pack_ui.py` → `python3 tools/script_publish.py --publish` → uk 에 「메뉴 다시 옮김 — n문구 × 20」. 하위 에이전트는 Fable, 한 번에 2개.

@@ -4,6 +4,11 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 const Map<String, String> kDictEn = {
+  '부록': 'Appendix',
+  '매일 읽으세요': 'Read it every day',
+  '달성률': 'Progress',
+  '전체 달성률': 'Overall progress',
+  '배지': 'Badges',
   '새 단어 {0} / {1}': 'New words {0} / {1}',
   '소리 끄기': 'Sound off',
   '소리 켜기': 'Sound on',
@@ -460,6 +465,11 @@ const Map<String, String> kDictEn = {
 };
 
 const Map<String, String> kDictJa = {
+  '부록': '付録',
+  '매일 읽으세요': '毎日読んでください',
+  '달성률': '達成率',
+  '전체 달성률': '全体の達成率',
+  '배지': 'バッジ',
   '새 단어 {0} / {1}': '新しい単語 {0} / {1}',
   '소리 끄기': '音を消す',
   '소리 켜기': '音を出す',
@@ -892,6 +902,11 @@ const Map<String, String> kDictJa = {
 };
 
 const Map<String, String> kDictZh = {
+  '부록': '附录',
+  '매일 읽으세요': '每天读一读',
+  '달성률': '完成率',
+  '전체 달성률': '总完成率',
+  '배지': '徽章',
   '새 단어 {0} / {1}': '新词 {0} / {1}',
   '소리 끄기': '关闭声音',
   '소리 켜기': '打开声音',

@@ -413,29 +413,25 @@ class _TodayMissionState extends State<_TodayMission> {
 class _MenuGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    // 차례(vi 12-03 체크리스트 2-1·2-13): 정규과정 = 언어감각(매일 읽기) → L0 → 회화 → 절벽 단어 · 기초 · 연습 · 맨 아래 부록.
     final sections = <(String, List<_MenuItem>)>[
-      // 정규과정 — 언어감각 익히기(헝가리어앱·일본어앱 구조, 2026-11-22, 문장은 Claude 작성)
       (tr('정규과정'), [
+        _MenuItem(label: tr('언어감각 익히기'), sub: tr('매일 읽으세요'), badge: 'S', color: AppColors.ai,
+          builder: (_) => const SenseCourseScreen()),
         _MenuItem(label: tr('L0 자주 쓰는 문장'), sub: 'جمله‌های پرکاربرد', badge: '۰', color: AppColors.farsi,
           builder: (_) => const L0CourseScreen()),
-        _MenuItem(label: tr('언어감각 익히기'), sub: 'حس زبان', badge: 'S', color: AppColors.ai,
-          builder: (_) => const SenseCourseScreen()),
+        _MenuItem(label: tr('회화'), sub: 'گفتگو', badge: 'Ch', color: AppColors.beni,
+          builder: (_) => const DialogueHomeScreen()),
+        _MenuItem(label: tr('절벽 단어'), sub: 'L0~L4 · 1,317', badge: 'F', color: AppColors.farsi,
+          builder: (_) => const WordFreqScreen()),
       ]),
       (tr('기초'), [
         _MenuItem(label: tr('문자와 발음'), sub: 'الفبا', badge: 'ا', color: AppColors.farsi,
           builder: (_) => const AlphabetScreen()),
-        _MenuItem(label: tr('키보드 연습'), sub: tr('페르시아어 키보드로 따라 치기'), badge: '⌨️', color: AppColors.oliva,
-          builder: (_) => const KeyboardScreen()),
-      ]),
-      (tr('문법'), [
         _MenuItem(label: tr('문법'), sub: 'دستور', badge: 'G', color: AppColors.rojoDeep,
           builder: (_) => const GrammarHubScreen()),
-        _MenuItem(label: tr('동사 활용'), sub: 'صرف فعل', badge: 'V', color: AppColors.irregular,
-          builder: (_) => const VerbScreen()),
       ]),
-      (tr('회화'), [
-        _MenuItem(label: tr('회화'), sub: 'گفتگو', badge: 'Ch', color: AppColors.beni,
-          builder: (_) => const DialogueHomeScreen()),
+      (tr('연습'), [
         _MenuItem(label: tr('문장 말하기'), sub: tr('한글 보고 페르시아어로 · 10초/5초/2초'), badge: '🎙', color: AppColors.rojo,
           builder: (_) => const SpeakingPracticeScreen()),
         _MenuItem(label: tr('문장 카드'), sub: 'جمله‌ها', badge: 'S', color: AppColors.tinta,
@@ -445,9 +441,13 @@ class _MenuGrid extends StatelessWidget {
           _MenuItem(label: tr('맞춤 회화 만들기'), sub: tr('주제·상황·레벨 → 나만의 1편 · 첫 편 무료'), badge: '✨', color: AppColors.beni,
             builder: (_) => const CustomScriptScreen()),
       ]),
-      (tr('단어'), [
-        _MenuItem(label: tr('절벽 단어'), sub: 'L0~L4 · 1,317', badge: 'F', color: AppColors.farsi,
-          builder: (_) => const WordFreqScreen()),
+      // 「에피소드」(옛 L1 5편, Grok 미경유)는 사용자 원칙(11-18·11-22)에 따라 숨김 — Grok 으로 다시 쓰면 다시 보임. 화면 파일은 그대로.
+      // 부록 — 정규과정 밖의 자료(키보드 연습·동사 활용·주제 단어·표현·청크 검색).
+      (tr('부록'), [
+        _MenuItem(label: tr('키보드 연습'), sub: tr('페르시아어 키보드로 따라 치기'), badge: '⌨️', color: AppColors.oliva,
+          builder: (_) => const KeyboardScreen()),
+        _MenuItem(label: tr('동사 활용'), sub: 'صرف فعل', badge: 'V', color: AppColors.irregular,
+          builder: (_) => const VerbScreen()),
         _MenuItem(label: tr('단어'), sub: 'واژه‌ها', badge: 'W', color: AppColors.oliva,
           builder: (_) => const TopicVocabScreen()),
         _MenuItem(label: tr('단어 카드'), sub: 'کارت‌ها', badge: 'R', color: AppColors.gualdaDeep,
@@ -456,9 +456,6 @@ class _MenuGrid extends StatelessWidget {
           builder: (_) => TopicVocabScreen(
               title: tr('주제별 표현'),
               asset: 'assets/data/vocab/travel_expressions.json')),
-      ]),
-      // 「에피소드」(옛 L1 5편, Grok 미경유)는 사용자 원칙(11-18·11-22)에 따라 숨김 — Grok 으로 다시 쓰면 다시 보임. 화면 파일은 그대로.
-      (tr('참고'), [
         _MenuItem(label: tr('청크 검색'), sub: 'جستجو', badge: '🔍', color: AppColors.gualdaDeep,
           builder: (_) => const ChunkSearchScreen()),
       ]),

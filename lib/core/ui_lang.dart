@@ -99,11 +99,18 @@ class UiLang {
     _s = s;
   }
 
+  /// 「맥락@문구」 꼴 — 한 글자짜리처럼 뜻이 갈리는 문구에 번역 담당이 볼 맥락을 붙인 것(예: `요일@월`, `모음도@앞`).
+  /// 화면에는 @ 뒤만 나온다.
+  static final _ctx = RegExp(r'^[가-힣A-Za-z]{1,8}@');
+  static String _plain(String ko) => ko.replaceFirst(_ctx, '');
+
   /// 한국어 문장을 고른 화면 언어로. 표에 없으면 그대로.
   static String tr(String ko) {
-    if (code == 'ko' || ko.isEmpty || !_hangul.hasMatch(ko)) return ko;
+    if (ko.isEmpty || !_hangul.hasMatch(ko)) return ko;
+    if (code == 'ko') return _plain(ko);
     final hit = _s[ko];
     if (hit != null) return hit;
+    if (_ctx.hasMatch(ko)) return _plain(ko);
     final trimmed = ko.trim();
     final h2 = trimmed.length != ko.length ? _s[trimmed] : null;
     return h2 == null ? ko : ko.replaceFirst(trimmed, h2);

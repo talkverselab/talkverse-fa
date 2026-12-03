@@ -25,7 +25,7 @@ Future<void> ensureLearnerName(BuildContext context, {required bool needed}) asy
           TextField(controller: c, maxLength: 20, autofocus: true, decoration: InputDecoration(hintText: tr('이름 (예: Alex, Stella)'), counterText: '')),
           const SizedBox(height: 10),
           SegmentedButton<String>(
-            segments: [ButtonSegment(value: 'male', label: Text(tr('남'))), ButtonSegment(value: 'female', label: Text(tr('여')))],
+            segments: [ButtonSegment(value: 'male', label: Text(tr('성별@남'))), ButtonSegment(value: 'female', label: Text(tr('성별@여')))],
             selected: {gender},
             onSelectionChanged: (s) => setS(() => gender = s.first),
             style: SegmentedButton.styleFrom(selectedBackgroundColor: AppColors.beni.withValues(alpha: 0.15), selectedForegroundColor: AppColors.beni),

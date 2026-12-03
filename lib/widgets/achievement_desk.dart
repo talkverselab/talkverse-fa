@@ -123,7 +123,7 @@ class _WeekDots extends StatelessWidget {
   const _WeekDots({required this.a});
   @override
   Widget build(BuildContext context) {
-    const names = ['월', '화', '수', '목', '금', '토', '일'];
+    const names = ['요일@월', '요일@화', '요일@수', '요일@목', '요일@금', '요일@토', '요일@일'];
     final week = a.week();
     return _card(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

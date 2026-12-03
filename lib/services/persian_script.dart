@@ -8,10 +8,10 @@ enum GlyphForm { isolated, initial, medial, finalForm }
 
 extension GlyphFormKo on GlyphForm {
   String get ko => switch (this) {
-        GlyphForm.isolated => '홀로',
-        GlyphForm.initial => '앞',
-        GlyphForm.medial => '가운데',
-        GlyphForm.finalForm => '끝',
+        GlyphForm.isolated => '글자모양@홀로',
+        GlyphForm.initial => '글자모양@앞',
+        GlyphForm.medial => '글자모양@가운데',
+        GlyphForm.finalForm => '글자모양@끝',
       };
 }
 

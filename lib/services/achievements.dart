@@ -130,10 +130,10 @@ class Achieve {
     const lvName = {'R1': '회화 1단계', 'R2': '회화 2단계', 'R3': '회화 3단계'};
 
     final areas = [
-      AchArea('l0', '🗣️', 'L0 자주 쓰는 문장', l0Done, l0Days, '일'),
-      AchArea('sense', '🧠', '언어감각 익히기', senseDone, senseIds.length, '회'),
+      AchArea('l0', '🗣️', 'L0 자주 쓰는 문장', l0Done, l0Days, '날수@일'),
+      AchArea('sense', '🧠', '언어감각 익히기', senseDone, senseIds.length, '횟수@회'),
       for (final lv in ['R1', 'R2', 'R3'])
-        if (tt(lv) > 0) AchArea('dlg_$lv', '💬', lvName[lv]!, dn(lv), tt(lv), '편'),
+        if (tt(lv) > 0) AchArea('dlg_$lv', '💬', lvName[lv]!, dn(lv), tt(lv), '편수@편'),
       AchArea('cliff', '⛰️', '절벽 단어(L0~L3)', known.length, words.length, '낱말'),
     ];
     bool has(String k) => areas.any((a) => a.key == k && a.complete);

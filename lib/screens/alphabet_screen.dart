@@ -159,7 +159,7 @@ class _AlphabetScreenState extends State<AlphabetScreen> {
                     decoration: BoxDecoration(color: on ? c : AppColors.washi, borderRadius: BorderRadius.circular(12), border: Border.all(color: on ? c : c.withValues(alpha: 0.5))),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text(x.ch, textDirection: TextDirection.rtl, style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: on ? Colors.white : AppColors.sumi, height: 1.15)),
-                      Text(_roman ? x.roman : x.nameKo, maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: on ? Colors.white : AppColors.muted)),
+                      Text(_roman || UiLang.code != 'ko' ? x.roman : x.nameKo, maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: on ? Colors.white : AppColors.muted)),
                     ]),
                   ),
                 ),
@@ -223,7 +223,7 @@ class _AlphabetScreenState extends State<AlphabetScreen> {
           ),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             Text(s.ch, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.2)),
-            Text(s.nameKo, maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 10.5, color: AppColors.muted)),
+            Text(UiLang.code == 'ko' ? s.nameKo : s.name, maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 10.5, color: AppColors.muted)),
             if (_roman) Text(s.roman, maxLines: 1, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: color)),
           ]),
         ),

@@ -1,3 +1,4 @@
+import '../core/l10n.dart';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -132,7 +133,7 @@ class Dialogue {
   /// 화자 표시 이름. `{name}` 자리는 학습자 이름(없으면 「나」).
   String speakerName(String sp) {
     final raw = speakers[sp] ?? sp;
-    if (raw.contains('{name}')) return LearnerPrefs.name.value.isNotEmpty ? LearnerPrefs.name.value : '나';
+    if (raw.contains('{name}')) return LearnerPrefs.name.value.isNotEmpty ? LearnerPrefs.name.value : tr('화자@나');
     return raw.replaceAll(RegExp(r'[{}]'), '');
   }
 

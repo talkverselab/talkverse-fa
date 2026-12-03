@@ -106,7 +106,7 @@ class _FaSoundSheetState extends State<_FaSoundSheet> {
             const SizedBox(width: 16),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${s.name}  ·  ${s.nameKo}', textDirection: TextDirection.ltr, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: color)),
+                Text(UiLang.code == 'ko' ? '${s.name}  ·  ${s.nameKo}' : s.name, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: color)),
                 const SizedBox(height: 4),
                 Text(s.roman, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.sumi)),
                 Text('IPA [${s.ipa}]', style: const TextStyle(fontSize: 14, color: AppColors.sumiLight)),
@@ -257,10 +257,10 @@ class _Trapezoid extends CustomPainter {
       canvas.drawLine(_map(0, y, size), _map(1, y, size), grid);
     }
     canvas.drawLine(_map(0.5, 0, size), _map(0.5, 1, size), grid);
-    _text(canvas, tr('앞'), Offset(_map(0, 0, size).dx - 2, -18), 9, AppColors.sumiLight);
-    _text(canvas, tr('뒤'), Offset(size.width - 14, -18), 9, AppColors.sumiLight);
-    _text(canvas, tr('높'), Offset(-24, -4), 9, AppColors.sumiLight);
-    _text(canvas, tr('낮'), Offset(-24, size.height - 10), 9, AppColors.sumiLight);
+    _text(canvas, tr('모음도@앞'), Offset(_map(0, 0, size).dx - 2, -18), 9, AppColors.sumiLight);
+    _text(canvas, tr('모음도@뒤'), Offset(size.width - 14, -18), 9, AppColors.sumiLight);
+    _text(canvas, tr('모음도@높'), Offset(-24, -4), 9, AppColors.sumiLight);
+    _text(canvas, tr('모음도@낮'), Offset(-24, size.height - 10), 9, AppColors.sumiLight);
     final fa = _map(data.fa.x, data.fa.y, size);
     for (final k in data.ko) {
       final p = _map(k.x, k.y, size);

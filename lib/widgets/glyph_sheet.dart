@@ -8,10 +8,14 @@ import '../core/platform.dart';
 import '../core/theme.dart';
 import '../services/achievement_service.dart';
 import '../services/dialogue_service.dart' show Lemma;
+import '../services/persian_phonetics.dart';
 import '../services/persian_script.dart';
 import '../services/tts_service.dart';
 import '../services/vocab_service.dart';
 import 'lemma_chips.dart' show showWordSheet;
+
+/// 글자의 소리 표시 — 한국어 화면은 한글, 다른 화면 언어는 로마자.
+String _soundLabel(PersianLetter l) => UiLang.code == 'ko' ? l.sound : (faSoundOf(l.ch)?.roman ?? l.sound);
 
 /// 글자 시트 — UX 시안 FA-01 ①(2026-11-03). 낱말을 글자로 풀어 오른쪽→왼쪽으로 놓고,
 /// 글자를 누르면 그 글자의 모양(홀로·앞·가운데·끝)과 지금 쓰인 모양을 보여 준다. 본 모양은 성과 「익힌 글자 모양」에 더한다.
@@ -85,7 +89,7 @@ class _GlyphSheetState extends State<GlyphSheet> {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(color: AppColors.washiDeep, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.line)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(trf('{0} · 소리 {1} · 여기서는 「{2}」 모양', [cur.letter.ch, cur.letter.sound, tr(cur.form.ko)]),
+            Text(trf('{0} · 소리 {1} · 여기서는 「{2}」 모양', [cur.letter.ch, _soundLabel(cur.letter), tr(cur.form.ko)]),
                 style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.sumi)),
             if (!cur.letter.dual)
               Padding(
@@ -121,7 +125,7 @@ class _GlyphSheetState extends State<GlyphSheet> {
         ),
         child: Column(children: [
           Text(p.letter.shape(p.form), textDirection: TextDirection.rtl, style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: on ? AppColors.beni : AppColors.sumi)),
-          Text(p.letter.sound, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10.5, color: AppColors.muted)),
+          Text(_soundLabel(p.letter), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10.5, color: AppColors.muted)),
         ]),
       ),
     );

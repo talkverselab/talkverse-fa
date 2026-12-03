@@ -24,7 +24,7 @@ else:
         if isinstance(xs, dict):          # {"번호": "번역"} — 빠진 번호만 채운 파일
             for i, v in xs.items(): out[int(i)] = v
             continue
-        a = int(Path(p).stem); want = min(100, len(L) - a)
+        a = int(Path(p).stem); want = min(100, 818 - a)   # 구간 파일은 처음 818개까지(뒤에 붙은 문구는 more_*.json)
         if not isinstance(xs, list) or len(xs) != want: errs.append(f'{Path(p).name}: 길이 {len(xs) if isinstance(xs, list) else "?"} (있어야 할 수 {want})'); continue
         for i, v in enumerate(xs): out[a + i] = v
     for i, k in enumerate(L):
@@ -37,7 +37,7 @@ else:
         v = out[i]
         if v is None: errs.append(f'{i}: 번역 없음'); continue
         if not isinstance(v, str): errs.append(f'{i}: 문자열 아님'); continue
-        if v and HAN.search(v): errs.append(f'{i}: 한글 남음 — {v[:40]}')
+        if v and (HAN.search(v) or '@' in v and '@' in k): errs.append(f'{i}: 한글·@ 남음 — {v[:40]}')
         if v and sorted(PH.findall(k)) != sorted(PH.findall(v)): errs.append(f'{i}: 자리표 다름 — {k[:30]} → {v[:30]}')
     if errs:
         print('\n'.join(errs[:60])); print(f'어긋남 {len(errs)}개'); sys.exit(1)

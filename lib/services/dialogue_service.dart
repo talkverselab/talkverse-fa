@@ -115,7 +115,7 @@ class Dialogue {
     return Dialogue(
       id: j['id'] as String,
       region: j['region'] as String? ?? 'R1',
-      island: j['island'] as String? ?? 'life',
+      island: DialogueService.groupOf(j['island'] as String? ?? 'life'),
       title: j['title'] as String? ?? j['id'] as String,
       emoji: j['emoji'] as String? ?? '💬',
       scene: j['scene'] as String? ?? '',
@@ -144,16 +144,16 @@ class DialogueService {
   DialogueService._();
   static final DialogueService instance = DialogueService._();
 
-  static const islands = ['survival', 'friends', 'love', 'life', 'travel', 'culture', 'work', 'study'];
+  /// 주제 묶음 다섯(사용자 12-03, vi 9e7c78a 기준): 여행 · 생활 · 연애 · 친구·문화 · 일·공부. 편 파일의 주제(폴더 이름)는 그대로 두고 화면 묶음만 합친다.
+  static const islands = ['travel', 'life', 'love', 'friends', 'work'];
+  static const islandGroup = {'survival': 'life', 'culture': 'friends', 'study': 'work'};
+  static String groupOf(String island) => islandGroup[island] ?? island;
   static const islandKo = {
-    'survival': '서바이벌',
-    'friends': '친구',
-    'love': '사랑',
+    'friends': '친구·문화',
+    'love': '연애',
     'life': '생활',
     'travel': '여행',
-    'culture': '문화',
-    'work': '일',
-    'study': '학업',
+    'work': '일·공부',
   };
   static const islandEmoji = {
     'survival': '🆘',

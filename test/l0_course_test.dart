@@ -23,17 +23,34 @@ void main() {
     expect((jsonDecode(raw) as Map)['sets'], hasLength(3));
   });
 
-  test('하루 20문장 · 누적 복습 범위 · 달성률', () {
-    expect(L0Data.dayCount(all), (all.length / 20).ceil());
-    expect(L0Data.ofDay(all, 1).length, 20);
-    expect(L0Data.ofDay(all, L0Data.dayCount(all)).length, all.length - 20 * (L0Data.dayCount(all) - 1));
+  test('한 묶음 12문장 · 누적 복습 범위 · 달성률', () {
+    expect(L0Data.dayCount(all), (all.length / 12).ceil());
+    expect(L0Data.ofDay(all, 1).length, 12);
+    expect(L0Data.ofDay(all, L0Data.dayCount(all)).length, all.length - 12 * (L0Data.dayCount(all) - 1));
     expect(L0Data.reviewOf(all, 1), isEmpty);
-    expect(L0Data.reviewOf(all, 3).length, 40);
+    expect(L0Data.reviewOf(all, 3).length, 24);
     expect(L0Data.pct(3, 4), 75);
     expect(L0Data.pct(0, 0), 0);
     for (final p in [0, 40, 70, 100]) {
       expect(L0Data.praise(p), isNot(contains('못')));
     }
+  });
+
+  test('새 단어·문법 한 장: 묶음에서 처음 나오는 것만, 상황 목록은 문장을 빠짐·겹침 없이', () {
+    final w = L0Words.parse(File('assets/data/sentences/fa_l0_words.json').readAsStringSync());
+    final (w1, g1) = w.newOf(all, 1);
+    expect(w1, isNotEmpty);
+    expect(g1, isNotEmpty);
+    final (w2, g2) = w.newOf(all, 2);
+    final first = {for (final x in [...w1, ...g1]) x.word};
+    expect([...w2, ...g2].any((x) => first.contains(x.word)), isFalse);
+    for (final x in [...w1, ...g1, ...w2, ...g2]) {
+      expect(x.ko.trim(), isNotEmpty, reason: x.word);
+    }
+    final sits = L0Situation.parse(File('assets/data/sentences/fa_l0_situations.json').readAsStringSync());
+    final ids = [for (final s in sits) ...s.ids];
+    expect(ids.length, all.length);
+    expect(ids.toSet(), all.map((s) => s.id).toSet());
   });
 
   test('기록 저장·읽기(언어 접두 키)', () async {

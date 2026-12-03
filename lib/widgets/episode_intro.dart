@@ -25,9 +25,10 @@ class IntroWord {
 /// 베트남어앱 `episode_word_intro.dart` 를 옮김(2026-12-03). 새 낱말 = 편 턴의 `new` 가운데 L0(1~[kCliffs] 첫 값 위)가 아닌 것.
 /// 뜻·독음 표 `assets/data/vocab/episode_words.json`(서버 원고로 갱신, 만들기 tools/freq/build_episode_words_fa.py).
 class EpisodeWordIntro extends StatefulWidget {
-  final Dialogue dialogue;
+  final Dialogue? dialogue;
+  final List<IntroWord>? words; // 편이 아닌 곳(L0 묶음)에서는 낱말을 바로 준다
   final VoidCallback onDone;
-  const EpisodeWordIntro({super.key, required this.dialogue, required this.onDone});
+  const EpisodeWordIntro({super.key, this.dialogue, this.words, required this.onDone}) : assert(dialogue != null || words != null);
 
   static const _soundKey = 'word_intro_sound';
   static Future<Map<String, dynamic>>? _table;
@@ -78,7 +79,7 @@ class _EpisodeWordIntroState extends State<EpisodeWordIntro> {
 
   Future<void> _load() async {
     final p = await Prefs.getInstance();
-    final words = await EpisodeWordIntro.wordsOf(widget.dialogue);
+    final words = widget.words ?? await EpisodeWordIntro.wordsOf(widget.dialogue!);
     if (!mounted) return;
     if (words.isEmpty) {
       widget.onDone();

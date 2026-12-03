@@ -29,8 +29,8 @@ for i, g in enumerate(ls):
     add(f"grammar/lesson{int(g['lesson'])}", 'free' if i < cur.get('freeSteps', 2) else 'pro', g.get('title', ''))
 
 n0 = sum(len(x['sentences']) for x in J(f'{A}/sentences/fa_l0_sentences.json')['sets'])
-for d in range(1, -(-n0 // 20) + 1):   # 자주 쓰는 문장 = l0/day<일차>, 하루 20문장, 전부 무료
-    add(f'l0/day{d}', 'free', f'L0 자주 쓰는 문장 {d}일차')
+for d in range(1, -(-n0 // 12) + 1):   # 자주 쓰는 문장 = l0/day<묶음>, 한 묶음 12문장(12-03), 전부 무료
+    add(f'l0/day{d}', 'free', f'L0 자주 쓰는 문장 {d}묶음')
 
 ok = re.compile(r'^[\w./:#-]{1,120}$', re.A)
 bad = [p['page'] for p in pages if not ok.match(p['page'])]

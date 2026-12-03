@@ -408,62 +408,97 @@
   {
    "page": "l0/day1",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 1일차"
+   "title": "L0 자주 쓰는 문장 1묶음"
   },
   {
    "page": "l0/day2",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 2일차"
+   "title": "L0 자주 쓰는 문장 2묶음"
   },
   {
    "page": "l0/day3",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 3일차"
+   "title": "L0 자주 쓰는 문장 3묶음"
   },
   {
    "page": "l0/day4",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 4일차"
+   "title": "L0 자주 쓰는 문장 4묶음"
   },
   {
    "page": "l0/day5",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 5일차"
+   "title": "L0 자주 쓰는 문장 5묶음"
   },
   {
    "page": "l0/day6",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 6일차"
+   "title": "L0 자주 쓰는 문장 6묶음"
   },
   {
    "page": "l0/day7",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 7일차"
+   "title": "L0 자주 쓰는 문장 7묶음"
   },
   {
    "page": "l0/day8",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 8일차"
+   "title": "L0 자주 쓰는 문장 8묶음"
   },
   {
    "page": "l0/day9",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 9일차"
+   "title": "L0 자주 쓰는 문장 9묶음"
   },
   {
    "page": "l0/day10",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 10일차"
+   "title": "L0 자주 쓰는 문장 10묶음"
   },
   {
    "page": "l0/day11",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 11일차"
+   "title": "L0 자주 쓰는 문장 11묶음"
   },
   {
    "page": "l0/day12",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 12일차"
+   "title": "L0 자주 쓰는 문장 12묶음"
+  },
+  {
+   "page": "l0/day13",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 13묶음"
+  },
+  {
+   "page": "l0/day14",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 14묶음"
+  },
+  {
+   "page": "l0/day15",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 15묶음"
+  },
+  {
+   "page": "l0/day16",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 16묶음"
+  },
+  {
+   "page": "l0/day17",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 17묶음"
+  },
+  {
+   "page": "l0/day18",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 18묶음"
+  },
+  {
+   "page": "l0/day19",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 19묶음"
   }
  ]
 }

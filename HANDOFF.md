@@ -2,6 +2,8 @@
 
 **출시국 43개국(12-02 확정, uk 전달 12-03) — 전체 표 `~/talkverse/LAUNCH_COUNTRIES.md`**: 첫 출시는 한국 1개국, 중국 본토 제외, 스토어 등록은 이 43개국만, 인도는 현지 가격. 페르시아어에 걸리는 점: 이란은 출시국이 아니다(가르치는 언어와 출시국은 별개) — 스토어 설명문·등록 문서에 이란을 판매 지역으로 적지 않고, 나라는 목록대로만 쓴다.
 
+**12-03 따라 말하기(섀도잉)용 새 회화 프롬프트(전자책 세션 전달 — fa 창 사용자 확인 전)**: `tools/gemini_shadow_fa.py`(`build` → `data/review/shadow/<편id>_prompt.md` 50편: L1 20편×8줄·핵심 표현 3, L2 30편×12줄·핵심 표현 5, 주제 6묶음, 얼굴 보고 하는 입말, 핵심 표현 굵게+풀이). **아직 Gemini 에 보내지 않았다.** 옛 도구 `tools/gemini_write_fa.py`(언어교류 앱 채팅 20편)와 받은 답 `data/review/l1chat/` 는 지우지 않았다 — 사용자가 이 창에서 ① 옛 프롬프트 삭제 ② 리뷰 대기 중인 L1 20편을 버릴지 ③ 편 수·줄 수 ④ 보내기를 정하면 진행.
+
 ## 2026-11-28 세션 닫음(uk: 베트남어·일본어만 남김) — 다시 열면 먼저 `~/talkverse/CHANGES.md`
 
 **11-29 임시 파일 정리(uk 전달 사용자 지시)**: `~/tts_work/fa`(11-07 시험 음성 13MB, 새 판 `~/tts_work/fa_v2` 는 둠)·`ios/Pods`·`.wrangler/`·`__pycache__`·scratchpad 삭제 → 약 13MB(build/·.dart_tool/ 은 이미 없었음). 작은 작업 로그(`data/grok/fix2.log`·`data/scene_batch.log`)는 Grok 기록이라 둠. 11-29 uk 가 fa 60편 음성을 돌림(NOTICES). 다시 빌드할 때 `flutter pub get`·`pod install`.

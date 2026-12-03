@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import 'alphabet_screen.dart';
 import 'keyboard_screen.dart';
+import '../widgets/achieve_panel.dart';
 import '../core/pane.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
@@ -47,7 +48,7 @@ class _MainScreenState extends State<MainScreen> {
   static List<NavigationDestination> get _tabs => [
     NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: tr('홈')),
     NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: tr('학습')),
-    NavigationDestination(icon: Icon(Icons.bar_chart_outlined), selectedIcon: Icon(Icons.bar_chart), label: tr('진행')),
+    NavigationDestination(icon: Icon(Icons.bar_chart_outlined), selectedIcon: Icon(Icons.bar_chart), label: tr('달성률')),
     NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: tr('프로필')),
   ];
 
@@ -266,6 +267,8 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 10),
+                AchievePanel(compact: true, onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AchieveScreen()))),
+                const SizedBox(height: 12),
                 _MenuGrid(),
                 const SizedBox(height: 28),
                 const BandDivider(),

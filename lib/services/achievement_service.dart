@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 
 import '../core/prefs.dart';
+import 'achievements.dart';
 import 'dialogue_service.dart';
 
 /// 성과 기록·집계 — 일본어앱 `achievement_service.dart`(Grok UXUI 시안 02 §5)를 옮김, 2026-11-02.
@@ -43,6 +44,7 @@ class AchievementService {
 
   Future<void> _save() async {
     changes.value++;
+    Achieve.touch(); // 달성률·연속 일수(회화 완주·그림 카드·글자)
     final data = json.encode({'episodes': _episodes, 'cards': _cards, 'daily': _daily, 'glyphs': _glyphs.toList()});
     (await Prefs.getInstance()).setString(_key, data);
   }

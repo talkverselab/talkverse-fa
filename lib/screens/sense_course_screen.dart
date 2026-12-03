@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import '../services/achievements.dart';
 import '../services/access.dart';
 import '../services/script_sync.dart';
 
@@ -46,6 +47,7 @@ class SenseCourse {
     final p = await Prefs.getInstance();
     final s = (p.getStringList(_kDoneKey) ?? <String>[]).toSet()..add(id);
     await p.setStringList(_kDoneKey, s.toList());
+    await Achieve.touch(); // 달성률·연속 일수
   }
 
   /// 내용이 있는 회차인가(문장·요점이 하나라도).

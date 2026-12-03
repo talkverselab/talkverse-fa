@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart';
 
+import '../services/achievements.dart';
 import '../core/prefs.dart';
 import '../core/theme.dart';
 import '../data/db/app_database.dart';
@@ -323,6 +324,7 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
       }
     }
     _results.add(_Result(turn, pass, _heard));
+    Achieve.touch(); // 달성률·연속 일수
     if (_disposed) return;
     setState(() {
       _pass = pass;

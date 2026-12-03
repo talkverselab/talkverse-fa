@@ -10,6 +10,7 @@ import '../core/theme.dart';
 import '../services/ko_reading.dart';
 import '../services/learner_prefs.dart';
 import '../services/script_sync.dart';
+import '../services/achievements.dart';
 import '../services/dialogue_audio.dart';
 import '../services/tts_service.dart';
 import '../services/usage.dart';
@@ -83,6 +84,7 @@ class L0Progress {
     await p.setStringList(_done, [for (final d in done) '$d']);
     await p.setStringList(_rev, [for (final e in review.entries) '${e.key}:${e.value}']);
     await p.setStringList(_known, known.toList());
+    await Achieve.touch(); // 달성률·연속 일수
   }
 }
 

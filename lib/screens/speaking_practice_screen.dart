@@ -331,6 +331,22 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
     _delay = Timer(const Duration(milliseconds: 900), _next);
   }
 
+  /// 건너뛰기 — 이 문장은 틀린 것으로 적고 바로 다음 문장으로(vi 12-03 체크리스트 2-7).
+  Future<void> _skip() async {
+    if (_phase != _Phase.listening && _phase != _Phase.ready) return;
+    _timer?.cancel();
+    _delay?.cancel();
+    final heard = _heard;
+    setState(() {
+      _pass = false;
+      _phase = _Phase.judged; // 늦게 오는 인식 결과를 막는다
+    });
+    await SpeechService.instance.cancel();
+    _results.add(_Result(_turns[_i], false, heard));
+    if (_disposed) return;
+    _next();
+  }
+
   void _next() {
     if (_disposed) return;
     final last = _i >= _turns.length - 1;
@@ -449,6 +465,16 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
           Text(_heard.isEmpty ? ' ' : '「$_heard」',
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 14, color: AppColors.tintaLight)),
+          const SizedBox(height: 6),
+          Center(
+            child: Visibility(
+              visible: !judged,
+              maintainSize: true,
+              maintainAnimation: true,
+              maintainState: true,
+              child: OutlinedButton.icon(key: const ValueKey('speak-skip'), onPressed: _skip, icon: const Icon(Icons.skip_next, size: 18), label: Text(tr('건너뛰기'))),
+            ),
+          ),
           const Spacer(),
         ],
       ),

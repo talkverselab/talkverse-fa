@@ -62,7 +62,8 @@
 "dialogues/R3/work/r3_work_b2.json": "8d009eb4832c",
 "grammar/lesson1.json": "04a290f3073e",
 "grammar/sense_course.json": "257e79af468d",
-"sentences/fa_l0_sentences.json": "5b932ea72aa9"
+"sentences/fa_l0_sentences.json": "5b932ea72aa9",
+"vocab/episode_words.json": "8cb80cd95f65"
 },
-"rev": 9
+"rev": 10
 }

@@ -29,6 +29,7 @@ class DialogueTurn {
   final String note;
   final List<String> tags;
   final String? art; // 장면 그림 URL(나중에 채움)
+  final List<String> newWords; // 이 줄에서 처음 나오는 낱말(파일의 `new`) — 회화 앞 「새 단어」
   final List<Lemma> lemmas; // 문장 내용어 — 단어장 연결(tools/add_lemmas_fa.py)
   const DialogueTurn({
     required this.num,
@@ -40,6 +41,7 @@ class DialogueTurn {
     required this.note,
     required this.tags,
     this.art,
+    this.newWords = const [],
     this.lemmas = const [],
   });
 
@@ -57,6 +59,7 @@ class DialogueTurn {
         note: j['note'] as String? ?? '',
         tags: (j['tags'] as List?)?.cast<String>() ?? const [],
         art: j['art'] as String?,
+        newWords: [for (final w in (j['new'] as List? ?? const [])) '$w'],
         lemmas: [for (final l in (j['lemmas'] as List? ?? const [])) if (l is List && l.length >= 2) Lemma('${l[0]}', '${l[1]}', l.length > 2 ? '${l[2]}' : '')],
       );
   }
@@ -87,6 +90,7 @@ class Dialogue {
   final List<String> expressions;
   final List<DialogueTurn> turns;
   final String? art;
+  final String goal; // 이 편에서 익힐 것(파일의 `goal`) — 「문법 한 장」
   final bool? free; // 이용권 없이 열리는 편인가(편 파일의 free — 서버 원고로 바꿀 수 있음). 없으면 레벨 규칙.
   const Dialogue({
     required this.id,
@@ -101,6 +105,7 @@ class Dialogue {
     required this.turns,
     this.art,
     this.free,
+    this.goal = '',
   });
 
   /// 새 편 파일(`R<n>/<주제>/<편 id>.json`). 화자 성별은 편 `cast` 목소리 이름으로(없으면 학습자 설정).
@@ -120,6 +125,7 @@ class Dialogue {
       turns: ((j['turns'] as List?) ?? const []).map((t) => DialogueTurn.fromL1(t as Map<String, dynamic>)).toList(),
       art: j['art'] as String?,
       free: j['free'] as bool?,
+      goal: j['goal'] as String? ?? '',
     );
   }
 

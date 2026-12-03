@@ -10,6 +10,7 @@ import '../core/theme.dart';
 import '../services/dialogue_service.dart';
 import '../services/learner_prefs.dart';
 import '../services/dialogue_audio.dart';
+import '../widgets/episode_intro.dart';
 import '../services/tts_service.dart';
 import '../widgets/episode_play_pane.dart';
 import '../widgets/spanish_decor.dart';
@@ -212,13 +213,17 @@ class DialogueListScreen extends StatelessWidget {
 /// 폰: 버블 목록 + 맨 위 「▶ 모든 문장 듣기」(전체 화면 재생).
 class DialogueScreen extends StatefulWidget {
   final Dialogue dialogue;
-  const DialogueScreen({super.key, required this.dialogue});
+  final bool intro; // 새 단어·문법 한 장을 먼저 보일지
+  const DialogueScreen({super.key, required this.dialogue, this.intro = true});
   @override
   State<DialogueScreen> createState() => _DialogueScreenState();
 }
 
 class _DialogueScreenState extends State<DialogueScreen> {
   Dialogue get d => widget.dialogue;
+  /// 회화 앞 차례(vi 12-03): 0 = 새 단어 → 1 = 문법 한 장 → 2 = 회화. 새 낱말이 없으면 0 은 저절로 넘어간다.
+  late int _stage = widget.intro ? 0 : 2;
+  void _afterWords() => setState(() => _stage = EpisodeGrammarIntro.has(d) ? 1 : 2);
 
   @override
   void initState() {
@@ -256,7 +261,11 @@ class _DialogueScreenState extends State<DialogueScreen> {
           ),
         ],
       ),
-      body: wide
+      body: _stage == 0
+          ? EpisodeWordIntro(dialogue: d, onDone: _afterWords)
+          : _stage == 1
+              ? EpisodeGrammarIntro(dialogue: d, onDone: () => setState(() => _stage = 2))
+              : wide
           ? EpisodePlayPane(key: ValueKey(d.id), dialogue: d, autoPlay: false)
           : Column(children: [
               Padding(

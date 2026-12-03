@@ -6,13 +6,18 @@ import '../core/platform.dart';
 import '../core/theme.dart';
 import '../services/access.dart';
 import '../services/curriculum_service.dart';
+import '../services/dialogue_audio.dart';
 import '../services/dialogue_service.dart';
 import '../services/tts_service.dart';
 import '../services/usage.dart';
 import '../widgets/spanish_decor.dart';
 
-/// 회화 한 줄을 기기 TTS 로 읽고 끝날 때까지 기다린다(녹음 없음 — 11-22 전 언어 지시). 끝 신호가 안 오면 글 길이로 넘어간다.
+/// 회화 한 줄을 읽고 끝날 때까지 기다린다 — 녹음이 있으면 녹음, 없으면 기기 TTS(11-22 전 언어 지시). 끝 신호가 안 오면 글 길이로 넘어간다.
 Future<void> _speakLine(Dialogue d, DialogueTurn t) async {
+  if (await playTurnAudio(d, t)) {
+    await Future.delayed(const Duration(milliseconds: 400));
+    return;
+  }
   final text = curShown(t.tl).replaceAll('○○', '');
   if (text.isEmpty) return;
   final tts = TtsService.instance;

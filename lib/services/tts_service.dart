@@ -1,3 +1,4 @@
+import 'dialogue_audio.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import '../core/platform.dart';
 
@@ -100,6 +101,7 @@ class TtsService {
   }
 
   Future<void> stop() async {
+    await DialogueAudio.instance.stop(); // 녹음(서버 음성)도 같이 멈춤
     await _tts.stop();
     _speaking = null;
   }

@@ -10,6 +10,7 @@ import '../core/theme.dart';
 import '../services/ko_reading.dart';
 import '../services/learner_prefs.dart';
 import '../services/script_sync.dart';
+import '../services/dialogue_audio.dart';
 import '../services/tts_service.dart';
 import '../services/usage.dart';
 
@@ -85,7 +86,7 @@ class L0Progress {
   }
 }
 
-void _say(String fa) => TtsService.instance.speakAs(fa, gender: LearnerPrefs.voiceGender('A'));
+void _say(String fa) => speakPhrase(fa, gender: LearnerPrefs.voiceGender('A')); // 서버에 L0 녹음이 올라오면 그것, 없으면 기기 음성
 
 class L0CourseScreen extends StatefulWidget {
   const L0CourseScreen({super.key});

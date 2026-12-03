@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'core/embed_env.dart';
@@ -11,6 +13,7 @@ import 'screens/main_screen.dart';
 import 'screens/sync_screen.dart';
 import 'services/achievement_service.dart';
 import 'services/content_sync.dart';
+import 'services/dialogue_audio.dart';
 import 'services/script_sync.dart';
 import 'services/usage.dart';
 import 'services/ko_reading.dart';
@@ -57,6 +60,7 @@ Future<void> embedInit({bool standalone = false}) async {
   final v = WidgetsBinding.instance.platformDispatcher.views.first;
   final wide = v.physicalSize.shortestSide / v.devicePixelRatio >= 600;
   _syncFirst = await ContentSync.instance.init(large: wide);
+  unawaited(DialogueAudio.instance.init()); // 회화 녹음 목록 — 뒤에서 받는다(없으면 기기 음성)
 }
 
 /// runApp 에 넘기는 위젯(통합 앱은 이 언어 화면으로). [onSwitchLanguage] 가 있으면 프로필 맨 위에 「다른 언어 배우기」.

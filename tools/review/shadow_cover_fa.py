@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / 'tools')); sys.path.insert(0, str(ROOT / 'tools/fr
 from fa_morph import analyse, words
 import fa_lemma_merge as M
 M.setup(M.load())
-BAND = [('L0A', 1, 32), ('L0B', 33, 41), ('L1', 42, 230), ('L2', 231, 400), ('L3', 401, 754)]
+BAND = [('L0', 1, 41), ('L1', 42, 230), ('L2', 231, 400), ('L3', 401, 754)]
 W = [r['word'] for r in csv.DictReader(open(ROOT / 'data/cliff_2026-11-03/full_lemma.csv', encoding='utf-8'))]
 rank = {w: i + 1 for i, w in enumerate(W)}
 src = next((a for a in sys.argv[1:] if not a.startswith('-')), 'draft')

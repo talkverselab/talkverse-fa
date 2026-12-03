@@ -41,8 +41,9 @@ DT = [r for _, e_ in EPS for r in e_]; DSEEN = set(DT)
 L0S = [s for x in json.load(open(R + '/assets/data/sentences/fa_l0_sentences.json', encoding='utf-8'))['sets'] for s in x['sentences']]
 SSEEN = {rank.get(t, 10**9) for s in L0S for t in toks(s['fa'])}
 
-E = cut(N); L4E = E.pop(); POP = sum(F[:N]); NAMES = ['L0A', 'L0B', 'L1', 'L2', 'L3']; COL = ['c0', 'c1', 'c2', 'c3', 'c5']
-B = [(nm, c, (E[i - 1] if i else 0) + 1, E[i]) for i, (nm, c) in enumerate(zip(NAMES, COL))]
+E = cut(N); L4E = E.pop(); POP = sum(F[:N]); NAMES = ['L0', 'L1', 'L2', 'L3']; COL = ['c0', 'c2', 'c3', 'c5']
+# L0 는 하나(사용자 12-03 「L0A L0B -> L0로 통합」) — E[0](55%)는 셈에만 쓰고 화면에는 내지 않는다
+B = [(nm, c, (E[i] if i else 0) + 1, E[i + 1]) for i, (nm, c) in enumerate(zip(NAMES, COL))]
 # 가르치지 않을 낱말 — 지우지 않고 표시만(눈으로 고른 것뿐이라 다 잡지는 못함)
 EX = {w: '이름으로 제외' for w in 'مری لندن الکس اسکات دنی لیلی جرمی گریس هارولد الیس علی لیلا کارل وین جی تونس آنا رز گری'.split()}
 EX.update({w: '잘못 붙은 조각으로 제외' for w in 'پید همچ اینکا گرف دیم ایه آرو شو ام ست اش اره موه دوس'.split()})
@@ -100,8 +101,7 @@ row = lambda nm, c, a, b: (f'<tr><th>{dot(c)}{nm}</th><td>{n(a)}~{n(b)}위</td><
                            f'<td class="grp">{sum(r <= b for r in DT) / len(DT) * 100:.1f}%</td></tr>')
 t3 += row('L4<span class="sub">학습범위 밖</span>', 'c6', E[4] + 1, L4E) + row('그 뒤<span class="sub">학습범위 밖</span>', 'c4', L4E + 1, N)
 fr = lambda a, b: f'{n(F[a - 1])}~{n(F[b - 1])}번'
-FEAT = [('L0A', 'c0', '말의 뼈대', f'인칭 어미와 동사 접두, 전치사·대명사, 가장 흔한 동사 몇 개. 셋 중 하나가 붙여 쓰는 접사입니다. 낱말 하나가 {fr(1, E[0])} 나옵니다.', 'می- · -م · کردن · بودن · که · به · من · تو · این · نه'),
-        ('L0B', 'c1', '뼈대 마무리', '알다·보다 같은 동사와 꼭 해야 한다·아주·~도·~까지를 말하는 틀. 여기까지가 「자주 쓰는 문장」으로 배우는 범위입니다.', 'دانستن · دیدن · باید · خیلی · هم · برای · تا · اینجا · چی · ما'),
+FEAT = [('L0', 'c0', '말의 뼈대', f'인칭 어미와 동사 접두, 전치사·대명사, 가장 흔한 동사와 꼭 해야 한다·아주·~도·~까지를 말하는 틀. 셋 중 하나가 붙여 쓰는 접사입니다. 여기까지가 「자주 쓰는 문장」으로 배우는 범위입니다. 낱말 하나가 {fr(1, E[1])} 나옵니다.', 'می- · -م · کردن · بودن · که · به · من · تو · دانستن · دیدن · باید · خیلی'),
         ('L1', 'c2', '기본 동사·명사·형용사', f'일·생각·시간·가족과 기분을 말하는 낱말, 인사와 대답. 가벼운 동사(کردن·زدن·گرفتن)와 짝을 이루는 명사가 많습니다. {fr(E[1] + 1, E[2])}.', 'کار · فکر · خوب · دوست · وقت · خونه · کمک · سلام · ممنون · امروز'),
         ('L2', 'c3', '생활 낱말', f'가족·장소·시간과 걱정·기쁨 같은 기분을 말하는 낱말. {fr(E[2] + 1, E[3])}.', 'زن · دنیا · بابا · مادر · برادر · شهر · اتاق · دکتر · خوشحال · نگران'),
         ('L3', 'c5', '장면 낱말', f'사람 사이의 일과 몸·물건·돈을 말하는 낱말. 여기까지가 학습 범위입니다. {fr(E[3] + 1, E[4])}.', 'عکس · خواهر · غذا · شماره · تغییر · موضوع · دلار · مراقب · راست · بلند'),
@@ -124,7 +124,7 @@ def chart(x0, cuts, cols, lab):
         pts = [(X(prev), Y(0))] + [(X(k), Y(cum[k - x0 - 1] if k > x0 else 0)) for k in range(prev, c + 1, 2)] + [(X(c), Y(cum[c - x0 - 1])), (X(c), Y(0))]
         o += f'<polygon points="{" ".join(f"{a:.1f},{q:.1f}" for a, q in pts)}" fill="var(--{cols[i]})" opacity=".8"/>'
         if i < len(cuts):
-            if X(c) < l + 60:      # 왼쪽 끝에 몰린 끊는 자리(L0A·L0B)는 글자를 오른쪽 빈 곳에 따로 적는다
+            if X(c) < l + 60:      # 왼쪽 끝에 몰린 끊는 자리(L0)는 글자를 오른쪽 빈 곳에 따로 적는다
                 o += f'<line x1="{X(c):.1f}" x2="{X(c):.1f}" y1="{Y(cum[c - x0 - 1]):.1f}" y2="{Y(0):.1f}" class="cut"/><text x="{l + 90}" y="{Y(34) + i * 18:.1f}" class="ax" style="fill:var(--fg)">{c:,}위 · {cum[c - x0 - 1]:.0f}%</text>'
             else:
                 up = 22 + (14 if i % 2 and X(c) - X(cuts[i - 1]) < 90 else 0)
@@ -137,7 +137,7 @@ def chart(x0, cuts, cols, lab):
 
 
 leg = lambda items: '<div class="leg">' + ''.join(f'<span>{dot(c)}{t}</span>' for c, t in items) + '</div>'
-g1 = chart(0, [E[0], E[1]], ['c0', 'c1', 'c4'], 'L0 포함'); g2 = chart(E[1], [E[2]], ['c2', 'c4'], 'L0 제외'); g3 = chart(E[2], [E[3], E[4], L4E], ['c3', 'c5', 'c6', 'c4'], 'L0·L1 제외')
+g1 = chart(0, [E[1]], ['c0', 'c4'], 'L0 포함'); g2 = chart(E[1], [E[2]], ['c2', 'c4'], 'L0 제외'); g3 = chart(E[2], [E[3], E[4], L4E], ['c3', 'c5', 'c6', 'c4'], 'L0·L1 제외')
 p0 = sum(F[:E[1]]) / POP * 100; p1 = sum(F[:E[2]]) / POP * 100
 
 # ⑤ 낱말 목록
@@ -187,9 +187,9 @@ page = f'''<!DOCTYPE html>
 {bars}
 <div class="tw" style="margin-top:14px"><table><thead><tr><th>구간</th><th>빈도 순위</th><th>낱말 수</th><th>덮는 몫</th><th>전체 누적</th><th>낱말 100개당 %p</th><th class="grp">지금 회화 {len(EPS)}편에서 아는 낱말(누적)</th></tr></thead><tbody>{t3}</tbody></table></div>
 <h2 style="margin-top:22px">구간별 특징</h2><div class="tw"><table><thead><tr><th>구간</th><th style="text-align:left">성격</th><th style="text-align:left">어떤 낱말인가</th><th style="text-align:left">보기</th></tr></thead><tbody>{feat}</tbody></table></div>
-<p class="mut" style="margin-top:10px">L0는 L0A와 L0B 둘로 나뉩니다. 학습 범위는 1~{n(E[4])}위(L3 끝)이고, L4와 그 뒤는 학습범위 밖입니다. 「덮는 몫」과 「전체 누적」은 상위 {n(N)}개의 합을 100%로 놓은 값이고, 이 {n(N)}개는 전체 대사의 {POP / ALL * 100:.1f}%입니다.</p>
-<p class="mut" style="margin-top:6px">끊는 법: L0A · L0B는 모집단의 55 · 60%. L1은 L0를 뺀 나머지의 55%. L2 · L3는 L0 · L1을 뺀 나머지의 60%까지를 덮는 몫이 같게 둘로 나눈 것(30 · 60%). L4는 그 뒤 나머지의 60%. 끝 순위는 문턱을 넘기 직전 순위입니다. 모든 어형을 기본형에 묶었고, 사전에 없는 말(이름·오타)은 셈에서 뺐습니다(전체의 {INFO['dropped_share']}%).</p></section>
-<section><h2>그래프 1 — L0 포함, 전체 낱말로</h2><div class="fig">{g1}{leg([('c0', 'L0A'), ('c1', 'L0B'), ('c4', '그 뒤')])}</div>
+<p class="mut" style="margin-top:10px">학습 범위는 1~{n(E[4])}위(L3 끝)이고, L4와 그 뒤는 학습범위 밖입니다. 「덮는 몫」과 「전체 누적」은 상위 {n(N)}개의 합을 100%로 놓은 값이고, 이 {n(N)}개는 전체 대사의 {POP / ALL * 100:.1f}%입니다.</p>
+<p class="mut" style="margin-top:6px">끊는 법: L0는 모집단의 60%. L1은 L0를 뺀 나머지의 55%. L2 · L3는 L0 · L1을 뺀 나머지의 60%까지를 덮는 몫이 같게 둘로 나눈 것(30 · 60%). L4는 그 뒤 나머지의 60%. 끝 순위는 문턱을 넘기 직전 순위입니다. 모든 어형을 기본형에 묶었고, 사전에 없는 말(이름·오타)은 셈에서 뺐습니다(전체의 {INFO['dropped_share']}%).</p></section>
+<section><h2>그래프 1 — L0 포함, 전체 낱말로</h2><div class="fig">{g1}{leg([('c0', 'L0'), ('c4', '그 뒤')])}</div>
 <p class="mut" style="margin-top:8px">세로는 모집단에서 차지하는 누적 몫입니다. 낱말 {E[1]}개가 {p0:.0f}%를 덮습니다.</p></section>
 <section><h2>그래프 2 — L0 제외, {E[1] + 1}위부터 남은 낱말로</h2><div class="fig">{g2}{leg([('c2', 'L1'), ('c4', '그 뒤')])}</div>
 <p class="mut" style="margin-top:8px">L0가 덮는 {p0:.0f}%를 빼고 남은 {100 - p0:.0f}%를 100%로 놓았습니다. 그 55%에 닿는 {n(E[2])}위가 L1의 끝입니다.</p></section>

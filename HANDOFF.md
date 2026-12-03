@@ -1,5 +1,11 @@
 # HANDOFF — talkverse-fa (페르시아어 유니버스)
 
+**12-04 — 추가 작업 중지(uk 전달 사용자 「지금 에이전트만 마무리하고 추가 작업은 중지.... 토큰 없음」). 다시 시작은 사용자가 말할 때.**
+- **화면 문구**: uk 공용 번역표(`~/talkverse/_shared/menu/`, `tools/i18n/apply_menu.py` — 표를 다시 얹을 때는 `git show 635c913^:data/i18n/tr/<코드>.json` 을 밑에 두고) 21개 언어 반영·서버 rev 18, `MENU_DONE.tsv` 적음. 아래 「메뉴 Fable 다시 옮기기」는 이 표로 갈음(하지 않음).
+- **뜻풀이 번역(Sonnet 하위 에이전트, 2개씩)**: 원고 끝 = en·ja·zh-Hant·es·fr(각 3,364). 서버에 올린 것 = en·ja·zh-Hant. **es·fr 은 커밋만, 서버 안 올림**(`python3 tools/i18n/pack_content.py es fr --upload`). 남은 16개: de it pt nl id ms th vi fil my km lo hi uz kk mn(지침 `data/i18n/TRANSLATE_CONTENT_BRIEF.md`, 에이전트마다 scratchpad 하위 폴더 따로). 다 끝나면 빌드 → Zealot → `~/talkverse/TR_DONE.tsv`(lang·빌드·커밋·시각) → uk 에 한 줄.
+- 번역 담당이 짚은 원본 확인거리: `dialogues_05` #171·`grammar_01` 끝 항목에 스페인어앱 흔적(카스티야·vosotros), 낱말 뜻에 욕설(12세 수위 점검), شارژ 뜻풀이(회화에서는 관리비), 뜻풀이가 인용한 꼴이 문장과 다른 곳 몇 개.
+- **새 회화 검수**: 12-04 에 남은 편을 다시 보냄(`data/gemini/shadow/batch.log`, 크롬 M4 9246 + 터널 pid `data/gemini/shadow/tunnel.pid`). 배치가 끝나면 크롬·터널을 끄고, **답 반영(→ 앱·서버)은 사용자 다음 지시 뒤**.
+
 **12-03 밤 — 세션 닫음(M6 허브 전달 사용자 지시). 다음에 열면 할 일, 차례대로:**
 1. **새 회화 검수 이어가기(사용자 fa 창 「검수 진행해」 12-03)**: 50편 가운데 7편 답 받음(`data/review/shadow/review/l1_01~l1_07_gemini.md`, 모드 「자동」). 남은 43편 = `data/gemini/shadow/list.tsv` 에서 답 파일이 없는 줄만 골라 `GEMINI_CDP_PORT=9246 /usr/bin/python3 tools/gemini_batch.py <목록> -j 1 --gap 60`(한 번에 한 편). 크롬: M4 에서 `open -na "Google Chrome" --args --remote-debugging-port=9246 --user-data-dir=$HOME/chrome-grok-fa --no-first-run https://gemini.google.com` + M6 에서 `ssh -f -N -L 9246:127.0.0.1:9246 macmini4`(끝나면 둘 다 끔 — 지금은 꺼 둠). 프롬프트 `data/gemini/shadow/<편>.txt`.
 2. 답에서 **실제 오류만** 반영해 `picked/<편>.json` 확정(깐깐한 취향 지적은 버림) → 사용자 검토를 기다리지 않고 앱·서버에 넣음(NOTICES 45f54f75; 앱 회화 JSON 꼴로 바꾸기·독음·turn_lock·script_publish 가 필요) → CI 빌드 → Zealot → `~/talkverse/BUILD_DONE.tsv` 한 줄 + 진행률 아티팩트 맨 위 두 줄 고침(휴대폰 알림은 보내지 않음).

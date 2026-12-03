@@ -1,0 +1,36 @@
+{
+ "source": "draft",
+ "episodes": 49,
+ "bands": [
+  {
+   "band": "L0A",
+   "words": 32,
+   "seen": 32,
+   "pct": 100.0
+  },
+  {
+   "band": "L0B",
+   "words": 9,
+   "seen": 9,
+   "pct": 100.0
+  },
+  {
+   "band": "L1",
+   "words": 189,
+   "seen": 143,
+   "pct": 75.7
+  },
+  {
+   "band": "L2",
+   "words": 170,
+   "seen": 86,
+   "pct": 50.6
+  },
+  {
+   "band": "L3",
+   "words": 354,
+   "seen": 83,
+   "pct": 23.4
+  }
+ ]
+}

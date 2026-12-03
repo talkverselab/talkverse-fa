@@ -4,6 +4,8 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 const Map<String, String> kDictEn = {
+  '이 글자가 든 낱말 (L0·L1)': 'Words with this letter (L0·L1)',
+  '위 띠에서 글자를 고르면 아래에 소리 내는 법이 나와요. 띠는 오른쪽에서 왼쪽으로 읽어요.': 'Pick a letter in the strip above to see how to say it below. The strip reads right to left.',
   '누적 단어 포함': 'Earlier words too',
   '{0}묶음': 'Set {0}',
   '{0}/{1}묶음 마침 · 말할 수 있는 문장 {2}개': '{0}/{1} sets done · {2} sentences you can say',
@@ -502,6 +504,8 @@ const Map<String, String> kDictEn = {
 };
 
 const Map<String, String> kDictJa = {
+  '이 글자가 든 낱말 (L0·L1)': 'この文字を含む単語 (L0·L1)',
+  '위 띠에서 글자를 고르면 아래에 소리 내는 법이 나와요. 띠는 오른쪽에서 왼쪽으로 읽어요.': '上の帯で文字を選ぶと、下に発音のしかたが出ます。帯は右から左へ読みます。',
   '누적 단어 포함': '既習の単語も',
   '{0}묶음': 'セット{0}',
   '{0}/{1}묶음 마침 · 말할 수 있는 문장 {2}개': '{0}/{1}セット完了 · 言える文 {2}',
@@ -977,6 +981,8 @@ const Map<String, String> kDictJa = {
 };
 
 const Map<String, String> kDictZh = {
+  '이 글자가 든 낱말 (L0·L1)': '含这个字母的单词 (L0·L1)',
+  '위 띠에서 글자를 고르면 아래에 소리 내는 법이 나와요. 띠는 오른쪽에서 왼쪽으로 읽어요.': '在上方字母带中选择字母,下方会显示发音方法。字母带从右向左读。',
   '누적 단어 포함': '含已学单词',
   '{0}묶음': '第{0}组',
   '{0}/{1}묶음 마침 · 말할 수 있는 문장 {2}개': '已完成 {0}/{1} 组 · 会说 {2} 句',

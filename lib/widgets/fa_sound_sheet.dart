@@ -30,10 +30,22 @@ const _spots = {
 };
 const _spotKo = {1: '입술 바깥', 2: '입술 안쪽', 3: '윗니', 4: '윗잇몸', 5: '잇몸 뒤', 7: '센입천장', 8: '여린입천장', 9: '목젖', 11: '성대(목청)'};
 
+/// 화면 안에 그대로 놓는 발음 판 — 「글자와 발음」에서 위쪽 글자 띠로 고른 글자가 아래에 이렇게 나온다([extra] = 예시 낱말 등).
+class FaSoundPanel extends StatelessWidget {
+  final FaSound s;
+  final Color color;
+  final List<Widget> extra;
+  const FaSoundPanel({super.key, required this.s, required this.color, this.extra = const []});
+  @override
+  Widget build(BuildContext context) => _FaSoundSheet(key: ValueKey('sound-${s.ch}-${s.roman}'), s: s, color: color, inline: true, extra: extra);
+}
+
 class _FaSoundSheet extends StatefulWidget {
   final FaSound s;
   final Color color;
-  const _FaSoundSheet({required this.s, required this.color});
+  final bool inline;
+  final List<Widget> extra;
+  const _FaSoundSheet({super.key, required this.s, required this.color, this.inline = false, this.extra = const []});
 
   @override
   State<_FaSoundSheet> createState() => _FaSoundSheetState();
@@ -41,7 +53,7 @@ class _FaSoundSheet extends StatefulWidget {
 
 class _FaSoundSheetState extends State<_FaSoundSheet> {
   Timer? _auto;
-  bool _showChart = false;
+  late bool _showChart = widget.inline; // 화면 안에 놓일 때는 조음 그림을 펼쳐 둔다
 
   @override
   void initState() {
@@ -64,17 +76,25 @@ class _FaSoundSheetState extends State<_FaSoundSheet> {
     final letter = letterOf(s.ch.characters.first);
     final vc = s.isVowel ? faVowelCharts[s.roman] : null;
     final spots = _spots[s.ch];
+    if (widget.inline) return _list(context, null, s, color, letter, vc, spots);
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.75,
       maxChildSize: 0.95,
       minChildSize: 0.4,
-      builder: (context, scroll) => ListView(
+      builder: (context, scroll) => _list(context, scroll, s, color, letter, vc, spots),
+    );
+  }
+
+  Widget _list(BuildContext context, ScrollController? scroll, FaSound s, Color color, PersianLetter? letter, FaVowelChart? vc, List<int>? spots) {
+    return ListView(
         controller: scroll,
         padding: EdgeInsets.fromLTRB(20, 12, 20, 32 + bottomInset(context)),
         children: [
-          Center(child: Container(width: 36, height: 4, decoration: BoxDecoration(color: AppColors.line, borderRadius: BorderRadius.circular(2)))),
-          const SizedBox(height: 16),
+          if (!widget.inline) ...[
+            Center(child: Container(width: 36, height: 4, decoration: BoxDecoration(color: AppColors.line, borderRadius: BorderRadius.circular(2)))),
+            const SizedBox(height: 16),
+          ],
           Row(children: [
             Container(
               width: 84,
@@ -160,8 +180,8 @@ class _FaSoundSheetState extends State<_FaSoundSheet> {
             onTap: () => TtsService.instance.speak(s.example.split('=').first.split('·').first.trim()),
             child: _section(tr('예'), s.example, color, trailing: Icon(Icons.volume_up, size: 18, color: color)),
           ),
+          ...widget.extra,
         ],
-      ),
     );
   }
 

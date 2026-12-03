@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 
+import 'package:csv/csv.dart';
+import 'package:flutter/services.dart' show rootBundle;
+
+import '../core/cliff.dart';
+import '../core/embed_env.dart';
 import '../core/l10n.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
+import '../services/ko_reading.dart';
 import '../services/persian_phonetics.dart';
 import '../services/tts_service.dart';
 import '../widgets/fa_sound_sheet.dart';
@@ -19,6 +25,35 @@ class AlphabetScreen extends StatefulWidget {
 class _AlphabetScreenState extends State<AlphabetScreen> {
   String _group = 'all';
   bool _roman = true;
+  final _sel = <String, int>{}; // 묶음마다 고른 글자
+  List<(String, String, String)> _words = const []; // L0·L1 낱말(글자, 독음, 뜻) — 예시 낱말
+
+  @override
+  void initState() {
+    super.initState();
+    _loadWords();
+  }
+
+  Future<void> _loadWords() async {
+    try {
+      final rows = const CsvToListConverter(eol: '\n').convert(await rootBundle.loadString(assetPath('assets/data/freq/lang_es_top.csv')));
+      final out = <(String, String, String)>[];
+      for (final r in rows.skip(1)) {
+        if (r.length < 10) continue;
+        final rank = int.tryParse('${r[0]}') ?? 99999;
+        final w = '${r[1]}'.trim(), pos = '${r[2]}', ko = '${r[4]}';
+        if (rank > kCliffs[1] || pos == 'x' || pos == 'particle' || w.startsWith('-') || w.endsWith('-') || ko.isEmpty) continue;
+        out.add((w, '${r[9]}', ko));
+      }
+      if (mounted) setState(() => _words = out);
+    } catch (_) {}
+  }
+
+  /// 그 글자가 든 L0·L1 낱말(많아야 6개).
+  List<(String, String, String)> examplesOf(FaSound s) {
+    final ch = s.ch.characters.first;
+    return _words.where((w) => w.$1.contains(ch)).take(6).toList();
+  }
 
   static const _palette = [AppColors.beni, AppColors.oliva, AppColors.farsi, AppColors.mar, AppColors.rojoDeep, AppColors.irregular];
 
@@ -57,7 +92,7 @@ class _AlphabetScreenState extends State<AlphabetScreen> {
             Expanded(child: Text(_hint, style: const TextStyle(fontSize: 11, color: AppColors.muted))),
           ]),
         ),
-        Expanded(child: _group == 'same' ? _sameRows() : _grid(_group == 'vowel' ? faVowels : faLetters)),
+        Expanded(child: _group == 'same' ? _sameRows() : _strip(_group == 'vowel' ? faVowels : faLetters)),
       ]),
     );
   }
@@ -65,7 +100,7 @@ class _AlphabetScreenState extends State<AlphabetScreen> {
   String get _hint => switch (_group) {
         'vowel' => tr('짧은 모음 a·e·o 는 보통 적지 않아요. 긴 모음 â·i·u 는 글자(ا·ی·و)로 적어요.'),
         'same' => tr('소리가 같은 글자 묶음 — 아랍어에서 온 글자라 페르시아어에서는 같은 소리로 읽어요.'),
-        _ => tr('오른쪽에서 왼쪽으로 읽어요. 칸 아래는 글자 이름이에요.'),
+        _ => tr('위 띠에서 글자를 고르면 아래에 소리 내는 법이 나와요. 띠는 오른쪽에서 왼쪽으로 읽어요.'),
       };
 
   Widget _chips() => Container(
@@ -96,6 +131,73 @@ class _AlphabetScreenState extends State<AlphabetScreen> {
         _ => AppColors.beni,
       };
 
+  /// 위쪽 글자 띠(오른쪽→왼쪽)에서 고르면 아래 발음 판이 바뀐다(vi 체크리스트 2-14, 2026-12-03).
+  Widget _strip(List<FaSound> list) {
+    final i = (_sel[_group] ?? 0).clamp(0, list.length - 1);
+    final s = list[i], color = _colorOf(s);
+    final ex = examplesOf(s);
+    return Column(children: [
+      SizedBox(
+        height: 86,
+        child: Directionality(
+          textDirection: TextDirection.rtl,
+          child: ListView.builder(
+            key: ValueKey('letter-strip-$_group'),
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 6),
+            itemCount: list.length,
+            itemBuilder: (_, k) {
+              final x = list[k], on = k == i, c = _colorOf(x);
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 3),
+                child: InkWell(
+                  key: ValueKey('letter-$k'),
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () => setState(() => _sel[_group] = k),
+                  child: Container(
+                    width: 56,
+                    decoration: BoxDecoration(color: on ? c : AppColors.washi, borderRadius: BorderRadius.circular(12), border: Border.all(color: on ? c : c.withValues(alpha: 0.5))),
+                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      Text(x.ch, textDirection: TextDirection.rtl, style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: on ? Colors.white : AppColors.sumi, height: 1.15)),
+                      Text(_roman ? x.roman : x.nameKo, maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: on ? Colors.white : AppColors.muted)),
+                    ]),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+      const Divider(height: 1, color: AppColors.line),
+      Expanded(
+        child: FaSoundPanel(s: s, color: color, extra: [
+          if (ex.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Text(tr('이 글자가 든 낱말 (L0·L1)'), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: color)),
+            const SizedBox(height: 6),
+            for (final (w, rd, ko) in ex)
+              InkWell(
+                onTap: () => TtsService.instance.speak(w),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(children: [
+                    Icon(Icons.volume_up, size: 16, color: color),
+                    const SizedBox(width: 10),
+                    Text(w, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+                    const SizedBox(width: 10),
+                    if (rd.isNotEmpty) Flexible(child: KoReadingText(rd, style: const TextStyle(fontSize: 11.5, color: AppColors.sumiLight))),
+                    const SizedBox(width: 10),
+                    Expanded(child: Text(ko, textAlign: TextAlign.end, style: const TextStyle(fontSize: 13, color: AppColors.ai, fontWeight: FontWeight.w600))),
+                  ]),
+                ),
+              ),
+          ],
+        ]),
+      ),
+    ]);
+  }
+
+  // ignore: unused_element
   Widget _grid(List<FaSound> list) => LayoutBuilder(builder: (context, c) {
         final cols = (c.maxWidth / 86).floor().clamp(4, 9);
         return Directionality(

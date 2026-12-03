@@ -8,6 +8,7 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/embed_env.dart';
 import '../core/prefs.dart';
+import 'access.dart';
 import 'dialogue_service.dart';
 
 /// 토크버스 커리큘럼 — 전 언어 공통 기준(`~/talkverse/CURRICULUM_SPEC.md`, 2026-11-22).
@@ -450,7 +451,10 @@ class CurriculumService {
     return '';
   }
 
-  List<Dialogue> levelList([String? level]) {
+  /// 단계의 편 — 지금 열 수 있는 편만(무료 범위 12-03, vi cec7ff7: 잠긴 편은 건너뛰어 코스 고르기·추천·연습·시험·단계 완료가 열 수 있는 편만으로 돈다. 이용권을 사면 전편).
+  List<Dialogue> levelList([String? level]) => [for (final d in _levelAll(level)) if (Access.canDialogue(d)) d];
+
+  List<Dialogue> _levelAll([String? level]) {
     final lv = level ?? state.level;
     if (cfg == null) return DialogueService.instance.list(region: lv);
     for (final x in _stages) {
@@ -467,7 +471,7 @@ class CurriculumService {
   String? levelOf(Dialogue d) {
     if (cfg == null) return d.region;
     for (final lv in levels()) {
-      if (levelList(lv).any((x) => x.id == d.id)) return lv;
+      if (_levelAll(lv).any((x) => x.id == d.id)) return lv;
     }
     return null;
   }

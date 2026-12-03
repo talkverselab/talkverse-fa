@@ -11,6 +11,7 @@ import '../services/dialogue_service.dart';
 import '../services/learner_prefs.dart';
 import '../services/dialogue_audio.dart';
 import '../widgets/episode_intro.dart';
+import '../widgets/episode_locked_notice.dart';
 import '../services/tts_service.dart';
 import '../widgets/episode_play_pane.dart';
 import '../widgets/spanish_decor.dart';
@@ -223,11 +224,14 @@ class _DialogueScreenState extends State<DialogueScreen> {
   Dialogue get d => widget.dialogue;
   /// 회화 앞 차례(vi 12-03): 0 = 새 단어 → 1 = 문법 한 장 → 2 = 회화. 새 낱말이 없으면 0 은 저절로 넘어간다.
   late int _stage = widget.intro ? 0 : 2;
+  /// 편 잠금은 목록이 아니라 여기서(uk 12-03) — 어느 길로 들어와도 잠긴 편은 본문 대신 자물쇠 안내.
+  bool get _locked => RegExp(r'^r\d_').hasMatch(d.id) && !Access.canDialogue(d);
   void _afterWords() => setState(() => _stage = EpisodeGrammarIntro.has(d) ? 1 : 2);
 
   @override
   void initState() {
     super.initState();
+    if (_locked) return; // 잠긴 편은 열람 기록도 남기지 않는다
     DialogueService.instance.setLastOpened(d.id);
     if (RegExp(r'^r\d_').hasMatch(d.id)) Usage.dialogue(d.id); // 열람 기록 — 맞춤 회화는 빼고, 잠긴 편은 목록에서 막혀 여기 오지 않는다
   }
@@ -261,7 +265,9 @@ class _DialogueScreenState extends State<DialogueScreen> {
           ),
         ],
       ),
-      body: _stage == 0
+      body: _locked
+          ? EpisodeLockedNotice(onChanged: () => setState(() {}))
+          : _stage == 0
           ? EpisodeWordIntro(dialogue: d, onDone: _afterWords)
           : _stage == 1
               ? EpisodeGrammarIntro(dialogue: d, onDone: () => setState(() => _stage = 2))

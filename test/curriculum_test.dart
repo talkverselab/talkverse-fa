@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:persian_universe/services/access.dart';
 import 'package:persian_universe/core/theme.dart';
 import 'package:persian_universe/screens/curriculum_screen.dart';
 import 'package:persian_universe/services/curriculum_service.dart';
@@ -188,6 +189,10 @@ void main() {
       addTearDown(() => svc.cfg = keep);
       expect(keep, isNotNull); // 앱에 묶은 assets/curriculum_fa.json
       expect(svc.levels(), ['1', '2', '3']);
+      Access.premiumOverride = false;
+      expect(svc.levelList('1').length, 14); // 무료 사용자는 열 수 있는 편만(무료 범위 12-03)
+      Access.premiumOverride = true; // 아래는 단계 구성 검사 — 이용권이 있으면 전편
+      addTearDown(() => Access.premiumOverride = null);
       expect(svc.levelList('1').length, 28);
       svc.cfg = {
         'rev': 9,

@@ -13,6 +13,7 @@ import '../services/dialogue_audio.dart';
 import '../widgets/episode_intro.dart';
 import '../widgets/episode_locked_notice.dart';
 import '../services/tts_service.dart';
+import '../services/turn_lemmas.dart';
 import '../widgets/episode_play_pane.dart';
 import '../widgets/spanish_decor.dart';
 import '../services/usage.dart';
@@ -358,7 +359,7 @@ class _Bubble extends StatelessWidget {
                   InkWell(onTap: onPlayFrom, child: const Icon(Icons.play_circle_outline, size: 16, color: AppColors.ai)),
                 ]),
                 const SizedBox(height: 4),
-                TappablePersianText(LearnerPrefs.fill(t.tl), lemmas: t.lemmas, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.4)),
+                TappablePersianText(LearnerPrefs.fill(t.tl), lemmas: TurnLemmas.of(d, t), weak: TurnLemmas.weakOf(d, t), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.4)),
                 if (t.gloss.isNotEmpty) Text(t.gloss, style: const TextStyle(fontSize: 11.5, color: AppColors.ai, fontWeight: FontWeight.w600)),
                 if (t.rd.isNotEmpty) KoReadingText(LearnerPrefs.fill(t.rd, ko: true), style: const TextStyle(fontSize: 12, color: AppColors.muted)),
                 const SizedBox(height: 3),

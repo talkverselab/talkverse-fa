@@ -4,6 +4,7 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 const Map<String, String> kDictEn = {
+  '누적 단어 포함': 'Earlier words too',
   '{0}묶음': 'Set {0}',
   '{0}/{1}묶음 마침 · 말할 수 있는 문장 {2}개': '{0}/{1} sets done · {2} sentences you can say',
   '페르시아어 화자들이 정말 많이 쓰는 문장이에요. 한 묶음 12문장 — 새 단어, 문법 한 장, 문장, 플래시카드, 말하기 차례로 해요.': 'Sentences Persian speakers really use. 12 per set — new words, one grammar page, sentences, flashcards, then speaking.',
@@ -501,6 +502,7 @@ const Map<String, String> kDictEn = {
 };
 
 const Map<String, String> kDictJa = {
+  '누적 단어 포함': '既習の単語も',
   '{0}묶음': 'セット{0}',
   '{0}/{1}묶음 마침 · 말할 수 있는 문장 {2}개': '{0}/{1}セット完了 · 言える文 {2}',
   '페르시아어 화자들이 정말 많이 쓰는 문장이에요. 한 묶음 12문장 — 새 단어, 문법 한 장, 문장, 플래시카드, 말하기 차례로 해요.': 'ペルシア語話者が本当によく使う文です。1セット12文 — 新しい単語、文法1枚、文、フラッシュカード、スピーキングの順に進みます。',
@@ -975,6 +977,7 @@ const Map<String, String> kDictJa = {
 };
 
 const Map<String, String> kDictZh = {
+  '누적 단어 포함': '含已学单词',
   '{0}묶음': '第{0}组',
   '{0}/{1}묶음 마침 · 말할 수 있는 문장 {2}개': '已完成 {0}/{1} 组 · 会说 {2} 句',
   '페르시아어 화자들이 정말 많이 쓰는 문장이에요. 한 묶음 12문장 — 새 단어, 문법 한 장, 문장, 플래시카드, 말하기 차례로 해요.': '波斯语使用者真正常说的句子。每组12句——依次是新词、一页语法、句子、闪卡、口语。',

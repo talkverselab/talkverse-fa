@@ -29,7 +29,7 @@ PREFIX = 'script/fa'
 
 def current():
     # 회화 편 + 문법(스텝 1~10 lessonN·언어감각 sense_course — 사용자 11-23 「DB업데이트 하면서 업뎃되게」)
-    paths = sorted(glob.glob(str(DATA / 'dialogues/R[0-4]/*/*.json')) + glob.glob(str(DATA / 'grammar/lesson*.json')) + glob.glob(str(DATA / 'grammar/sense_course.json')) + glob.glob(str(DATA / 'sentences/*.json')) + glob.glob(str(DATA / 'vocab/episode_words.json')))
+    paths = sorted(glob.glob(str(DATA / 'dialogues/R[0-4]/*/*.json')) + glob.glob(str(DATA / 'grammar/lesson*.json')) + glob.glob(str(DATA / 'grammar/sense_course.json')) + glob.glob(str(DATA / 'sentences/*.json')) + glob.glob(str(DATA / 'vocab/episode_words.json')) + glob.glob(str(DATA / 'vocab/turn_lemmas.json')))
     out = {}
     for p in paths:
         b = Path(p).read_bytes()

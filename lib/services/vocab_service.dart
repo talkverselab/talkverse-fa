@@ -4,6 +4,7 @@ import 'package:csv/csv.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/embed_env.dart';
+import 'script_sync.dart';
 
 /// 앱 단어장(`assets/data/vocab/travel_words.json` + 빈도 단어 `assets/data/freq/lang_es_top.csv`) 조회 — 문장 레마 칩용(일본어앱 WordService.byLemmas 자리, 2026-11-04).
 class VocabEntry {
@@ -43,6 +44,15 @@ class VocabService {
         final tx = '${r[1]}'.trim();
         if (tx.isEmpty) continue;
         out.putIfAbsent(tx, () => VocabEntry(tx, r.length > 9 ? '${r[9]}' : '', '${r[4]}', ''));
+      }
+    } catch (_) {}
+    // 회화 새 낱말 표(뜻·독음) — 절벽 단어 밖의 낱말도 단어 창이 뜨게(12-03)
+    try {
+      final w = (json.decode(await ScriptSync.instance.load('vocab/episode_words.json')) as Map<String, dynamic>)['words'] as Map<String, dynamic>;
+      for (final e in w.entries) {
+        final m = e.value as Map;
+        if ('${m['ko'] ?? ''}'.isEmpty) continue;
+        out.putIfAbsent(e.key, () => VocabEntry(e.key, '${m['rd'] ?? ''}', '${m['ko']}', ''));
       }
     } catch (_) {}
     return out;

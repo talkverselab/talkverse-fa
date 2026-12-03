@@ -148,7 +148,8 @@ class TappablePersianText extends StatefulWidget {
   final TextStyle style;
   final int? maxLines;
   final List<Lemma> lemmas;
-  const TappablePersianText(this.text, {super.key, required this.style, this.maxLines, this.lemmas = const []});
+  final Set<String> weak; // 누적 단어(기본형) — 노란 줄
+  const TappablePersianText(this.text, {super.key, required this.style, this.maxLines, this.lemmas = const [], this.weak = const {}});
 
   @override
   State<TappablePersianText> createState() => _TappablePersianTextState();
@@ -170,7 +171,7 @@ class _TappablePersianTextState extends State<TappablePersianText> {
   @override
   void didUpdateWidget(TappablePersianText old) {
     super.didUpdateWidget(old);
-    if (!identical(old.lemmas, widget.lemmas)) _loadVocab();
+    if (old.lemmas.length != widget.lemmas.length || !identical(old.lemmas, widget.lemmas)) _loadVocab();
   }
 
   Future<void> _loadVocab() async {
@@ -220,6 +221,7 @@ class _TappablePersianTextState extends State<TappablePersianText> {
     }
     _recognizers.clear();
     final bySurface = {for (final l in widget.lemmas) l.surface: _found[l.base]};
+    final weakSurface = {for (final l in widget.lemmas) if (widget.weak.contains(l.base)) l.surface};
     final spans = <InlineSpan>[];
     final re = RegExp(r'(?:(?![،؛؟])[\u0600-\u06FF\u200C])+');
     var last = 0;
@@ -232,7 +234,11 @@ class _TappablePersianTextState extends State<TappablePersianText> {
       spans.add(TextSpan(
         text: w,
         recognizer: r,
-        style: entry == null ? null : TextStyle(decoration: TextDecoration.underline, decorationColor: AppColors.ai.withValues(alpha: 0.5)),
+        style: entry == null
+            ? null
+            : weakSurface.contains(w)
+                ? const TextStyle(decoration: TextDecoration.underline, decorationColor: AppColors.gualda, decorationThickness: 2)
+                : TextStyle(decoration: TextDecoration.underline, decorationColor: AppColors.ai.withValues(alpha: 0.5)),
       ));
       last = m.end;
     }

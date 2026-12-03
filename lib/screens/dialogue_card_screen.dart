@@ -12,6 +12,7 @@ import '../services/learner_prefs.dart';
 import '../services/content_sync.dart';
 import '../services/dialogue_audio.dart';
 import '../services/tts_service.dart';
+import '../services/turn_lemmas.dart';
 import '../widgets/lemma_chips.dart';
 import '../widgets/spanish_decor.dart';
 
@@ -160,7 +161,7 @@ class _CardText extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('$name · ${t.num}', style: const TextStyle(fontSize: 11, color: AppColors.muted)),
                 const SizedBox(height: 8),
-                TappablePersianText(LearnerPrefs.fill(t.tl), lemmas: t.lemmas, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppColors.beni, height: 1.3)),
+                TappablePersianText(LearnerPrefs.fill(t.tl), lemmas: TurnLemmas.of(d, t), weak: TurnLemmas.weakOf(d, t), style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppColors.beni, height: 1.3)),
                 if (t.gloss.isNotEmpty) ...[const SizedBox(height: 6), Text(t.gloss, style: const TextStyle(fontSize: 13, color: AppColors.ai, fontWeight: FontWeight.w600))],
                 if (t.rd.isNotEmpty) KoReadingText(LearnerPrefs.fill(t.rd, ko: true), style: const TextStyle(fontSize: 13, color: AppColors.muted)),
                 const SizedBox(height: 12),

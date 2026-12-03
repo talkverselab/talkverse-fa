@@ -16,6 +16,7 @@ import 'services/content_sync.dart';
 import 'services/dialogue_audio.dart';
 import 'services/script_sync.dart';
 import 'services/usage.dart';
+import 'services/turn_lemmas.dart';
 import 'services/ko_reading.dart';
 import 'services/learner_prefs.dart';
 
@@ -60,6 +61,7 @@ Future<void> embedInit({bool standalone = false}) async {
   final v = WidgetsBinding.instance.platformDispatcher.views.first;
   final wide = v.physicalSize.shortestSide / v.devicePixelRatio >= 600;
   _syncFirst = await ContentSync.instance.init(large: wide);
+  unawaited(TurnLemmas.init()); // 회화 줄의 낱말 표(새 낱말 줄·「누적 단어 포함」)
   unawaited(DialogueAudio.instance.init()); // 회화 녹음 목록 — 뒤에서 받는다(없으면 기기 음성)
 }
 

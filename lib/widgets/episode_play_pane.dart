@@ -13,6 +13,7 @@ import '../services/dialogue_service.dart';
 import '../services/ko_reading.dart';
 import '../services/learner_prefs.dart';
 import '../services/tts_service.dart';
+import '../services/turn_lemmas.dart';
 import 'glyph_sheet.dart';
 import 'learner_setup_dialog.dart';
 import 'lemma_chips.dart';
@@ -54,6 +55,8 @@ class _EpisodePlayPaneState extends State<EpisodePlayPane> {
   void initState() {
     super.initState();
     KoReadingPrefs.show.addListener(_onRd);
+    TurnLemmas.cumulative.addListener(_onRd);
+    TurnLemmas.init().then((_) => _onRd());
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       // 대사에 {name} 자리가 있는데 이름이 없으면 먼저 묻는다(앱 켠 뒤 한 번, 사용자 지시 2026-11-04)
@@ -70,6 +73,7 @@ class _EpisodePlayPaneState extends State<EpisodePlayPane> {
   @override
   void dispose() {
     KoReadingPrefs.show.removeListener(_onRd);
+    TurnLemmas.cumulative.removeListener(_onRd);
     _session++;
     TtsService.instance.stop();
     super.dispose();
@@ -255,7 +259,7 @@ class _Script extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        TappablePersianText(LearnerPrefs.fill(t.tl), lemmas: t.lemmas, style: TextStyle(fontSize: on ? 16.5 : 15, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.35)),
+                        TappablePersianText(LearnerPrefs.fill(t.tl), lemmas: TurnLemmas.of(d, t), weak: TurnLemmas.weakOf(d, t), style: TextStyle(fontSize: on ? 16.5 : 15, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.35)),
                         if (showGloss && t.gloss.isNotEmpty && t.gloss != t.tl) Text(t.gloss, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 11, color: AppColors.ai, fontWeight: FontWeight.w600)),
                         if (showRd && t.rd.isNotEmpty) Text(LearnerPrefs.fill(t.rd, ko: true), style: const TextStyle(fontSize: 11.5, color: AppColors.muted)),
                         if (showKo) Text(LearnerPrefs.fill(t.ko, ko: true), style: const TextStyle(fontSize: 12.5, color: AppColors.sumiLight, height: 1.35)),
@@ -346,7 +350,7 @@ class _Caption extends StatelessWidget {
         child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              TappablePersianText(LearnerPrefs.fill(turn.tl), lemmas: turn.lemmas, style: TextStyle(fontSize: wide ? 20 : 17, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.35)),
+              TappablePersianText(LearnerPrefs.fill(turn.tl), lemmas: TurnLemmas.of(d, turn), weak: TurnLemmas.weakOf(d, turn), style: TextStyle(fontSize: wide ? 20 : 17, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.35)),
               if (showGloss && turn.gloss.isNotEmpty && turn.gloss != turn.tl) Text(turn.gloss, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 12, color: AppColors.ai, fontWeight: FontWeight.w600)),
               if (showRd && turn.rd.isNotEmpty) Text(LearnerPrefs.fill(turn.rd, ko: true), style: const TextStyle(fontSize: 12.5, color: AppColors.muted)),
               if (showKo) Padding(padding: const EdgeInsets.only(top: 2), child: Text(LearnerPrefs.fill(turn.ko, ko: true), style: const TextStyle(fontSize: 13.5, color: AppColors.sumiLight, height: 1.35))),
@@ -431,6 +435,7 @@ class _ControlBar extends StatelessWidget {
       if (hasCol) chip('글말', showGloss, onGloss),
       if (hasRd) chip('독음', showRd, onRd),
       chip('한국어', showKo, onKo),
+      chip('누적 단어 포함', TurnLemmas.cumulative.value, TurnLemmas.toggle),
     ]);
     final speed = Row(mainAxisSize: MainAxisSize.min, children: [
       Text(tr('속도'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.sumi)),

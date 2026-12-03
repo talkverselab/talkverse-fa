@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""회화 줄의 낱말 → 기본형 표 assets/data/vocab/turn_lemmas.json (회화 화면의 낱말 줄·「누적 단어 포함」).
+줄(입말)의 낱말마다 기본형을 찾아(tools/fa_morph.py) 단어표(절벽 단어·새 낱말 표)에 있는 것만 [표면형, 기본형] 으로 적는다.
+  ~/.venvs/fa/bin/python tools/freq/build_turn_lemmas_fa.py   (저장소 루트에서)"""
+import csv, glob, json, re, sys
+sys.path.insert(0, 'tools'); sys.path.insert(0, 'tools/freq')
+from fa_morph import analyse
+import fa_lemma_merge as M
+M.setup(M.load())
+known = {}
+for r in csv.DictReader(open('assets/data/freq/lang_es_top.csv', encoding='utf-8')):
+    if r['pos'] not in ('x', 'particle') and not r['ko'].startswith('제외'): known.setdefault(r['word'], 1)
+for w in json.load(open('assets/data/vocab/episode_words.json', encoding='utf-8'))['words']: known.setdefault(w, 1)
+WORD = re.compile(r'(?:(?![،؛؟])[؀-ۿ‌])+')   # 앱 TappablePersianText 와 같은 낱말 자르기
+def base(w):
+    for x in analyse(w):
+        for y in (M.resolve(x) or [x]):
+            if y in known and not y.startswith('-') and not y.endswith('-'): return y
+    return None
+out, n = {}, 0
+for f in sorted(glob.glob('assets/data/dialogues/R[0-4]/*/*.json')):
+    d = json.load(open(f, encoding='utf-8')); ep = {}
+    for t in d['turns']:
+        text = re.sub(r'\{[a-z_]+\}', ' ', t.get('tl_col') or t['tl']); pairs, seen = [], set()
+        for w in WORD.findall(text):
+            b = base(w)
+            if b and w not in seen: seen.add(w); pairs.append([w, b])
+        if pairs: ep[str(t['num'])] = pairs; n += len(pairs)
+    out[d['id']] = ep
+json.dump({'_meta': '회화 줄의 낱말 → 기본형 · tools/freq/build_turn_lemmas_fa.py', 'turns': out}, open('assets/data/vocab/turn_lemmas.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+print(len(out), '편', n, '낱말')

@@ -81,7 +81,7 @@
 "i18n/pt.json": "6ed975c901ab",
 "i18n/th.json": "8951243286f5",
 "i18n/uz.json": "9bad81941c5d",
-"i18n/vi.json": "5acd4b5b23d2",
+"i18n/vi.json": "29ade5a1923d",
 "i18n/zh-Hant.json": "c57719612c08",
 "sentences/fa_l0_sentences.json": "5b932ea72aa9",
 "sentences/fa_l0_situations.json": "ae3890ef6a3b",
@@ -89,5 +89,5 @@
 "vocab/episode_words.json": "8cb80cd95f65",
 "vocab/turn_lemmas.json": "fdc34151191c"
 },
-"rev": 17
+"rev": 18
 }

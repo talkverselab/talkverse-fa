@@ -2,6 +2,7 @@
 """학습 자료 뜻풀이 번역 원고 → 서버 묶음.
 
   python3 tools/i18n/pack_content.py            # 묶음만 만들어 수를 본다(build/i18n_content/<코드>.json)
+  python3 tools/i18n/pack_content.py --upload ja   # 그 언어만(옮기는 중인 언어를 빼려면)
   python3 tools/i18n/pack_content.py --upload   # 서버 script/vi/i18n_content/<코드>.json 에 올린다
 
 원고 = data/i18n/content_tr/<코드>/*.json {한국어: 번역}. 앱(lib/core/ui_lang.dart, 베트남어앱 도구를 옮김)은 고른 언어의 묶음만 받아
@@ -30,6 +31,8 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     for d in sorted((ROOT / 'data/i18n/content_tr').iterdir()):
         if not d.is_dir(): continue
+        only = [a for a in sys.argv[1:] if not a.startswith('--')]
+        if only and d.name not in only: continue
         s, t, empty, han, ph = {}, [], 0, 0, 0
         for p in sorted(d.glob('*.json')):
             for ko, tr in json.loads(p.read_text(encoding='utf-8')).items():

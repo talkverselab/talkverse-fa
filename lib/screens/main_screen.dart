@@ -443,7 +443,7 @@ class _MenuGrid extends StatelessWidget {
             builder: (_) => const CustomScriptScreen()),
       ]),
       (tr('단어'), [
-        _MenuItem(label: tr('절벽 단어'), sub: 'L0A~L1 · 1,500', badge: 'F', color: AppColors.farsi,
+        _MenuItem(label: tr('절벽 단어'), sub: 'L0~L4 · 1,317', badge: 'F', color: AppColors.farsi,
           builder: (_) => const WordFreqScreen()),
         _MenuItem(label: tr('단어'), sub: 'واژه‌ها', badge: 'W', color: AppColors.oliva,
           builder: (_) => const TopicVocabScreen()),

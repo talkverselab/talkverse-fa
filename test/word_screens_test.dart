@@ -22,20 +22,20 @@ void main() {
       expect(find.text('회화 단어 포함 (+17)'), findsOneWidget);
       await t.tap(find.text('회화 단어 포함 (+17)'));
       await t.pump();
-      final ext = find.text('EXT · ${kCliffs[2] + 1}-$kWordCap');
+      final ext = find.text('L4 · ${kCliffs[3] + 1}-$kWordCap');
       await t.ensureVisible(ext);
       await t.pump();
       await t.tap(ext);
       await t.pump();
-      expect(find.text('#186-205'), findsOneWidget);
+      expect(find.text('#755-774'), findsOneWidget);
       expect(t.takeException(), isNull);
     });
   }
 
   testWidgets('앱 소개', (t) async {
     await t.pumpWidget(const MaterialApp(home: AboutScreen()));
-    expect(find.text('누적 87.3%'), findsOneWidget);
-    expect(find.text('186-1500'), findsOneWidget);
+    expect(find.text('누적 97.1%'), findsOneWidget);
+    expect(find.text('755-1317'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 }

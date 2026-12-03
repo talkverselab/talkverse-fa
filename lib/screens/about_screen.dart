@@ -26,7 +26,7 @@ class AboutScreen extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(color: AppColors.washiDeep, border: Border.all(color: AppColors.line), borderRadius: BorderRadius.circular(8)),
               child: Text(
-                trf('영화·드라마 페르시아어 대사에서 자주 나오는 말은 아주 적습니다. 처음 {0}개 단어가 대사의 55%를 차지하고, {1}개면 70%, {2}개면 80%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 오릅니다 — 이 급한 경사를 「절벽」이라 부르고, 구간을 나눕니다.', [kCliffs[0], kCliffs[2], kAt80]),
+                trf('영화·드라마 페르시아어 대사에서 자주 나오는 말은 아주 적습니다. 처음 {0}개 단어가 자주 쓰는 말의 60%를 차지하고, {1}개면 82%, {2}개면 93%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 오릅니다 — 이 급한 경사를 「절벽」이라 부르고, 구간을 나눕니다.', [kCliffs[0], kCliffs[1], kCliffs[3]]),
                 style: const TextStyle(color: AppColors.sumi, fontSize: 14, height: 1.6),
               ),
             ),
@@ -38,10 +38,10 @@ class AboutScreen extends StatelessWidget {
             _P(tr('말뭉치 — 영화·드라마의 페르시아어 대사 약 1,300만 줄(8,400만 토큰). 소리 설명·기호·숫자는 뺐습니다.')),
             _P(tr('단어 세기 — 동사는 부정사 하나로 묶고, 붙어 나오는 접사도 각각 하나로 셉니다.')),
             _P(tr('빈도 — 각 단어의 등장 횟수 ÷ 전체 등장 횟수. 가중치 없음.')),
-            _P(tr('구간 — 빈도순으로 누적해 55%·60%·70%에 처음 닿는 순위가 L0A·L0B·L1 의 끝. 이 비율은 Talkverse 언어 공통 기준입니다(2026-11-03).')),
+            _P(tr('구간 — 자주 쓰는 2,000개를 100%로 보고 빈도순으로 누적해 L0(60%)·L1(82%)·L2(87%)·L3(93%)에서 끊습니다. L4 는 학습 범위 밖입니다.')),
             const SizedBox(height: 18),
             _H(tr('3. 앱에서 쓰는 곳')),
-            _P(tr('절벽 단어 — L0A→L0B→L1, EXT 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.')),
+            _P(tr('절벽 단어 — L0→L1→L2→L3, L4 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.')),
             _P(tr('회화 — 문장의 단어를 누르면 뜻이, 길게 누르면 글자 모양이 나옵니다.')),
           ],
         ),
@@ -72,7 +72,7 @@ class _P extends StatelessWidget {
 class _CliffTable extends StatelessWidget {
   const _CliffTable();
 
-  static const _colors = [AppColors.beni, AppColors.beniLight, AppColors.beniDeep, AppColors.muted];
+  static const _colors = [AppColors.beni, AppColors.beniLight, AppColors.beniDeep, AppColors.ai, AppColors.muted];
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +82,7 @@ class _CliffTable extends StatelessWidget {
       rows.add((cliffLabel('R${i + 1}'), '${prev + 1}-${kCliffs[i]}', trf('{0}어', [kCliffs[i] - prev]), '${kCliffPct[i]}%'));
       prev = kCliffs[i];
     }
-    rows.add(('EXT', '${prev + 1}-$kWordCap', trf('{0}어', [kWordCap - prev]), '$kWordCapPct%'));
+    rows.add((cliffLabel('EXT'), '${prev + 1}-$kWordCap', trf('{0}어', [kWordCap - prev]), '$kWordCapPct%'));
     return Container(
       decoration: BoxDecoration(border: Border.all(color: AppColors.line), borderRadius: BorderRadius.circular(8)),
       child: Column(children: [
@@ -122,7 +122,7 @@ class _CliffTable extends StatelessWidget {
           ),
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 6, 12, 12),
-          child: Text(tr('L0A~L1 밖은 EXT(보충)로 묶고, 1,500위에서 끊습니다.'), style: const TextStyle(color: AppColors.sumiLight, fontSize: 11, height: 1.5)),
+          child: Text(tr('L3 밖은 L4(학습 범위 밖)로 묶고, 1,317위에서 끊습니다.'), style: const TextStyle(color: AppColors.sumiLight, fontSize: 11, height: 1.5)),
         ),
       ]),
     );

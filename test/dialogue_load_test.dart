@@ -13,7 +13,7 @@ void main() {
     expect(svc.regions, ['R1', 'R2', 'R3']);
     final d = svc.byId('r1_friends_b1')!;
     expect(d.turns.first.tl, isNotEmpty);
-    expect(d.turns.first.gloss, isNotEmpty); // 테헤란 입말 칸
+    expect(d.turns.first.tl, isNotEmpty); // 본문 = 테헤란 입말, gloss = 글말(다를 때만)
     expect(d.voiceGender('B'), anyOf('male', 'female'));
   });
 }

@@ -35,7 +35,8 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
         'R1': _Region('${cliffLabel('R1')} · 1-${kCliffs[0]}', AppColors.beni),
         'R2': _Region('${cliffLabel('R2')} · ${kCliffs[0] + 1}-${kCliffs[1]}', AppColors.beniLight),
         'R3': _Region('${cliffLabel('R3')} · ${kCliffs[1] + 1}-${kCliffs[2]}', AppColors.beniDeep),
-        'EXT': _Region('EXT · ${kCliffs[2] + 1}-$kWordCap', AppColors.muted),
+        'R4': _Region('${cliffLabel('R4')} · ${kCliffs[2] + 1}-${kCliffs[3]}', AppColors.ai),
+        'EXT': _Region('${cliffLabel('EXT')} · ${kCliffs[3] + 1}-$kWordCap', AppColors.muted),
         'C': _Region(tr('회화'), AppColors.ai),
       };
 
@@ -274,7 +275,7 @@ class _WordTile extends StatelessWidget {
             Expanded(
               child: LayoutBuilder(builder: (context, c) {
                 final size = (c.maxHeight < c.maxWidth ? c.maxHeight : c.maxWidth) - 4;
-                return Center(child: size < 16 ? const SizedBox.shrink() : WordArtThumb(word: w.word, rank: w.region == 'C' ? null : w.rank, size: size));
+                return Center(child: size < 16 ? const SizedBox.shrink() : WordArtThumb(word: w.word, size: size));
               }),
             ),
             FittedBox(

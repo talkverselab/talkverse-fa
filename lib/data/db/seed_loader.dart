@@ -73,6 +73,7 @@ class SeedLoader {
         cefr: Value(_s(row[8])),
       ));
     }
+    await db.delete(db.words).go(); // 순위표를 바꾸면 옛 순위 행이 남지 않게(학습 기록은 이 표를 가리키지 않음)
     await db.batch((b) => b.insertAllOnConflictUpdate(db.words, batch));
   }
 

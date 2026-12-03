@@ -12,7 +12,7 @@ import 'script_sync.dart';
 ///
 /// 2026-11-18: 새 구조 `assets/data/dialogues/R<n>/<주제>/<편 id>.json` 을 읽고, 서버에 더 새 원고가 있으면 그것([ScriptSync]).
 /// R 편이 하나도 없을 때만 옛 `L1.json`(초안 5편)을 읽는다.
-/// 칸: tl = 페르시아어(옛 파일의 칸 이름은 템플릿 그대로 `es`), gloss = 테헤란 입말 줄(`tl_col`, 아직 없음), rd = 한글 독음, ko = 한국어, note = 「표현 = 뜻」.
+/// 칸: tl = 페르시아어(옛 파일의 칸 이름은 템플릿 그대로 `es`), tl = 테헤란 입말(`tl_col`), gloss = 글말 줄(파일의 `tl`, 입말과 다를 때만), rd = 한글 독음, ko = 한국어, note = 「표현 = 뜻」.
 /// 문장 내용어 한 개: 표면형(문장 속)·기본형(사전형)·한글 읽기 — 단어장 연결(2026-11-04, 일본어앱과 같은 모양).
 class Lemma {
   final String surface, base, reading;
@@ -43,11 +43,15 @@ class DialogueTurn {
     this.lemmas = const [],
   });
 
-  factory DialogueTurn.fromL1(Map<String, dynamic> j) => DialogueTurn(
+  /// 본문(tl) = 테헤란 입말(파일의 `tl_col`) — 녹음·독음이 입말이라 큰 글씨도 입말로(사용자 12-03). 글말(파일의 `tl`)은 입말과 다를 때만 작은 줄(gloss).
+  factory DialogueTurn.fromL1(Map<String, dynamic> j) {
+    final formal = (j['tl'] ?? j['es']) as String? ?? '';
+    final col = j['tl_col'] as String? ?? '';
+    return DialogueTurn(
         num: j['num'] as int? ?? 0,
         speaker: j['speaker'] as String? ?? 'A',
-        tl: (j['tl'] ?? j['es']) as String? ?? '',
-        gloss: j['tl_col'] as String? ?? '', // 테헤란 입말 한 줄(UX 시안 FA-01 ②) — 데이터는 회화 작업 뒤, 없으면 칩을 숨긴다
+        tl: col.isNotEmpty ? col : formal,
+        gloss: col.isNotEmpty && col != formal ? formal : '',
         rd: j['rd'] as String? ?? '',
         ko: j['ko'] as String? ?? '',
         note: j['note'] as String? ?? '',
@@ -55,6 +59,7 @@ class DialogueTurn {
         art: j['art'] as String?,
         lemmas: [for (final l in (j['lemmas'] as List? ?? const [])) if (l is List && l.length >= 2) Lemma('${l[0]}', '${l[1]}', l.length > 2 ? '${l[2]}' : '')],
       );
+  }
 
   /// 그림 조회용 핵심 단어 후보: note 「표현 = 뜻」의 왼쪽 페르시아어 낱말.
   List<String> get pictureWords {

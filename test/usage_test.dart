@@ -11,8 +11,8 @@ void main() {
     expect(Usage.lang, 'fa');
   });
 
-  test('화면 이름: 절벽 L0A·L0B·L1, 언어감각 S1~S10(내부 키는 그대로)', () {
-    expect([for (final r in ['R1', 'R2', 'R3', 'EXT']) cliffLabel(r)], ['L0A', 'L0B', 'L1', 'EXT']);
+  test('화면 이름: 절벽 L0~L4, 언어감각 S1~S10(내부 키는 그대로)', () {
+    expect([for (final r in ['R1', 'R2', 'R3', 'R4', 'EXT']) cliffLabel(r)], ['L0', 'L1', 'L2', 'L3', 'L4']);
     expect([senseName('L1'), senseName('L10')], ['S1', 'S10']);
   });
 }

@@ -25,9 +25,9 @@
 "dialogues/R1/survival/r1_survival_s3.json": "baf5c5a63ca3",
 "dialogues/R1/travel/r1_travel_a1.json": "64b915004c17",
 "dialogues/R1/travel/r1_travel_a2.json": "50dd28ef8101",
-"dialogues/R1/travel/r1_travel_a3.json": "15788b2f4620",
+"dialogues/R1/travel/r1_travel_a3.json": "96d5697292fc",
 "dialogues/R1/travel/r1_travel_a4.json": "87afd9db0d2f",
-"dialogues/R1/travel/r1_travel_a5.json": "bab32c441bc3",
+"dialogues/R1/travel/r1_travel_a5.json": "2aad4d8dc499",
 "dialogues/R2/culture/r2_culture_b1.json": "14a793c564de",
 "dialogues/R2/culture/r2_culture_b2.json": "2af935024e0e",
 "dialogues/R2/friends/r2_friends_b1.json": "20c5e3c21572",
@@ -64,5 +64,5 @@
 "grammar/sense_course.json": "257e79af468d",
 "sentences/fa_l0_sentences.json": "5b932ea72aa9"
 },
-"rev": 7
+"rev": 8
 }

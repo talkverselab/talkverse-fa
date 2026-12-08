@@ -17,6 +17,7 @@ import 'package:persian_universe/screens/paywall_screen.dart';
 import 'package:persian_universe/screens/sense_course_screen.dart';
 import 'package:persian_universe/screens/sentence_flashcard_screen.dart';
 import 'package:persian_universe/screens/speaking_practice_screen.dart';
+import 'package:persian_universe/screens/sync_screen.dart';
 import 'package:persian_universe/screens/topic_vocab_screen.dart';
 import 'package:persian_universe/screens/ui_lang_select_screen.dart';
 import 'package:persian_universe/screens/word_flashcard_screen.dart';
@@ -123,27 +124,29 @@ void main() {
   }
 
   testWidgets('review shots', timeout: const Timeout(Duration(minutes: 25)), (t) async {
-    // 첫 실행 그대로(앱을 지우고 깐 상태): 화면 언어 고르기 → 내려받기 → 홈
+    // 첫 실행 그대로(앱을 지우고 깐 상태): 내려받기 → 화면 언어 고르기 → 홈
     await embedInit(standalone: true);
     await t.pumpWidget(embedApp());
     await wait(t, 4000);
+    await step('first download', () async {
+      if (find.byType(SyncScreen).evaluate().isNotEmpty) {
+        await shot(t, '00a_first_download');
+        await t.tap(find.descendant(of: find.byType(SyncScreen), matching: find.byType(OutlinedButton)).last, warnIfMissed: false);
+        await wait(t, 3000);
+      }
+    });
     await step('first lang', () async {
       if (find.byType(UiLangSelectScreen).evaluate().isNotEmpty) {
-        await shot(t, '00a_first_ui_lang');
+        await shot(t, '00b_first_ui_lang');
+        await t.ensureVisible(find.text('한국어').first);
         await t.tap(find.text('한국어').first, warnIfMissed: false);
-        await wait(t, 3000);
+        await wait(t, 1000);
+        await t.tap(find.descendant(of: find.byType(UiLangSelectScreen), matching: find.byType(FilledButton)).last, warnIfMissed: false);
+        await wait(t, 4000);
       }
     });
     if (!UiLang.chosen || UiLang.code != 'ko') await UiLang.set('ko');
     await wait(t, 3000);
-    await step('skip art', () async {
-      final later = find.textContaining('나중에');
-      if (later.evaluate().isNotEmpty) {
-        await shot(t, '00b_first_download_ko');
-        await t.tap(later.first);
-        await wait(t, 3000);
-      }
-    });
     await shot(t, '01_home_ko');
     await tab(t, '학습');
     await shot(t, '02_tab_learn_ko');

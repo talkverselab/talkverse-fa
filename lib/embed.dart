@@ -99,7 +99,8 @@ class PersianUniverseApp extends StatelessWidget {
             child: child ?? const SizedBox.shrink(),
           );
         },
-        home: _FirstLang(child: syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen()),
+        // 첫 실행 순서(12-08 통일): 내려받기 → 화면 언어 고르기 → 홈
+        home: syncFirst && !SyncScreen.passed ? const SyncScreen(next: _FirstLang(child: MainScreen())) : const _FirstLang(child: MainScreen()),
       ),
     );
   }

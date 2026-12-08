@@ -67,6 +67,11 @@ class UiLang {
     if (c != null && langs.any((l) => l.$1 == c)) {
       code = c;
       await _load();
+    } else if (c == null) {
+      // 첫 실행: 내려받기 화면이 화면 언어 고르기보다 먼저 뜬다(12-08 첫 실행 흐름 통일) — 그 화면은 기기 언어로 보인다.
+      // 묶음만 쓰고(서버에서 받지 않음) 저장하지 않는다 — 고르기 화면에서 정한다.
+      code = guess();
+      await _load(fetch: false);
     }
     notifier.value = code;
   }
@@ -153,6 +158,7 @@ class UiLang {
   /// 「맥락@문구」 꼴 — 한 글자짜리처럼 뜻이 갈리는 문구에 번역 담당이 볼 맥락을 붙인 것(예: `요일@월`, `모음도@앞`).
   /// 화면에는 @ 뒤만 나온다.
   static final _ctx = RegExp(r'^[가-힣A-Za-z]{1,8}@');
+  static final _lead = RegExp(r'^([^\p{L}\p{N}]+)(.+)$', unicode: true, dotAll: true);
   static String _plain(String ko) => ko.replaceFirst(_ctx, '');
 
   /// 한국어 문장을 고른 화면 언어로. 표에 없으면 그대로.
@@ -167,8 +173,13 @@ class UiLang {
     var out = ko;
     final trimmed = ko.trim();
     final h2 = trimmed.length != ko.length ? _s[trimmed] : null;
+    // 앞에 이모지·기호가 붙은 문구(「🍵 제목」「💡 메모」)는 기호를 떼고 찾는다
+    final pm = h2 == null ? _lead.firstMatch(ko) : null;
+    final h3 = pm == null ? null : _s[pm.group(2)!];
     if (h2 != null) {
       out = ko.replaceFirst(trimmed, h2);
+    } else if (h3 != null) {
+      out = '${pm!.group(1)}$h3';
     } else {
       for (final (re, tpl) in _t) {
         final mm = re.firstMatch(ko);

@@ -1,6 +1,10 @@
 # HANDOFF — talkverse-fa (페르시아어 유니버스)
 
-**12-08 — uk 공지로 ① 뜻풀이 번역(Sonnet, 2개까지) ② 심사 점검표 `~/talkverse/READY/fa.md` 만 재개. Gemini 새 회화 검수는 20/50 에서 멈춤(크롬 닫음).**
+**12-08 오후 — 지금 하는 일(uk 공지·리뷰): ① 뜻풀이 21개 언어(Sonnet 에이전트, 한 번에 하나) ② 화면 모음 2차 컷.** Gemini 새 회화 검수는 20/50 에서 멈춤(크롬 닫음, 재개 범위 밖).
+- **뜻풀이**: 서버 올림 18/21 = en ja zh-Hant es fr it de pt nl id ms th vi fil my km lo hi. uz 에이전트 진행 중 → 끝나면 `content_chunk.py check uz` → `pack_content.py uz --upload` → `data/i18n/content_tr/uz` 커밋. 남은 것 kk · mn. 다 끝나면 빌드 → Zealot → `~/talkverse/TR_DONE.tsv`(`fa<TAB>빌드<TAB>커밋<TAB>시각`) + `BUILD_DONE.tsv` + uk 한 줄.
+- **화면 리뷰 1차(`~/talkverse/READY/shots/fa/REVIEW.md`) 반영 = b022426(CI 빌드 57, 서버 rev 20)**: 옛 초안 5편(민준)을 화면에서 뺌 — 학습 탭·오늘의 학습·문장 말하기·문장 카드가 읽는 `assets/data/dialogues/L1.json` 은 이제 무료 L1 회화 13편에서 뽑은 것(`tools/build_l1_practice.py`, 회화를 고치면 다시 돌리고 `version.json` db 번호 올림 — 턴을 다시 채워 문장 학습 기록이 지워진다). 옛 초안은 `data/dialogues_old/`. 동사 활용 메뉴 숨김(스페인어 틀). 단계 이름 화면 표시는 L0~L3(자료 키는 R1~R3 그대로, `DialogueService.levelName`). 이용권 문구·「턴」·제목 번역·청크 칩 이름 빼기.
+- **2차 컷**: `~/talkverse/READY/shots/.queue` 에 fa 줄 섬(앞에 12개 언어). 차례가 오면 `.lock` 잡고 → 시뮬레이터에서 앱 지우고(`xcrun simctl uninstall <UDID> com.talkverse.persianUniverse` — 첫 실행 컷) → `SHOT_DISPLAY=1 /usr/bin/python3 tools/pane_shots.py F31F852B-262C-4F8C-9AF6-801243D48582 <출력> integration_test/review_shots_test.dart` → JPG·sheet·README 를 `READY/shots/fa/` 에 → `.lock/owner` 지우고 `rmdir .lock`, `.queue` 에서 fa 줄 지움 → uk 한 줄.
+- **남은 것(uk 에 알림)**: 문법 1강 예문 「나는 민준이야」(`assets/data/grammar/lesson1.json`) — 고치면 뜻풀이 키가 바뀌어 번역이 끝난 뒤 한 번에 · 12-03 새 회화 50편은 앱에 없음(사용자 결정 대기).
 
 **12-04 — 추가 작업 중지(uk 전달 사용자 「지금 에이전트만 마무리하고 추가 작업은 중지.... 토큰 없음」). 다시 시작은 사용자가 말할 때.**
 - **화면 문구**: uk 공용 번역표(`~/talkverse/_shared/menu/`, `tools/i18n/apply_menu.py` — 표를 다시 얹을 때는 `git show 635c913^:data/i18n/tr/<코드>.json` 을 밑에 두고) 21개 언어 반영·서버 rev 18, `MENU_DONE.tsv` 적음. 아래 「메뉴 Fable 다시 옮기기」는 이 표로 갈음(하지 않음).

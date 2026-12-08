@@ -45,7 +45,7 @@
 "dialogues/R2/travel/r2_travel_b3.json": "bc7ec2262d1c",
 "dialogues/R2/work/r2_work_b1.json": "7cec542027ea",
 "dialogues/R2/work/r2_work_b3.json": "a2df311ea895",
-"dialogues/R3/culture/r3_culture_b1.json": "070a33f8dae2",
+"dialogues/R3/culture/r3_culture_b1.json": "29fda6b4c29b",
 "dialogues/R3/culture/r3_culture_b2.json": "543ead4924ed",
 "dialogues/R3/friends/r3_friends_b1.json": "d6a66832a447",
 "dialogues/R3/friends/r3_friends_b2.json": "b6aa2d85f7bd",
@@ -89,5 +89,5 @@
 "vocab/episode_words.json": "8cb80cd95f65",
 "vocab/turn_lemmas.json": "fdc34151191c"
 },
-"rev": 24
+"rev": 25
 }

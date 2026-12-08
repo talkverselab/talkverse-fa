@@ -59,7 +59,7 @@
 "dialogues/R3/travel/r3_travel_b1.json": "25176a4182a1",
 "dialogues/R3/travel/r3_travel_b2.json": "066962489de3",
 "dialogues/R3/work/r3_work_b1.json": "9cfcb1076e5d",
-"dialogues/R3/work/r3_work_b2.json": "8d009eb4832c",
+"dialogues/R3/work/r3_work_b2.json": "eac830dc31a5",
 "grammar/lesson1.json": "04a290f3073e",
 "grammar/sense_course.json": "257e79af468d",
 "i18n/de.json": "fd8e18684b17",
@@ -89,5 +89,5 @@
 "vocab/episode_words.json": "8cb80cd95f65",
 "vocab/turn_lemmas.json": "fdc34151191c"
 },
-"rev": 18
+"rev": 19
 }

@@ -67,7 +67,12 @@ void main() {
     await step(name, () async {
       PaywallScreen.show(t.element(find.byType(Scaffold).first));
       await wait(t, 5000);
-      await shot(t, name);
+      await shot(t, '${name}_top');
+      // 시트 아래쪽(가격·구매·해지 안내·복원)
+      final sc = find.descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable)).first;
+      await t.drag(sc, const Offset(0, -2000));
+      await wait(t, 1500);
+      await shot(t, '${name}_bottom');
       while (nav(t).canPop()) {
         nav(t).pop();
         await wait(t, 800);
@@ -179,6 +184,9 @@ void main() {
       await wait(t, 6000);
     });
     await shot(t, '31_home_en');
+    await tab(t, 'Study');
+    await shot(t, '31b_tab_learn_en');
+    await tab(t, 'Home');
     await dialogues(t, 'en', '32');
     await open(t, const WordFreqScreen(), '33_cliff_words_en');
     await open(t, const TopicVocabScreen(), '34_words_en');

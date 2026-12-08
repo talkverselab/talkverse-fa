@@ -16,6 +16,7 @@ for line in p.stdout:
     if 'SHOT:' in line:
         name = line.split('SHOT:', 1)[1].strip()
         path = os.path.join(out, name + '.png')
-        subprocess.run(['xcrun', 'simctl', 'io', udid, 'screenshot', '--type=png', path], check=False)
+        disp = ['--display=' + os.environ['SHOT_DISPLAY']] if os.environ.get('SHOT_DISPLAY') else []  # 접는 기기는 화면이 둘
+        subprocess.run(['xcrun', 'simctl', 'io', udid, 'screenshot', *disp, '--type=png', path], check=False)
         print(f'>>> saved {path}', flush=True)
 sys.exit(p.wait())

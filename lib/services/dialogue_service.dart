@@ -166,7 +166,10 @@ class DialogueService {
     'work': '💼',
     'study': '🎓',
   };
-  static const levelKo = {'L1': '이야기', 'R0': '왕초보', 'R1': '초보', 'R2': '중급', 'R3': '고급', 'R4': '최상급'};
+  static const levelKo = {'L1': '초보', 'R0': '왕초보', 'R1': '초보', 'R2': '중급', 'R3': '고급', 'R4': '최상급'};
+  /// 화면에 보이는 단계 표시 — 자료의 R0~R4 를 L0~L4 로 보인다(12-08 단계 이름 통일: 「L1 (초보)」).
+  static String levelCode(String lv) => lv.startsWith('R') ? 'L${lv.substring(1)}' : lv;
+  static String levelName(String lv) => levelKo[lv] == null ? levelCode(lv) : '${levelCode(lv)} (${tr(levelKo[lv]!)})';
   static const _prefLast = 'dialogue_last';
 
   final List<Dialogue> _all = [];

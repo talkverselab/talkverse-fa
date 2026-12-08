@@ -1,3 +1,4 @@
+import '../services/dialogue_service.dart';
 import 'l0_course_screen.dart';
 import 'sense_course_screen.dart';
 import 'custom_script_screen.dart';
@@ -25,7 +26,6 @@ import 'sentence_flashcard_screen.dart';
 import 'speaking_practice_screen.dart';
 import 'progress_screen.dart';
 import 'topic_vocab_screen.dart';
-import 'verb_screen.dart';
 import 'word_flashcard_screen.dart';
 import 'word_freq_screen.dart';
 import '../core/l10n.dart';
@@ -367,7 +367,7 @@ class _TodayMissionState extends State<_TodayMission> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              meta.level == 'L1' ? 'داستان ۱' : meta.level,
+              DialogueService.levelName(meta.level),
               style: const TextStyle(
                 color: AppColors.gualdaBright,
                 fontSize: 11,
@@ -377,7 +377,7 @@ class _TodayMissionState extends State<_TodayMission> {
             ),
             const SizedBox(height: 6),
             Text(
-              '${meta.level} · ${meta.title}',
+              tr(meta.title),
               style: const TextStyle(
                 color: AppColors.cal,
                 fontSize: 19,
@@ -401,7 +401,7 @@ class _TodayMissionState extends State<_TodayMission> {
             ),
             const SizedBox(height: 6),
             Text(
-              '$_learned / $_total turn',
+              '$_learned / ${trf('{0}턴', [_total])}',
               style: const TextStyle(color: AppColors.cal, fontSize: 11, fontWeight: FontWeight.w600),
             ),
           ],
@@ -448,8 +448,7 @@ class _MenuGrid extends StatelessWidget {
       (tr('부록'), [
         _MenuItem(label: tr('키보드 연습'), sub: tr('페르시아어 키보드로 따라 치기'), badge: '⌨️', color: AppColors.oliva,
           builder: (_) => const KeyboardScreen()),
-        _MenuItem(label: tr('동사 활용'), sub: 'صرف فعل', badge: 'V', color: AppColors.irregular,
-          builder: (_) => const VerbScreen()),
+        // 「동사 활용」은 숨김(12-08 uk 리뷰) — 화면이 스페인어 틀(-ar·-er·-ir)이라 페르시아어 현재·과거 어간 화면으로 다시 만들 때까지. 화면 파일은 그대로.
         _MenuItem(label: tr('단어'), sub: 'واژه‌ها', badge: 'W', color: AppColors.oliva,
           builder: (_) => const TopicVocabScreen()),
         _MenuItem(label: tr('단어 카드'), sub: 'کارت‌ها', badge: 'R', color: AppColors.gualdaDeep,

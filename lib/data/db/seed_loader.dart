@@ -29,7 +29,8 @@ class SeedLoader {
     await _seedWords();
     await _seedVerbs();
     // 회화 턴은 새로 깔 때만 채운다 — 다시 채우면 학습 기록(user_progress)이 지워진다. 회화를 바꿀 때는 이 조건을 다시 볼 것.
-    if (stored == 0) await _seedTurns();
+    // 5번(12-08): 옛 초안 5편을 빼고 검수된 무료 L1 회화 13편으로 바꿈 — 이때만 턴을 다시 채운다(초안 문장의 학습 기록은 지워짐).
+    if (stored < 5) await _seedTurns();
 
     await prefs.setInt(_kDbVersion, bundled);
   }

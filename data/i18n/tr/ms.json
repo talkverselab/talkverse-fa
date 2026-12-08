@@ -840,6 +840,16 @@
 "편수@편": "episod",
 "한글독음@한": "Melayu",
 "화자@나": "Saya",
-"횟수@회": "kali"
+"횟수@회": "kali",
+"L1 정복": "L1 Ditakluki",
+"회화 L1을 모두 듣기": "Dengar semua perbualan L1",
+"회화 L2·L3(중급·고급) 모든 편": "Semua perbualan L2·L3 (pertengahan·lanjutan)",
+"언어감각 익히기 {0}단계부터 끝까지": "Deria Bahasa dari peringkat {0} hingga akhir",
+"무료: L0 문장 전부 · 문자와 발음 · 단어": "Percuma: semua ayat L0 · Huruf & Bunyi · perkataan",
+"무료: 회화 L1 절반, L2·L3 다섯 편씩 · 언어감각 1~{0}단계": "Percuma: separuh perbualan L1, lima setiap satu di L2·L3 · Deria Bahasa peringkat 1–{0}",
+"회화 L1": "Perbualan L1",
+"회화 L2": "Perbualan L2",
+"회화 L3": "Perbualan L3",
+"문법 강의 {0}번째부터 끝까지": "Tatabahasa dari pelajaran {0} hingga akhir"
 }
 }

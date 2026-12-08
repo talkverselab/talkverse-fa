@@ -121,7 +121,7 @@ class _WordFlashcardScreenState extends State<WordFlashcardScreen> {
                         padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
                         children: [
                           _chip(tr('전체'), _theme == null, () => _theme = null),
-                          for (final t in _themes) _chip(t, _theme == t, () => _theme = t),
+                          for (final t in _themes) _chip(tr(t), _theme == t, () => _theme = t),
                         ],
                       ),
                     ),

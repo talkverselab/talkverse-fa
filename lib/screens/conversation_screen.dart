@@ -4,8 +4,8 @@ import '../core/tr_text.dart';
 
 import '../core/theme.dart';
 import '../embed.dart';
-import '../widgets/spanish_decor.dart';
 import 'episode_screen.dart';
+import '../services/dialogue_service.dart';
 import '../core/l10n.dart';
 
 /// 회화 허브 — 레벨별 에피소드 목록 + 진행도.
@@ -56,10 +56,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 for (final level in EpisodeCatalog.levels.where((l) => catalog.forLevel(l).isNotEmpty)) ...[
                   Row(
                     children: [
-                      TileBadge(text: level, size: 28),
-                      const SizedBox(width: 8),
-                      Text(
-                        EpisodeCatalog.levelLabels[level] ?? level,
+                                            Text(
+                        DialogueService.levelName(level),
                         style: const TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 14,
@@ -115,7 +113,7 @@ class _EpisodeTile extends StatelessWidget {
         onTap: onTap,
         leading: Text(meta.emoji, style: const TextStyle(fontSize: 26)),
         title: Text(
-          '${meta.id.toUpperCase()} · ${meta.title}',
+          tr(meta.title),
           style: const TextStyle(fontWeight: FontWeight.w700),
         ),
         subtitle: Column(
@@ -132,7 +130,7 @@ class _EpisodeTile extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Text('$learned / $total turn', style: const TextStyle(fontSize: 11)),
+            Text('$learned / ${trf('{0}턴', [total])}', style: const TextStyle(fontSize: 11)),
           ],
         ),
         trailing: const Icon(Icons.chevron_right),

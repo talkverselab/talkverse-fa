@@ -127,7 +127,7 @@ class Achieve {
 
     final days = {...?p.getStringList(_kDays)};
     final streak = streakOf(days, now ?? DateTime.now());
-    const lvName = {'R1': '회화 1단계', 'R2': '회화 2단계', 'R3': '회화 3단계'};
+    const lvName = {'R1': '회화 L1', 'R2': '회화 L2', 'R3': '회화 L3'};
 
     final areas = [
       AchArea('l0', '🗣️', 'L0 자주 쓰는 문장', l0Done, l0Days, '날수@일'),
@@ -147,7 +147,7 @@ class Achieve {
       AchBadge('dlg1', '💬', '첫 회화', '회화 한 편 끝까지 듣기', dlgDone >= 1),
       AchBadge('dlg10', '🗨️', '회화 10편', '회화 10편 끝까지 듣기', dlgDone >= 10),
       AchBadge('dlg30', '📚', '회화 30편', '회화 30편 끝까지 듣기', dlgDone >= 30),
-      AchBadge('dlgL1', '🥉', '1단계 정복', '회화 1단계를 모두 듣기', has('dlg_R1')),
+      AchBadge('dlgL1', '🥉', 'L1 정복', '회화 L1을 모두 듣기', has('dlg_R1')),
       AchBadge('dlgAll', '🏆', '회화 정복', '회화를 모두 듣기', dlgAll > 0 && dlgDone >= dlgAll),
       AchBadge('speak1', '🎉', '첫 말하기', '문장 말하기에서 한 문장 통과', spoken >= 1),
       AchBadge('speak10', '🏅', '말하기 10문장', '문장 말하기 10문장 통과', spoken >= 10),

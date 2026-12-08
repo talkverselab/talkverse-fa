@@ -27,7 +27,7 @@ void main() {
       await t.pump();
       await t.tap(ext);
       await t.pump();
-      expect(find.text('#755-774'), findsOneWidget);
+      expect(find.text('#755-775'), findsOneWidget);
       expect(t.takeException(), isNull);
     });
   }

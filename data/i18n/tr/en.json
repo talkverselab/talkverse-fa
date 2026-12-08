@@ -840,6 +840,16 @@
 "편수@편": "episodes",
 "한글독음@한": "Aa",
 "화자@나": "Me",
-"횟수@회": "times"
+"횟수@회": "times",
+"L1 정복": "L1 Conquered",
+"회화 L1을 모두 듣기": "Listen to all L1 dialogues",
+"회화 L2·L3(중급·고급) 모든 편": "All L2·L3 dialogues (intermediate·advanced)",
+"언어감각 익히기 {0}단계부터 끝까지": "Language Sense from stage {0} to the end",
+"무료: L0 문장 전부 · 문자와 발음 · 단어": "Free: all L0 sentences · Letters & Sounds · words",
+"무료: 회화 L1 절반, L2·L3 다섯 편씩 · 언어감각 1~{0}단계": "Free: half of L1 dialogues, five each in L2·L3 · Language Sense stages 1–{0}",
+"회화 L1": "Dialogues L1",
+"회화 L2": "Dialogues L2",
+"회화 L3": "Dialogues L3",
+"문법 강의 {0}번째부터 끝까지": "Grammar from lesson {0} to the end"
 }
 }

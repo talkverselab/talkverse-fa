@@ -90,9 +90,12 @@ class ChunkIndexService {
     return (sf.entries.toList()..sort((a, b) => b.value.compareTo(a.value))).first.key;
   }
 
+  /// 추천 칩에서 빼는 등장인물 이름(12-08 uk 리뷰).
+  static const _names = {'مینجون', 'سارا', 'نگار', 'آرش', 'الکس', 'استلا'};
+
   /// 자주 나오는 단어 (검색 전 추천 칩).
   List<String> topWords(int n) {
-    final singles = _index.entries.where((e) => !e.key.contains(' ') && e.key.length > 1).toList()
+    final singles = _index.entries.where((e) => !e.key.contains(' ') && e.key.length > 1 && !_names.contains(_display(e.key))).toList()
       ..sort((a, b) => b.value.length.compareTo(a.value.length));
     return [for (final e in singles.take(n)) _display(e.key)];
   }

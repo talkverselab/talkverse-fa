@@ -88,11 +88,11 @@ class UiLang {
     code = c;
     chosen = true;
     await (await Prefs.getInstance()).setString(_key, c);
-    await _load();
+    await _load(wait: true);
     notifier.value = c;
   }
 
-  static Future<void> _load({bool fetch = true}) async {
+  static Future<void> _load({bool fetch = true, bool wait = false}) async {
     _memo.clear();
     _s = const {};
     _t = const [];
@@ -105,7 +105,18 @@ class UiLang {
       final f = await _contentFile(code);
       if (f.existsSync()) apply(await f.readAsString(), add: true);
     } catch (_) {}
-    if (fetch) _fetchContent(code).ignore();
+    if (!fetch) return;
+    // 언어를 막 바꿨는데 뜻풀이 묶음이 기기에 없으면 받고 나서 화면을 그린다 — 바꾼 직후 화면의 편 제목이 한국어로 남지 않게.
+    // 끊겨 있으면 오래 붙잡지 않는다(8초) — 그때는 다음에 그리는 화면부터.
+    var have = true;
+    try {
+      have = (await _contentFile(code)).existsSync();
+    } catch (_) {/* 저장 자리를 못 열면 기다리지 않는다 */}
+    if (wait && !have) {
+      await _fetchContent(code).timeout(const Duration(seconds: 8), onTimeout: () {});
+    } else {
+      _fetchContent(code).ignore();
+    }
   }
 
   /// 묶음 한 개를 얹는다. `s` = {한국어: 번역}, `t` = [[틀, 번역 틀]] (`{0}` 자리에 학습자 이름 등이 들어간 문장).

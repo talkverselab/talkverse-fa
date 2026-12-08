@@ -26,8 +26,9 @@ class _UiLangSelectScreenState extends State<UiLangSelectScreen> {
       await UiLang.set(_pick);
       if (mounted) widget.onDone!();
     } else {
-      Navigator.of(context, rootNavigator: true).popUntil((r) => r.isFirst);
-      await UiLang.set(_pick); // 앱 루트가 듣고 처음부터 다시 그린다
+      final nav = Navigator.of(context, rootNavigator: true);
+      await UiLang.set(_pick); // 뜻풀이 묶음까지 받은 뒤 — 앱 루트가 듣고 처음부터 다시 그린다
+      if (mounted) nav.popUntil((r) => r.isFirst);
     }
   }
 

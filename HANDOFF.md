@@ -1,8 +1,10 @@
 # HANDOFF — talkverse-fa (페르시아어 유니버스)
 
+**12-08 — uk 공지로 ① 뜻풀이 번역(Sonnet, 2개까지) ② 심사 점검표 `~/talkverse/READY/fa.md` 만 재개. Gemini 새 회화 검수는 20/50 에서 멈춤(크롬 닫음).**
+
 **12-04 — 추가 작업 중지(uk 전달 사용자 「지금 에이전트만 마무리하고 추가 작업은 중지.... 토큰 없음」). 다시 시작은 사용자가 말할 때.**
 - **화면 문구**: uk 공용 번역표(`~/talkverse/_shared/menu/`, `tools/i18n/apply_menu.py` — 표를 다시 얹을 때는 `git show 635c913^:data/i18n/tr/<코드>.json` 을 밑에 두고) 21개 언어 반영·서버 rev 18, `MENU_DONE.tsv` 적음. 아래 「메뉴 Fable 다시 옮기기」는 이 표로 갈음(하지 않음).
-- **뜻풀이 번역(Sonnet 하위 에이전트, 2개씩)**: 원고 끝 = en·ja·zh-Hant·es·fr(각 3,364). 서버에 올린 것 = en·ja·zh-Hant. **es·fr 은 커밋만, 서버 안 올림**(`python3 tools/i18n/pack_content.py es fr --upload`). 남은 16개: de it pt nl id ms th vi fil my km lo hi uz kk mn(지침 `data/i18n/TRANSLATE_CONTENT_BRIEF.md`, 에이전트마다 scratchpad 하위 폴더 따로). 다 끝나면 빌드 → Zealot → `~/talkverse/TR_DONE.tsv`(lang·빌드·커밋·시각) → uk 에 한 줄.
+- **뜻풀이 번역(Sonnet 하위 에이전트, 2개씩)**: 원고 끝 = en·ja·zh-Hant·es·fr(각 3,364). 서버에 올린 것 = en·ja·zh-Hant. **es·fr 도 12-08 서버에 올림.** 12-08 재개(uk 공지): it 진행 중, 남은 15개: de it pt nl id ms th vi fil my km lo hi uz kk mn(지침 `data/i18n/TRANSLATE_CONTENT_BRIEF.md`, 에이전트마다 scratchpad 하위 폴더 따로). 다 끝나면 빌드 → Zealot → `~/talkverse/TR_DONE.tsv`(lang·빌드·커밋·시각) → uk 에 한 줄.
 - 번역 담당이 짚은 원본 확인거리: `dialogues_05` #171·`grammar_01` 끝 항목에 스페인어앱 흔적(카스티야·vosotros), 낱말 뜻에 욕설(12세 수위 점검), شارژ 뜻풀이(회화에서는 관리비), 뜻풀이가 인용한 꼴이 문장과 다른 곳 몇 개.
 - **새 회화 검수**: 12-04 에 남은 편을 다시 보냄(`data/gemini/shadow/batch.log`, 크롬 M4 9246 + 터널 pid `data/gemini/shadow/tunnel.pid`). 배치가 끝나면 크롬·터널을 끄고, **답 반영(→ 앱·서버)은 사용자 다음 지시 뒤**.
 

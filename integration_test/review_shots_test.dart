@@ -22,6 +22,7 @@ import 'package:persian_universe/screens/topic_vocab_screen.dart';
 import 'package:persian_universe/screens/ui_lang_select_screen.dart';
 import 'package:persian_universe/screens/word_flashcard_screen.dart';
 import 'package:persian_universe/screens/word_freq_screen.dart';
+import 'package:persian_universe/widgets/episode_intro.dart';
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -99,16 +100,25 @@ void main() {
       await t.tap(find.textContaining(lang == 'ko' ? '비결은 티백' : 'tea bag').first, warnIfMissed: false);
       await wait(t, 5000);
       await shot(t, '${n}c_dialogue_episode_$lang');
-      // 새 단어 카드 아래의 대사(뜻·듣기 단추)
-      await t.drag(find.byType(ListView).last, const Offset(0, -520));
-      await wait(t, 1500);
+      // 새 단어 카드를 끝까지 넘김 → 문법 한 장 → 대사(뜻·듣기 단추)
+      for (var i = 0; i < 14 && find.byType(EpisodeWordIntro).evaluate().isNotEmpty; i++) {
+        await t.tap(find.descendant(of: find.byType(EpisodeWordIntro), matching: find.byType(FilledButton)).last, warnIfMissed: false);
+        await wait(t, 700);
+      }
+      if (find.byType(EpisodeGrammarIntro).evaluate().isNotEmpty) {
+        await shot(t, '${n}d2_dialogue_grammar_$lang');
+        await t.tap(find.descendant(of: find.byType(EpisodeGrammarIntro), matching: find.byType(FilledButton)).last, warnIfMissed: false);
+        await wait(t, 2000);
+      }
       await shot(t, '${n}e_dialogue_lines_$lang');
       // 그림·녹음으로 듣는 화면
-      await t.tap(find.byIcon(Icons.play_circle_outline).first, warnIfMissed: false);
-      await wait(t, 5000);
-      await shot(t, '${n}f_dialogue_play_$lang');
-      await t.pageBack();
-      await wait(t, 1500);
+      if (find.byIcon(Icons.play_circle_outline).evaluate().isNotEmpty) {
+        await t.tap(find.byIcon(Icons.play_circle_outline).first, warnIfMissed: false);
+        await wait(t, 5000);
+        await shot(t, '${n}f_dialogue_play_$lang');
+        await t.pageBack();
+        await wait(t, 1500);
+      }
       await t.pageBack();
       await wait(t, 1500);
       if (locked) {

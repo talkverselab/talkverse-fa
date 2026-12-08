@@ -851,6 +851,8 @@
 "회화 L2": "Dialoge L2",
 "회화 L3": "Dialoge L3",
 "문법 강의 {0}번째부터 끝까지": "Grammatik: von Lektion {0} bis zum Ende",
-"그림을 내려받는 중": "Bilder werden heruntergeladen"
+"그림을 내려받는 중": "Bilder werden heruntergeladen",
+"결제는 App Store 에서 처리됩니다. 표시 가격은 스토어 가격을 따르며 세금이 포함될 수 있습니다. 숨은 요금은 없습니다.": "Die Zahlung wird über den App Store abgewickelt. Der angezeigte Preis richtet sich nach dem Store-Preis und kann Steuern enthalten. Es gibt keine versteckten Kosten.",
+"결제는 Google Play 에서 처리됩니다. 표시 가격은 스토어 가격을 따르며 세금이 포함될 수 있습니다. 숨은 요금은 없습니다.": "Die Zahlung wird über Google Play abgewickelt. Der angezeigte Preis richtet sich nach dem Store-Preis und kann Steuern enthalten. Es gibt keine versteckten Kosten."
 }
 }

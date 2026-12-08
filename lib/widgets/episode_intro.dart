@@ -228,9 +228,10 @@ class EpisodeGrammarIntro extends StatelessWidget {
     final seen = <String>{};
     final out = <(String, String, DialogueTurn)>[];
     for (final t in d.turns) {
-      final i = t.note.indexOf('=');
+      final note = tr(t.note); // 「표현 = 뜻」 메모를 화면 언어로 옮긴 뒤 나눈다
+      final i = note.indexOf('=');
       if (i <= 0) continue;
-      final a = t.note.substring(0, i).replaceAll('"', '').trim(), b = t.note.substring(i + 1).replaceAll('"', '').trim();
+      final a = note.substring(0, i).replaceAll('"', '').trim(), b = note.substring(i + 1).replaceAll('"', '').trim();
       if (a.isEmpty || b.isEmpty || !seen.add(a)) continue;
       out.add((a, b, t));
       if (out.length >= max) break;

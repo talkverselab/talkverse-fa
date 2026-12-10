@@ -11,7 +11,7 @@
 - **옛 작업물 정리(사용자 12-10 「필요하면 앱에 넣고 필요 없으면 지워」)**: 아직 쓰는 도구·자료는 커밋(표현 풀 `data/expressions`, 음성 계획 `data/tts`, 빈도·음성·검수 도구), 플랫폼 생성 파일 커밋, 다 쓴 검수·발주 작업물(data/gemini·grok·dialogues_later 86편 초안·review 일부)은 **PC `D:\backup\talkverse-fa\fa_old_work_20261210.tar.gz` 로 백업한 뒤 지움**. 빈도 원자료 `data/cliff_2026-11-03/` 는 로컬에만(git 제외). 커밋 안 된 파일 0.
 
 ### 영어 네 곳 확인(uk 12-10) — 코드만 고치고 다시 찍기 못 함(사용자 지시 18:50 토큰 절약으로 중단)
-- 고친 것(빌드 64 예정): 언어감각 묶음·회차 제목·머리·💡·각주·예문 뜻을 tr() 로, 「한국어와 다른 곳만 잠깐」→ 모국어 중립 문구, 한글 독음·독음 토글·독음 칩은 한국어 화면에서만, 발음 시트 「한국어와 비교」→「Sound comparison」·한국어 모음 점·범례는 한국어 화면에서만, 영어 「1 episodes」→ 단수·「every 1 month」→ every month. 새 문구 3개 21개 언어 사전에 넣음.
+- 고친 것(빌드 64, Zealot O2wYW/1329): 언어감각 묶음·회차 제목·머리·💡·각주·예문 뜻을 tr() 로, 「한국어와 다른 곳만 잠깐」→ 모국어 중립 문구, 한글 독음·독음 토글·독음 칩은 한국어 화면에서만, 발음 시트 「한국어와 비교」→「Sound comparison」·한국어 모음 점·범례는 한국어 화면에서만, 영어 「1 episodes」→ 단수·「every 1 month」→ every month. 새 문구 3개 21개 언어 사전에 넣음.
 - **남은 것**: 시뮬레이터 컷(`integration_test/en_check_test.dart` 준비됨, `SHOT_DISPLAY=1 /usr/bin/python3 tools/pane_shots.py <UDID> ~/talkverse/READY/shots/fa/en_check integration_test/en_check_test.dart`, 로그에서 `HANGUL:` grep) · `READY/fa.md` 한 줄. 알파벳 화면 「Aa」 단추는 영어 화면에서 의미 없음(로마자 고정) — 확인 필요.
 
 ### 남은 작은 것

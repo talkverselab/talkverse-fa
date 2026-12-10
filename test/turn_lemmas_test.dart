@@ -10,10 +10,10 @@ void main() {
   final raw = File('assets/data/vocab/turn_lemmas.json').readAsStringSync();
   final d = Dialogue.fromJson(jsonDecode(File('assets/data/dialogues/R1/travel/r1_travel_a3.json').readAsStringSync()) as Map<String, dynamic>);
 
-  test('표: 60편, 표면형은 그 줄 본문에 그대로 있음', () {
+  test('표: 110편, 표면형은 그 줄 본문에 그대로 있음', () {
     TurnLemmas.apply(raw);
     final turns = (jsonDecode(raw) as Map)['turns'] as Map;
-    expect(turns.length, 60);
+    expect(turns.length, 110);
     for (final t in d.turns) {
       for (final l in TurnLemmas.all(d, t)) {
         expect(t.tl.contains(l.surface), isTrue, reason: '${t.num} ${l.surface}');

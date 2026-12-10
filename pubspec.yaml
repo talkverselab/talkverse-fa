@@ -67,6 +67,7 @@ flutter:
     - assets/data/dialogues/R1/love/
     - assets/data/dialogues/R1/survival/
     - assets/data/dialogues/R1/travel/
+    - assets/data/dialogues/R1/work/
     - assets/data/dialogues/R2/culture/
     - assets/data/dialogues/R2/friends/
     - assets/data/dialogues/R2/life/

@@ -2,23 +2,24 @@
 
 ## 지금 상태 — 12-10 세션 닫음(uk 전달 사용자 지시: 화면 리뷰가 끝난 세션은 일단 닫기)
 
-- **심사 준비**: uk 화면 리뷰 통과(12-08 밤, 확인 컷 `~/talkverse/READY/shots/fa/confirm61/`, 판정 `READY/shots/fa/REVIEW.md`·`READY/fa.md`).
-- **최종 빌드 62** (57f032d) — Zealot https://apps.talkverse.uk/O2wYW/1174 , GitHub 릴리스 `latest`, 서명 SHA-1 `9cc4bc93…476b`(§1 키). `~/talkverse/BUILD_DONE.tsv` 에 적음.
-- **서버 원고 rev 25** (`assets/data/script_rev.json`).
-- **화면 언어 21개 + 뜻풀이 21/21** 끝(`TR_DONE.tsv`). 뜻풀이 검사 두 가지 0곳(12-08).
-- 이번 묶음에서 바뀐 것: 회화 연습 L1 을 무료 L1 회화 13편에서 뽑음(옛 초안 5편 숨김) · 동사 활용 메뉴 숨김 · 단계 이름 L0~L3 · 첫 실행 순서 내려받기 → 화면 언어 → 홈 · 화면 언어를 바꾸면 뜻풀이 묶음을 받은 뒤 그림(묶음 없을 때만, 8초 한도) · 홈 인사말 「오늘도 시작해요」 · 영어 화면에 남던 한국어 정리 · 낱말 카드 「표」 이모지 뺌.
+- **심사 준비**: uk 화면 리뷰 통과(12-08 밤, 확인 컷 `~/talkverse/READY/shots/fa/confirm61/`). 그 뒤 새 회화 50편이 더해짐(화면은 기존 회화 화면 그대로).
+- **최종 빌드 63**(ffaa178) — Zealot https://apps.talkverse.uk/O2wYW/1259 · · Zealot 앱 이름 「페르시아어유니버스」 · 서명 SHA-1 `9cc4bc93…476b`(§1 키).
+- **서버 원고 rev 26** (`assets/data/script_rev.json`). 뜻풀이 묶음 21개 언어 서버 올림(12-10).
+- **회화 110편** = 기존 60 + 12-10 새 50편(사용자 「응」 12-10): L1 20(`r1_<주제>_n01…`, 무료 10) · L2 30(`r2_<주제>_n01…`, 전부 유료). 원본 = 12-03 바꿔쓰기 판(`data/review/shadow/picked/`, 편 id 대응 `picked` 의 id ↔ 새 id 는 제목으로), L1 은 Gemini 검수 지적 중 실제 오류 8개, L2 는 Claude 검토로 4편 고침. 독음·감정·새 낱말(편당 10개, `newwords` 규칙: 그 편 처음 나오는 내용어, L0 41위 안 제외)·장면 설명 채움. 녹음·장면 그림은 없음(기기 음성).
+- 문장 연습 묶음 L1.json = 무료 R1 회화 19편(db 6 — 문장 학습 기록 다시 채움).
+- **뜻풀이**: 새 회화 1,187문장 × 21개 언어(Sonnet, 원어민 검수 아님). 화면 문구 21개 언어 빈 곳 0. 커리큘럼 단계 이름·설명도 21개 언어 있음(uk 12-10 확인 요청 — 화면 Text 가 자동으로 옮김).
+- **옛 작업물 정리(사용자 12-10 「필요하면 앱에 넣고 필요 없으면 지워」)**: 아직 쓰는 도구·자료는 커밋(표현 풀 `data/expressions`, 음성 계획 `data/tts`, 빈도·음성·검수 도구), 플랫폼 생성 파일 커밋, 다 쓴 검수·발주 작업물(data/gemini·grok·dialogues_later 86편 초안·review 일부)은 **PC `D:\backup\talkverse-fa\fa_old_work_20261210.tar.gz` 로 백업한 뒤 지움**. 빈도 원자료 `data/cliff_2026-11-03/` 는 로컬에만(git 제외). 커밋 안 된 파일 0.
 
 ### 남은 작은 것
-- **12-03 새 회화 50편**(L1 20·L2 30)은 앱에 없음 — Gemini 검수 20/50 에서 멈춤, 넣을지는 사용자 결정 대기.
-- **동사 활용**은 숨김만(페르시아어 현재·과거 어간 자료 없음). 자료를 만들면 다시 켬.
-- **커밋 안 된 옛 작업물 52개**(data/review·gemini·grok·tts·words_art, tools/tts·freq·review, flutter 가 다시 만든 플랫폼 파일) — uk 공통 4번대로 사용자 확인 전까지 그대로. 공개 저장소라 출처가 드러날 수 있는 것이 섞여 있음.
-- 녹음 대기 483줄(`~/talkverse/train/moss_pending/fa.tsv`, uk 가 모아 돌림) · 장면 그림 3/60편 · 상황 지도 그림.
-- 화면 리뷰 1차가 남긴 작은 것: 학습 탭 머리 「에피소드」, 언어감각 목록 「S1~S4」 표시(이용권 문구만 「단계」).
+- 새 회화 50편 녹음(MOSS) — uk 가 모아 돌릴 때 목록에 넣을 것(`~/talkverse/train/moss_pending/fa.tsv` 에는 아직 없음). 장면 그림 없음.
+- 반전 종류 비율: chaos 23%(기준 30%) — 새 편이 reveal 위주.
+- 동사 활용은 숨김만. 학습 탭 머리 「에피소드」, 언어감각 목록 「S1~S4」 표시.
+- 새 편 가운데 B 가 이름 없는 가게 주인인 편 2개(`r1_life_n04`·`r2_life_n05`, speakers.B = خانم).
 
 ### 다시 열면
 1. `~/logs/rc/start_fa_lab.sh` 로 이어서 연다 → `~/talkverse/CHANGES.md`·`VI_STANDARD.md`·이 파일 순서로 읽기.
-2. uk 공지·사용자 지시에 따라 위 「남은 작은 것」 처리. 새 회화 50편 결정이 나오면 아래 12-03 기록의 검수 이어가기 절차대로.
-3. 빌드는 CI APK(`gh release download latest`) → apksigner SHA-1 확인 → `~/bin/zealot-upload … "페르시아어유니버스"` → `BUILD_DONE.tsv`. 화면을 다시 찍을 때는 `READY/shots/wait_turn.sh fa` 차례를 받고 `tools/pane_shots.py`(아래 2차 컷 줄).
+2. 회화를 고치면: `python3 tools/check_dialogues_fa.py` → `~/.venvs/fa/bin/python tools/freq/build_turn_lemmas_fa.py`·`build_episode_words_fa.py` → `python3 tools/build_l1_practice.py`(L1.json 이 바뀌면 `version.json` db·`seed_loader.dart` 조건 올림) → `python3 tools/i18n/extract_content.py` → 새 문장 번역(`data/i18n/content_new/TASK.md` 방식, 21개 언어) → `pack_content.py --upload` → `script_publish.py --publish`.
+3. 빌드는 CI APK(`gh release download latest`) → apksigner SHA-1 확인 → `~/bin/zealot-upload … "페르시아어유니버스"` → `BUILD_DONE.tsv`. 마지막 푸시 커밋 제목에 `[skip ci]` 가 있으면 CI 가 돌지 않는다.
 
 ---
 

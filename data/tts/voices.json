@@ -1,0 +1,146 @@
+{
+ "_meta": "페르시아어 회화 음성 — 목소리·감정·자리 채움. 일본어앱 data/tts/voices.json 과 같은 짜임. VoxCPM2 가 페르시아어를 지원하지 않아 참고 음성 문장은 아랍어(음색·감정만 전달), 본문은 MOSS language=Persian.",
+ "base_text": "هذا المساء عندي اجتماع، لذلك جهزت كل الأوراق منذ الصباح. وعندما ننتهي، نتناول العشاء معا، أليس كذلك؟",
+ "voices": {
+  "am": {
+   "desc": "A young Iranian man in his twenties, clear and gentle voice"
+  },
+  "af": {
+   "desc": "A young Iranian woman in her twenties, clear and soft voice"
+  },
+  "sara": {
+   "desc": "An Iranian woman in her early twenties, bright, talkative and quick voice"
+  },
+  "negar": {
+   "desc": "An Iranian woman in her early twenties, quiet, low and slightly dry voice"
+  },
+  "arash": {
+   "desc": "An Iranian man in his mid twenties, warm, gentle and slightly deep voice"
+  },
+  "reza": {
+   "desc": "An Iranian man in his early twenties, playful, loud and energetic voice"
+  },
+  "man_y": {
+   "desc": "An Iranian man around twenty, natural and clear voice"
+  },
+  "man_m": {
+   "desc": "An Iranian man in his forties, steady and calm voice"
+  },
+  "man_o": {
+   "desc": "An Iranian man in his seventies, aged and gentle voice"
+  },
+  "woman_y": {
+   "desc": "An Iranian woman around twenty, natural and clear voice"
+  },
+  "woman_m": {
+   "desc": "An Iranian woman in her forties, composed and kind voice"
+  },
+  "woman_o": {
+   "desc": "An Iranian woman in her seventies, aged and warm voice"
+  },
+  "kid": {
+   "desc": "An Iranian child around eight years old, small and bright voice"
+  },
+  "announce": {
+   "desc": "A clear, even female announcer voice, like a station or airport announcement"
+  },
+  "robot": {
+   "desc": "A flat synthetic machine voice, like a kiosk or payment terminal"
+  }
+ },
+ "emotions": {
+  "neutral": {
+   "instruct": "plain everyday conversation, flat and relaxed, no acting at all, natural conversational pace, subtle",
+   "ref": "عندي اجتماع هذا المساء، لذلك جهزت الأوراق أولا."
+  },
+  "polite": {
+   "instruct": "plain and polite, like a clerk at work, no extra warmth, natural conversational pace, subtle",
+   "ref": "مساء الخير يا سيدتي. طلبك جاهز. تفضلي من هنا."
+  },
+  "stiff": {
+   "instruct": "a little tense, slightly formal, still natural, natural conversational pace, subtle",
+   "ref": "شكرا جزيلا على وقتكم. سأبذل قصارى جهدي. أرجو توجيهكم."
+  },
+  "cheerful": {
+   "instruct": "lightly friendly, a small smile in the voice, not bubbly, natural conversational pace, subtle",
+   "ref": "أهلا، وصلت أخيرا! الجو جميل جدا، سيكون يوما رائعا."
+  },
+  "amused": {
+   "instruct": "quietly amused, a slight smile, no laughing, natural conversational pace, subtle",
+   "ref": "هههه، هذا مضحك جدا! ممتاز، استمر هكذا."
+  },
+  "teasing": {
+   "instruct": "dry and lightly teasing, understated, natural conversational pace, subtle",
+   "ref": "لماذا وجهك هكذا؟ هيا، قل الحقيقة. لن أخبر أحدا."
+  },
+  "excited": {
+   "instruct": "mildly pleased and a bit faster, not loud, natural conversational pace, subtle",
+   "ref": "نجحت، لقد نجحت! أنا نفسي مندهش. شكرا جزيلا!"
+  },
+  "surprised": {
+   "instruct": "mildly surprised, a small rise in pitch, not gasping, natural conversational pace, subtle",
+   "ref": "ماذا؟ حقا؟ انتظر لحظة، ماذا تقصد؟"
+  },
+  "shout": {
+   "instruct": "raising the voice slightly to be heard, not yelling, natural conversational pace, subtle",
+   "ref": "يا هذا، لقد نسيت حقيبتك هناك."
+  },
+  "tsukkomi": {
+   "instruct": "dry, deadpan pushback, not loud, natural conversational pace, subtle",
+   "ref": "ليس هكذا! لماذا هناك بالذات؟ يا لك من شخص."
+  },
+  "annoyed": {
+   "instruct": "slightly tired and flat, not angry, natural conversational pace, subtle",
+   "ref": "هذا مرة أخرى؟ يكفي، لا تتكلم عنه بعد الآن."
+  },
+  "sad": {
+   "instruct": "a little quiet and low, not crying, natural conversational pace, subtle",
+   "ref": "كنت أظن أن هذه المرة مختلفة. لا بأس."
+  },
+  "worried": {
+   "instruct": "slightly unsure, a little quieter, not panicked, natural conversational pace, subtle",
+   "ref": "هل أنت بخير؟ لست متأكدا، ربما نذهب إلى الطبيب."
+  },
+  "flustered": {
+   "instruct": "a little awkward and rushed, not panicked, natural conversational pace, subtle",
+   "ref": "آه، لحظة، لم أقصد ذلك. آسف."
+  },
+  "shy": {
+   "instruct": "soft and a little hesitant, not whispering, natural conversational pace, subtle",
+   "ref": "في الحقيقة، كنت أريد أن أقول لك شيئا. لا، لا شيء."
+  },
+  "gentle": {
+   "instruct": "soft and calm, not breathy, natural conversational pace, subtle",
+   "ref": "لا تقلق، أنا هنا. خذ وقتك، لا داعي للعجلة."
+  }
+ },
+ "fill": {
+  "{name}": {
+   "m": {
+    "text": "الکس",
+    "rd": "알렉스",
+    "ko": "알렉스"
+   },
+   "f": {
+    "text": "استلا",
+    "rd": "에스텔러",
+    "ko": "스텔라"
+   }
+  },
+  "{country}": {
+   "text": "کانادا",
+   "rd": "커너더",
+   "ko": "캐나다"
+  },
+  "{city}": {
+   "text": "تورنتو",
+   "rd": "토론토",
+   "ko": "토론토"
+  },
+  "{lang}": {
+   "text": "انگلیسی",
+   "rd": "엥겔리시",
+   "ko": "영어"
+  }
+ }
+}

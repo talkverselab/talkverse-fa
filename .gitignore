@@ -93,3 +93,8 @@ data/i18n/content_in/
 # 바꿔쓰기 학습셋 — 공개 저장소라 올리지 않는다(M6 ~/talkverse/train/paraphrase 에 복사)
 data/train/
 data/i18n/tr_in2/
+
+# 절벽 빈도 원자료(11MB, 로컬에서 단어표를 다시 만들 때만 씀 — tools/freq/build_words_lemma_fa.py)
+data/cliff_2026-11-03/
+**/__pycache__/
+.wrangler/

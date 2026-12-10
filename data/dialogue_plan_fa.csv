@@ -1,0 +1,147 @@
+id,region,island,kind,twist_type,B,scene
+r1_survival_s1,R1,survival,survival,chaos,가게 주인,슈퍼에서 말을 못 알아듣고 「네」만 했더니 물건이 자꾸 늘어난다
+r1_survival_s2,R1,survival,survival,slip,택시 기사,택시 요금을 물었는데 기사가 타로프로 「값없다」고 하고 진짜로 믿어 버린다
+r1_survival_s3,R1,survival,survival,reveal,아주머니,길을 묻자 모두 다른 방향을 가리키는데 사실 바로 앞이다
+r1_friends_a1,R1,friends,short,chaos,سارا,"언어교환 모임에서 이름을 주고받다가 둘이 동시에 말을 꺼내고, 「먼저 하세요」 타로프 끝에 둘 다 할 말을 까먹는다"
+r1_friends_a2,R1,friends,short,slip,سارا,아이스크림만 먹고 있는 사라에게 인사라고 「수고하십니다」를 써서 놀림받는다
+r1_friends_a3,R1,friends,short,reveal,سارا,사라가 내 나라 말을 배우는 진짜 이유는 드라마였다
+r1_friends_a4,R1,friends,short,emotion,سارا,شما 에서 تو 로 — 사라가 「이제 반말하자」고 한다
+r1_friends_a5,R1,friends,short,chaos,سارا,차 한 잔 사양했더니 타로프가 끝없이 커져 저녁까지 먹게 된다
+r1_friends_a6,R1,friends,short,ignore,سارا,약속 시간을 묻는데 사라가 수다만 떨고 답을 안 한다
+r1_friends_b1,R1,friends,long,slip,سارا,「배불러(سیرم)」를 「나 사자야(شیرم)」로 잘못 말해 음식이 더 나온다
+r1_friends_b2,R1,friends,long,chaos,سارا,내 깜짝 생일 파티가 다 망했는데 제일 좋은 생일이 된다
+r1_friends_b3,R1,friends,long,reveal,رضا,레자가 내내 응원하던 선수가 사실 내 나라 사람이다
+r1_friends_b4,R1,friends,long,chaos,رضا,축구 얘기 한마디에 레자가 해바라기씨로 전술 강의를 하는데 내가 씨를 먹어 버린다
+r1_friends_b5,R1,friends,long,emotion,سارا,고향 생각에 조용해지자 수다쟁이 사라가 말없이 차를 내민다
+r1_friends_b6,R1,friends,long,slip,سارا,"이란식 「그쪽 먼저」 양보 싸움으로 문 앞에서 10분, 말이 꼬여 「나 먼저」가 나온다"
+r1_friends_c1,R1,friends,chat,chaos,سارا,단톡방에 보낸 하트 세 개가 사라 엄마에게도 갔다
+r1_friends_c2,R1,friends,chat,ignore,سارا,읽씹한 줄 알았는데 사라 폰이 물에 빠졌다
+r1_friends_c3,R1,friends,chat,slip,سارا,오타 하나로 「보고 싶어(تنگ)」가 「마음이 돌이 됐어(سنگ)」가 된다
+r1_friends_c4,R1,friends,chat,reveal,سارا,사라가 보낸 네가르의 그림 — 알고 보니 나를 그렸다
+r1_love_a1,R1,love,short,emotion,نگار,서점의 마지막 시집 한 권에 둘이 동시에 손을 뻗다가 멈춘다(손은 닿지 않는다)
+r1_love_a2,R1,love,short,slip,نگار,「네 눈이 예뻐」를 말하려다 چشم 에서 꼬여 「네 안경」이라고 한다
+r1_love_a3,R1,love,short,emotion,نگار,"서점 앞, 네가르가 먼저 「내일도 와?」"
+r1_love_a4,R1,love,short,chaos,نگار,카페에서 전화번호를 물었는데 아라시가 온 가게에 들리게 응원한다
+r1_love_a5,R1,love,short,reveal,نگار,"네가르의 스케치북이 떨어지고, 내 이름을 캘리그래피로 몰래 연습한 쪽이 펼쳐진다"
+r1_love_a6,R1,love,short,ignore,نگار,한참 말했는데 네가르가 듣지 않고 내 얼굴만 본다
+r1_love_b1,R1,love,long,chaos,نگار,첫 데이트에 사라·레자가 「우연히」 다 따라온다
+r1_love_b2,R1,love,long,emotion,نگار,공원 벤치에서 말끝을 흐리는 네가르
+r1_love_b3,R1,love,long,slip,نگار,「좋아해」가 ت 하나 빠져 「석류 좋아해」로 받아들여진다
+r1_love_b4,R1,love,long,reveal,نگار,"네가르가 내 언어로 한 문장을 몰래 배워 왔는데, 가르쳐 준 사람이 레자다"
+r1_love_b5,R1,love,long,chaos,نگار,"네가르 전시회에 줄 꽃을 사러 꽃집에 갔다가 「청혼이세요?」에 「네, 네」 해 버린다 — 데리러 온 네가르가 문간에서 다 들었다"
+r1_love_b6,R1,love,long,emotion,نگار,"헤어지는 길, 네가르가 「벌써 도착했네」"
+r1_love_c1,R1,love,chat,emotion,نگار,"앱에서 매칭된 밤, 네가르가 먼저 말을 건다"
+r1_love_c2,R1,love,chat,ignore,نگار,이틀 읽씹 뒤 온 한 줄
+r1_love_c3,R1,love,chat,chaos,نگار,네가르에게 보낼 메시지를 단체방에 보냈다
+r1_love_c4,R1,love,chat,slip,نگار,"밤 12시, 「خوبی؟(잘 지내?)」가 알레프 하나 때문에 「خوابی؟(자?)」가 된다"
+r1_life_a1,R1,life,short,chaos,آرش,"동네 카페에서 추천을 물었다가 「상관없어요, 둘 다 좋아요」 한마디에 차·커피·케이크가 한꺼번에 나온다"
+r1_life_a2,R1,life,short,slip,آرش,"각설탕을 찻잔에 빠뜨려 차를 쏟고, 하나 더 달라다가 ق 를 گ 로 말한다"
+r1_life_a3,R1,life,short,reveal,آرش,단골 카페에서 한 잔 더 시키며 차 맛 비결을 물었더니 아라시가 거창하게 늘어놓다가 티백이라고 털어놓는다
+r1_life_a4,R1,life,short,chaos,آرش,집주인 아주머니에게 인사했을 뿐인데 사양할수록 음식이 늘어난다
+r1_life_a5,R1,life,short,ignore,آرش,물이 새는데 수리공은 전화마다 「곧 가요」만 한다
+r1_life_a6,R1,life,short,emotion,آرش,이틀 안 보이자 아라시가 수프를 들고 찾아온다 — 처음으로 말을 놓는다
+r1_life_b1,R1,life,long,chaos,آرش,빵집 줄 끝을 물었더니 자리만 맡아 둔 아저씨가 돌아오면서 일행을 줄줄이 데려온다
+r1_life_b2,R1,life,long,slip,آرش,「비싸요(زیاده)」와 「깎아 주세요(کم کنید)」를 섞어 「올려 주세요(زیاد کنید)」라고 말한다
+r1_life_b3,R1,life,long,reveal,آرش,옆집 할아버지 앞에서 엄마 전화에 내 말로 「이 할아버지 말이 많아」 했는데 — 할아버지가 다 알아듣는다
+r1_life_b4,R1,life,long,chaos,آرش,"저녁 계획 정전, 옆집 아라시가 초를 들고 오고 차를 끓이려는데 전기가 들어왔다 나갔다 정신이 없다"
+r1_life_b5,R1,life,long,slip,آرش,배가 아파 몸짓으로 설명하다가 دلم درد می‌کنه(배 아파) 대신 دلم تنگ شده(보고 싶어)이 나온다
+r1_life_b6,R1,life,long,emotion,آرش,이사 가는 날 아라시가 「할머니 비법」이라며 쪽지를 건넨다
+r1_life_c1,R1,life,chat,chaos,آرش,"이웃 단체 채팅에 물 끊겼냐고 물었더니 층마다 대답이 다르고, 관리인이 「어제 여기 공지했잖아요!」"
+r1_life_c2,R1,life,chat,ignore,آرش,월세 얘기만 하면 집주인 아주머니는 음식 얘기로 답한다
+r1_life_c3,R1,life,chat,slip,آرش,هفت(7)를 هشت(8)로 잘못 쳐서 아라시가 보낸 저녁이 다른 골목으로 간다
+r1_life_c4,R1,life,chat,reveal,آرش,아이스크림 배달 기사가 문 앞이라는데 벨이 안 울린다 — 주소 번지를 거꾸로 적었다
+r1_travel_a1,R1,travel,short,chaos,سارا,터미널에서 버스에 올라 자리를 찾았는데 누가 앉아 있다 — 내 표는 다음 버스 거였다
+r1_travel_a2,R1,travel,short,slip,سارا,이스파한 버스를 찾다 기사에게 「사라?」라고 했는데 기사는 도시 「사리」로 듣고 사리행 버스에 태운다
+r1_travel_a3,R1,travel,short,reveal,سارا,호텔 주인이 내 도시에 살았었다
+r1_travel_a4,R1,travel,short,chaos,سارا,사진 한 장 부탁했더니 온 가족 단체 사진에 내가 찍힌다
+r1_travel_a5,R1,travel,short,ignore,سارا,옛 동네 골목에서 시장 가는 길을 묻는데 할아버지가 자꾸 딴 얘기만 한다
+r1_travel_a6,R1,travel,short,emotion,سارا,사막의 별 아래 사라가 조용해진다
+r1_travel_b1,R1,travel,long,chaos,سارا,바자르에서 카펫 구경만 하려다 차 다섯 잔
+r1_travel_b2,R1,travel,long,slip,سارا,돈 단위 토만·리알을 헷갈려 열 배를 낸다
+r1_travel_b3,R1,travel,long,reveal,سارا,야즈드행 기차에서 옆자리 아주머니와 표를 맞춰 보다가 표 날짜가 내일인 걸 안다
+r1_travel_b4,R1,travel,long,chaos,سارا,피크닉 초대 한 번에 온 가족 13일 소풍
+r1_travel_b5,R1,travel,long,slip,سارا,「얼마나 멀어요?」에 모두 「바로 저기」
+r1_travel_b6,R1,travel,long,emotion,سارا,떠나는 날 물을 뿌려 주는 이웃
+r1_travel_c1,R1,travel,chat,chaos,سارا,카샨 당일치기 약속을 잡는데 사라가 시간과 장소를 자꾸 바꾼다
+r1_travel_c2,R1,travel,chat,ignore,سارا,기차 놓쳤다는데 사라는 음식 사진만
+r1_travel_c3,R1,travel,chat,slip,سارا,시간 오타로 새벽 5시 약속 — 「오후(عصر)」를 「새벽(سحر)」으로 잘못 쳤다
+r1_travel_c4,R1,travel,chat,reveal,سارا,「나 지금 네 도시야」 — 사라가 몰래 왔다
+r1_culture_a1,R1,culture,short,slip,نگار,외운 시구에서 یار(님)를 مار(뱀)로 한 글자 틀린다
+r1_culture_a2,R1,culture,short,chaos,نگار,수박 하나 갖다주러 갔다가 얄다 밤 대가족에 끼인다
+r1_culture_a3,R1,culture,short,reveal,نگار,네가르가 연습하던 서예 글자가 내 이름이었다
+r1_culture_a4,R1,culture,short,chaos,نگار,노루즈 인사 딱 한 집이라더니 다섯 집이다
+r1_culture_a5,R1,culture,short,ignore,نگار,서예 선생이 내 질문에 답 없이 펜만 움직인다
+r1_culture_a6,R1,culture,short,emotion,نگار,음악 소리에 네가르가 눈을 감는다
+r1_culture_b1,R1,culture,long,chaos,نگار,시집 점(팔) 한 번 봤더니 친구들이 다 달려든다
+r1_culture_b2,R1,culture,long,slip,نگار,타로프인 줄 알고 세 번 거절했는데 진심이었다
+r1_culture_b3,R1,culture,long,reveal,نگار,옆방 연주자는 사라 할머니였다
+r1_culture_b4,R1,culture,long,chaos,نگار,내 나라 음식을 해 주겠다고 했다가 부엌 대참사
+r1_culture_b5,R1,culture,long,slip,نگار,명절 축하 인사 تبریک 을 장례 인사 تسلیت 으로 말한다
+r1_culture_b6,R1,culture,long,emotion,نگار,시 한 줄이 내 얘기 같아 멈춘다
+r1_culture_c1,R1,culture,chat,chaos,نگار,네가르 그림 칭찬 댓글이 친구들 경쟁이 된다
+r1_culture_c2,R1,culture,chat,ignore,نگار,노래 추천을 보냈는데 답이 시 한 줄뿐
+r1_culture_c3,R1,culture,chat,slip,نگار,"새해 점심 초대를 받고 돌아와 네가르와 채팅, 「배불렀어(시르 쇼디)?」를 「마늘 먹었어?」로 알아듣는다"
+r1_culture_c4,R1,culture,chat,reveal,نگار,이름 없는 익명 팔로워가 네가르였다
+r2_friends_b1,R2,friends,long,chaos,رضا,레자네 집에서 축구를 보며 아이스크림 내기를 했는데 무승부에 레자 엄마까지 내기에 낀다
+r2_friends_b2,R2,friends,long,slip,رضا,모음 표시 없는 글자를 잘못 읽어 사라의 애칭 「꽃」을 「진흙」으로 부른다
+r2_friends_b3,R2,friends,long,reveal,رضا,레자 가방에서 떨어진 공책으로 비밀 취미가 시 쓰기임이 드러난다
+r2_friends_b4,R2,friends,long,chaos,رضا,엘리베이터가 고장 난 날 레자 이사를 돕다 상자를 전부 한 층 아래에 쌓는다
+r2_friends_b5,R2,friends,long,emotion,رضا,해바라기씨를 건네던 레자가 곧 떠난다고 말한다
+r2_love_b1,R2,love,long,emotion,نگار,공원 벤치에서 네가르가 손 대신 스케치북을 내민다
+r2_love_b2,R2,love,long,chaos,نگار,조별 과제로 네가르네 집에 갔다가 어머니의 권하기에 「아니요」를 몇 번 했는지 헷갈린다
+r2_love_b3,R2,love,long,slip,نگار,질투를 숨기려다 「아는 사이」를 「연인」으로 잘못 말한다
+r2_love_b4,R2,love,long,reveal,نگار,생일 선물이 너무 정확해서 물어보니 네가르가 내 말을 전부 적어 두었다
+r2_love_b5,R2,love,long,ignore,نگار,싸운 다음 날 네가르는 말없이 찻잔만 바꿔 놓는다
+r2_life_b1,R2,life,long,chaos,آرش,아라시와 셋집을 보러 갔는데 집주인 부부가 월세와 규칙을 서로 다르게 말한다
+r2_life_b2,R2,life,long,slip,آرش,배가 아프다는 말을 「그리워요」로 말해서 의사가 사랑 고민으로 듣는다
+r2_life_b3,R2,life,long,reveal,آرش,까다로운 주인 흉을 보는데 창가의 할머니가 바로 그 주인이다
+r2_life_b4,R2,life,long,chaos,آرش,결혼식에서 아라시와 음식을 나르는데 주문이 몰려 물과 두그를 테이블을 바꿔 갖다준다
+r2_life_b5,R2,life,long,ignore,آرش,은행 창구에서 며칠째 「내일 오세요」만 듣는다
+r2_travel_b1,R2,travel,long,chaos,سارا,"국내선이 지연되고 게이트가 바뀌어 캐리어를 끌고 뛰었다 돌아왔는데, 옆자리 할머니는 처음 그 자리에서 차를 따르고 있다"
+r2_travel_b2,R2,travel,long,slip,سارا,호텔 체크인에서 예약 이름 「아살리」를 「신혼여행(머헤 아살)」로 잘못 들은 직원이 축하 과자부터 내온다
+r2_travel_b3,R2,travel,long,reveal,سارا,"유적 매표소에서 안내원은 필요 없다며 아는 척하던 사라에게, 옆에 있던 안내원 할아버지가 벽의 진짜 나이를 알려 준다"
+r2_travel_b4,R2,travel,long,emotion,سارا,카스피해 마을에서 받은 저녁 초대를 타로프로 사양하다 접시 네 개의 사연을 듣는다
+r2_travel_b5,R2,travel,long,chaos,سارا,"산길에서 차가 서서 주유소를 묻는데 동네 사람마다 길을 반대로 알려 주고, 알고 보니 기름통이 비어 있다"
+r2_culture_b1,R2,culture,long,chaos,نگار,네가르네 반 전시회에서 파란 그림 값을 묻는데 담당자가 가격을 말하다 말고 바꾼다
+r2_culture_b2,R2,culture,long,reveal,نگار,헌책방에서 시집 값을 깎다가 책 안쪽에 연필로 쓴 옛날 가격이 나온다
+r2_culture_b3,R2,culture,long,slip,نگار,시 낭독회에서 시(셰르)가 있다고 끼어들려다 우유(시르)가 있다고 외친다
+r2_culture_b4,R2,culture,long,chaos,نگار,새콤파 할머니와 달콤파 할머니 사이에서 페센잔을 먹다가 접시가 끝없이 찬다
+r2_culture_b5,R2,culture,long,emotion,نگار,전통 찻집에서 옛 노래 가사를 묻다가 네가르의 마음이 새어 나온다
+r2_work_b1,R2,work,long,chaos,رضا,"첫 출근 날 차 한 잔 갖다드리겠다고 했다가 주문이 하나둘 늘어나는데, 사장님도 다 같이 마실 차를 들고 들어온다"
+r2_work_b2,R2,work,long,slip,رضا,처음 보는 여자 상사에게 「상사님(라이스)」 대신 「수염 씨(리시)」라고 인사한다
+r2_work_b3,R2,work,long,reveal,رضا,"면접을 열심히 다 봤는데, 끝에 면접관이 「사실 면접은 내일이었어요」라고 한다"
+r2_work_b4,R2,work,long,chaos,رضا,"회의 시간을 한 시간 늦게 알린 게 줄줄이 퍼지고, 사장만 제시간에 혼자 앉아 있었다"
+r2_work_b5,R2,work,long,ignore,رضا,월급을 물을 때마다 경리가 차·날씨·가짜 전화로 피한다. 알고 보니 경리도 못 받았다
+r2_study_b1,R2,study,long,chaos,رضا,"교수님께 과제 면담 시간을 잡는데, 옆에서 레자가 시간마다 「안 돼!」를 외친다"
+r2_study_b2,R2,study,long,slip,رضا,발표에서 레슬링(코시티)을 배(케시티)로 읽어 이란의 국민 스포츠가 배가 된다
+r2_study_b3,R2,study,long,reveal,رضا,"도서관에서 일주일째 찾던 책을 묻는데, 네가르가 일부러 먼저 빌려 두었다고 털어놓는다"
+r2_study_b4,R2,study,long,chaos,رضا,"시험 범위·요일이 단톡방마다 달라 교수님께 직접 여쭸더니, 교수님이 「책 전부」 소문을 마음에 들어 한다"
+r2_study_b5,R2,study,long,emotion,رضا,"합격 소식을 제일 먼저 레자에게 달려와 알리고, 늘 장난치던 레자가 말을 잃는다"
+r3_friends_b1,R3,friends,long,chaos,سارا,"찻집에서 둘이 차 마시기로 했는데, 사라가 「딱 2분만」 하며 전화 받을 때마다 올 사람이 늘어 주문이 차 일곱 잔이 된다"
+r3_friends_b2,R3,friends,long,reveal,سارا,말 많던 사라가 조용하다. 언니가 있는 나라로 떠날지 고민 중이었다
+r3_friends_b3,R3,friends,long,emotion,سارا,두 달째 말 안 하던 사라를 카페 문 앞에서 마주친다. 사라가 일부러 شما 를 쓴다
+r3_friends_b4,R3,friends,long,slip,سارا,"레자가 가르쳐 준 농담을 사라 아버지 앞에서 써먹었는데, 아버지가 방금 손을 데셨다"
+r3_love_b1,R3,love,long,emotion,نگار,"넉 달째 카페에서 만나던 네가르가 먼저 묻는다, 「우리 뭐야?」"
+r3_love_b2,R3,love,long,chaos,نگار,고백을 몰래 준비했는데 사라와 레자가 나무 뒤에서 다 망친다
+r3_love_b3,R3,love,long,reveal,نگار,"서점 카페에서 차를 시키다가, 봄에 네가르가 준 캘리그래피 카드를 꽃 그림인 줄 알고 액자에 걸어 뒀다고 자랑한다. 사실은 데이트 신청 글씨였다"
+r3_love_b4,R3,love,long,emotion,نگار,"새벽 공항 가는 택시. 기사가 일부러 천천히 달리고, 네가르가 스케치북을 건넨다"
+r3_life_b1,R3,life,long,chaos,آرش,"관리실에 이번 달 관리비를 냈는데, 옆에서 끼어든 1층 아주머니의 호수로 적혀 버려 아주머니는 고맙다고 하고 나는 아직 미납이다"
+r3_life_b2,R3,life,long,slip,آرش,지갑을 잃어버렸는데 「گم شدم」(내가 길을 잃었다)이라고 신고해 버렸다
+r3_life_b3,R3,life,long,reveal,آرش,"아라시가 계산할 때마다 「قابلی نداره」 하길래 일주일 내내 찻값을 안 냈는데, 그게 타로프였다. 아라시는 다 적어 두고 있었다"
+r3_life_b4,R3,life,long,emotion,آرش,마감 뒤 설거지를 돕다가 아라시 할머니의 찻잔을 깬다
+r3_travel_b1,R3,travel,long,chaos,سارا,"야즈드 사막에서 사라의 흥정이 너무 세서, 낙타 주인의 타로프를 진짜로 받아 버린다"
+r3_travel_b2,R3,travel,long,reveal,سارا,"섬 민박집에 체크인하며 방·아침 시간·와이파이를 묻고 숙박비를 내려는데, 아주머니의 「قابلی نداره」 끝에 사라가 어제 몰래 다 냈다는 게 드러난다"
+r3_travel_b3,R3,travel,long,slip,سارا,공항 세관에서 사프란용 나무 숟가락을 قاشق 대신 قاچاق(밀수품)이라고 말해 버린다
+r3_travel_b4,R3,travel,long,chaos,سارا,사라가 안다던 타브리즈 바자르에서 길을 묻는 족족 친척 가게로 보내진다
+r3_culture_b1,R3,culture,long,chaos,نگار,"네가르와 시 낭독회에 갔는데 우리 자리에 할아버지가 앉아 있고, 표를 맞춰 보니 네가르가 다음 날 표를 샀다"
+r3_culture_b2,R3,culture,long,reveal,نگار,"서점에서 친구 생일 선물로 시집을 고르는데, 주인의 타로프에 그냥 나갈 뻔하고, 생일 날짜를 말하자 네가르가 얼어붙는다"
+r3_culture_b3,R3,culture,long,emotion,نگار,시인의 묘 정원에서 점 봉투 대신 네가르의 공책을 펼쳤더니 들켜 버린 두 줄이 나온다
+r3_culture_b4,R3,culture,long,slip,نگار,네가르네 이모 댁 저녁. 타로프의 달인을 이기려다 「배부르다」가 「마늘을 원한다」로 나간다
+r3_work_b1,R3,work,long,chaos,رضا,"거래처에 의자 값을 깎으러 갔는데, 공짜라는 타로프를 믿은 학습자 때문에 값이 거꾸로 오른다"
+r3_work_b2,R3,work,long,reveal,رضا,"점심 주문하며 「내일 새 팀장 발표 난대」, 지각하고 씨 까먹는 사람만 아니면 좋겠다고 했더니 레자가 오늘 아침 자기가 됐다고 털어놓는다"
+r3_work_b3,R3,work,long,slip,رضا,팀 휴가표를 정리하다가 레자에게 「내일부터 휴가시죠(مرخصی هستین)」 대신 「내일부터 가셔도 됩니다(مرخصین)」라고 말해 버린다
+r3_work_b4,R3,work,long,emotion,رضا,"첫 프로젝트를 보낸 새벽 1시, 석 달을 شما 로 지낸 두 사람이 처음으로 말을 놓는다"
+r3_study_b1,R3,study,long,chaos,سارا,"수강 정정 마감일, 바쁜 교수님이 사라 신청서에만 서명을 두 번 하고 수업에 들어가 버린다"
+r3_study_b2,R3,study,long,reveal,سارا,"장학금 면접. 질문 서른 개를 외워 갔는데 위원장은 각설탕 몇 개를 넣을지만 묻고, 장학금은 이미 확정돼 있었다"
+r3_study_b3,R3,study,long,slip,سارا,졸업 연설에서 متشکرم(감사합니다)을 متکبرم(오만합니다)으로 말해 버린다
+r3_study_b4,R3,study,long,emotion,سارا,"엄한 노교수의 마지막 수업, 마지막 출석 부르기에서 학습자의 결석이 사라져 있다"

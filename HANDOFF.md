@@ -1,5 +1,29 @@
 # HANDOFF — talkverse-fa (페르시아어 유니버스)
 
+## 지금 상태 — 12-10 세션 닫음(uk 전달 사용자 지시: 화면 리뷰가 끝난 세션은 일단 닫기)
+
+- **심사 준비**: uk 화면 리뷰 통과(12-08 밤, 확인 컷 `~/talkverse/READY/shots/fa/confirm61/`, 판정 `READY/shots/fa/REVIEW.md`·`READY/fa.md`).
+- **최종 빌드 62** (57f032d) — Zealot https://apps.talkverse.uk/O2wYW/1174 , GitHub 릴리스 `latest`, 서명 SHA-1 `9cc4bc93…476b`(§1 키). `~/talkverse/BUILD_DONE.tsv` 에 적음.
+- **서버 원고 rev 25** (`assets/data/script_rev.json`).
+- **화면 언어 21개 + 뜻풀이 21/21** 끝(`TR_DONE.tsv`). 뜻풀이 검사 두 가지 0곳(12-08).
+- 이번 묶음에서 바뀐 것: 회화 연습 L1 을 무료 L1 회화 13편에서 뽑음(옛 초안 5편 숨김) · 동사 활용 메뉴 숨김 · 단계 이름 L0~L3 · 첫 실행 순서 내려받기 → 화면 언어 → 홈 · 화면 언어를 바꾸면 뜻풀이 묶음을 받은 뒤 그림(묶음 없을 때만, 8초 한도) · 홈 인사말 「오늘도 시작해요」 · 영어 화면에 남던 한국어 정리 · 낱말 카드 「표」 이모지 뺌.
+
+### 남은 작은 것
+- **12-03 새 회화 50편**(L1 20·L2 30)은 앱에 없음 — Gemini 검수 20/50 에서 멈춤, 넣을지는 사용자 결정 대기.
+- **동사 활용**은 숨김만(페르시아어 현재·과거 어간 자료 없음). 자료를 만들면 다시 켬.
+- **커밋 안 된 옛 작업물 52개**(data/review·gemini·grok·tts·words_art, tools/tts·freq·review, flutter 가 다시 만든 플랫폼 파일) — uk 공통 4번대로 사용자 확인 전까지 그대로. 공개 저장소라 출처가 드러날 수 있는 것이 섞여 있음.
+- 녹음 대기 483줄(`~/talkverse/train/moss_pending/fa.tsv`, uk 가 모아 돌림) · 장면 그림 3/60편 · 상황 지도 그림.
+- 화면 리뷰 1차가 남긴 작은 것: 학습 탭 머리 「에피소드」, 언어감각 목록 「S1~S4」 표시(이용권 문구만 「단계」).
+
+### 다시 열면
+1. `~/logs/rc/start_fa_lab.sh` 로 이어서 연다 → `~/talkverse/CHANGES.md`·`VI_STANDARD.md`·이 파일 순서로 읽기.
+2. uk 공지·사용자 지시에 따라 위 「남은 작은 것」 처리. 새 회화 50편 결정이 나오면 아래 12-03 기록의 검수 이어가기 절차대로.
+3. 빌드는 CI APK(`gh release download latest`) → apksigner SHA-1 확인 → `~/bin/zealot-upload … "페르시아어유니버스"` → `BUILD_DONE.tsv`. 화면을 다시 찍을 때는 `READY/shots/wait_turn.sh fa` 차례를 받고 `tools/pane_shots.py`(아래 2차 컷 줄).
+
+---
+
+## 이력(옛 기록, 최근 것이 위)
+
 **12-08 오후 — 지금 하는 일(uk 공지·리뷰): ① 뜻풀이 21개 언어(Sonnet 에이전트, 한 번에 하나) ② 화면 모음 2차 컷.** Gemini 새 회화 검수는 20/50 에서 멈춤(크롬 닫음, 재개 범위 밖).
 - **뜻풀이 21개 언어 끝(12-08 16시)**: 전부 서버 올림, 빌드 58(498c2a1) Zealot, `TR_DONE.tsv`·`BUILD_DONE.tsv` 적고 uk 에 알림. 원어민 검토는 안 거침. 문법 1강 예문 「민준」→「알렉스」도 함께 고침(서버 rev 21).
 - **화면 리뷰 1차(`~/talkverse/READY/shots/fa/REVIEW.md`) 반영 = b022426(CI 빌드 57, 서버 rev 20)**: 옛 초안 5편(민준)을 화면에서 뺌 — 학습 탭·오늘의 학습·문장 말하기·문장 카드가 읽는 `assets/data/dialogues/L1.json` 은 이제 무료 L1 회화 13편에서 뽑은 것(`tools/build_l1_practice.py`, 회화를 고치면 다시 돌리고 `version.json` db 번호 올림 — 턴을 다시 채워 문장 학습 기록이 지워진다). 옛 초안은 `data/dialogues_old/`. 동사 활용 메뉴 숨김(스페인어 틀). 단계 이름 화면 표시는 L0~L3(자료 키는 R1~R3 그대로, `DialogueService.levelName`). 이용권 문구·「턴」·제목 번역·청크 칩 이름 빼기.

@@ -220,7 +220,7 @@ class _KeyboardScreenState extends State<KeyboardScreen> {
             ),
             IconButton(onPressed: _speak, icon: const Icon(Icons.volume_up), color: Colors.white, tooltip: tr('발음 듣기')),
           ]),
-          if (_cur.rd.isNotEmpty) Text(_cur.rd, textAlign: TextAlign.center, style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 14)),
+          if (_cur.rd.isNotEmpty && UiLang.code == 'ko') Text(_cur.rd, textAlign: TextAlign.center, style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 14)),
           const SizedBox(height: 4),
           Text(_cur.ko, textAlign: TextAlign.center, style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 15)),
         ]),

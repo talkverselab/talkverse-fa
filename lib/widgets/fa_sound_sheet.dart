@@ -149,7 +149,7 @@ class _FaSoundSheetState extends State<_FaSoundSheet> {
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(color: AppColors.washiDeep, borderRadius: BorderRadius.circular(10), border: Border.all(color: color.withValues(alpha: 0.35))),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(tr('📍 모음 위치 — 페르시아어 vs 한국어'), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: color)),
+                Text(UiLang.code == 'ko' ? '📍 모음 위치 — 페르시아어 vs 한국어' : tr('📍 모음 위치'), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: color)),
                 const SizedBox(height: 10),
                 FaVowelChartView(data: vc, color: color),
               ]),
@@ -175,7 +175,7 @@ class _FaSoundSheetState extends State<_FaSoundSheet> {
             ],
           ],
           const SizedBox(height: 14),
-          _section(tr('🇰🇷 한국어와 비교'), trf('비슷한 소리: {0}\n\n{1}', [tr(s.korSim), tr(s.korDiff)]), color),
+          _section(UiLang.code == 'ko' ? '🇰🇷 한국어와 비교' : tr('소리 비교'), trf('비슷한 소리: {0}\n\n{1}', [tr(s.korSim), tr(s.korDiff)]), color),
           const SizedBox(height: 14),
           InkWell(
             borderRadius: BorderRadius.circular(10),
@@ -219,9 +219,9 @@ class FaVowelChartView extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 6),
-        Row(children: [_dot(color, tr('페르시아어')), const SizedBox(width: 12), _dot(AppColors.tinta, tr('한국어'))]),
+        Row(children: [_dot(color, tr('페르시아어')), if (UiLang.code == 'ko') ...[const SizedBox(width: 12), _dot(AppColors.tinta, '한국어')]]), // 한국어 모음 점·범례는 한국어 화면 전용
         const SizedBox(height: 4),
-        Text(data.note, style: const TextStyle(fontSize: 11.5, color: AppColors.sumi, height: 1.45)),
+        Text(tr(data.note), style: const TextStyle(fontSize: 11.5, color: AppColors.sumi, height: 1.45)),
       ]);
 
   Widget _dot(Color c, String label) => Row(children: [
@@ -264,7 +264,7 @@ class _Trapezoid extends CustomPainter {
     _text(canvas, tr('모음도@높'), Offset(-24, -4), 9, AppColors.sumiLight);
     _text(canvas, tr('모음도@낮'), Offset(-24, size.height - 10), 9, AppColors.sumiLight);
     final fa = _map(data.fa.x, data.fa.y, size);
-    for (final k in data.ko) {
+    for (final k in UiLang.code == 'ko' ? data.ko : const []) {
       final p = _map(k.x, k.y, size);
       canvas.drawLine(fa, p, Paint()
         ..color = AppColors.sumiLight.withValues(alpha: 0.5)

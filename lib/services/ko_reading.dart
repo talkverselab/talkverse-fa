@@ -45,6 +45,7 @@ class KoReadingToggleAction extends StatelessWidget {
     return ValueListenableBuilder<bool>(
       valueListenable: KoReadingPrefs.show,
       builder: (context, on, _) {
+        if (UiLang.code != 'ko') return const SizedBox.shrink(); // 한글 독음은 한국어 화면 전용(uk NOTICES 12-10 10:45)
         final color = on ? base : base.withValues(alpha: 0.35);
         return IconButton(
           tooltip: on ? tr('한글독음 숨기기') : tr('한글독음 표시'),
@@ -89,7 +90,7 @@ class KoReadingText extends StatelessWidget {
     return ValueListenableBuilder<bool>(
       valueListenable: KoReadingPrefs.show,
       builder: (context, on, _) {
-        if (!on) return const SizedBox.shrink();
+        if (!on || UiLang.code != 'ko') return const SizedBox.shrink(); // 한글 독음은 한국어 화면 전용
         return Text(reading, textAlign: textAlign, style: style);
       },
     );

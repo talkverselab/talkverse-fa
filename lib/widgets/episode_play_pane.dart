@@ -43,7 +43,7 @@ class _EpisodePlayPaneState extends State<EpisodePlayPane> {
   bool _playing = false;
   double _rate = 1.0; // 0.75 / 1.0 / 1.25
   bool _showGloss = false;
-  bool get _showRd => KoReadingPrefs.show.value;
+  bool get _showRd => KoReadingPrefs.show.value && UiLang.code == 'ko'; // 한글 독음은 한국어 화면 전용
   bool _showKo = true;
   int _session = 0; // 재생 루프 세대(중단 판별)
   bool _done = false; // 완주 연출 표시
@@ -435,7 +435,7 @@ class _ControlBar extends StatelessWidget {
       const SizedBox(width: 4),
       chip('فارسی', true, null, fixed: true),
       if (hasCol) chip('글말', showGloss, onGloss),
-      if (hasRd) chip('독음', showRd, onRd),
+      if (hasRd && UiLang.code == 'ko') chip('독음', showRd, onRd),
       chip('한국어', showKo, onKo),
       chip('누적 단어 포함', TurnLemmas.cumulative.value, TurnLemmas.toggle),
     ]);

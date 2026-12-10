@@ -558,7 +558,7 @@ class _CurriculumPracticeScreenState extends State<CurriculumPracticeScreen> {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(curShown(t.tl), textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 17, color: AppColors.sumi, height: 1.5)),
-                      if (t.rd.isNotEmpty) Text(t.rd, style: const TextStyle(fontSize: 12, color: AppColors.sumiLight)),
+                      if (t.rd.isNotEmpty && UiLang.code == 'ko') Text(t.rd, style: const TextStyle(fontSize: 12, color: AppColors.sumiLight)),
                       if (_showKo && t.ko.isNotEmpty) Text(t.ko, style: const TextStyle(fontSize: 12.5, color: AppColors.muted)),
                     ]),
                   ),

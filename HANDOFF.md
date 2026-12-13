@@ -1,6 +1,15 @@
 # HANDOFF — talkverse-fa (페르시아어 유니버스)
 
-## 지금 상태 — 12-10 세션 닫음(uk 전달 사용자 지시: 화면 리뷰가 끝난 세션은 일단 닫기)
+## 12-13 외부 앱 리뷰 수정·L0 동네 지도 — 끝 (uk 전달 사용자 지시, `RELAY_from_uk_20261213.md`)
+
+- **빌드 65**(69df91b) — Zealot https://apps.talkverse.uk/O2wYW/1394 · PC `D:\OneDrive\app project\talkverse-fa\` · SHA-1 `9cc4bc93…476b`. iOS 는 올리지 않음.
+- 고친 것(high·mid 전부): 결제(구매·복원 오류·시간 제한, 안드로이드 구독 교체 값, 기기 기한 계산 보수적, 영수증 재전송, 닫기 X, 스토어별 해지 경로, 환불 문구 → 스토어 정책) · 계정(공용 usage_log + 로그아웃·삭제 때 clear, 시간 제한, 삭제 창 구독 안내, 이메일 로그인 「심사·테스트용」) · 시작(오류 처리·시간 제한, 그림은 「받기」 눌러야, 「나중에」는 멈춤) · 뒤로 갈 때 소리·마이크 멈춤 · 접는 기기 여백(`display_feature_inset.dart`) · 문제 풀다 뒤로 가기 확인(`confirm_leave.dart`) · 연속 학습 칩 · 빈 「표현」 메뉴 뺌 · 말하기(안내 → 권한, 설정 열기·다시 시도, 페르시아어 글자 변형 맞춤 + 테스트) · TTS 목소리 없음 안내 · RTL · 청크 검색 전체 회화 · 안드로이드(설치 권한·자체 업데이트 뺌, 키 없으면 release 멈춤, Gradle 9.3.1·AGP 9.1.1·Kotlin 2.4.0) · `PrivacyInfo.xcprivacy` · 스토어 문서 4개 · 「구매」「환불 규정」 등 새 문구 21개 언어(추출기 hi 판 고침 + 지도 이름 뽑기).
+- **L0 지도**: 223문장 → 상황 묶음 20개(`assets/data/sentences/fa_l0_bundles.json`, 기존 `fa_l0_situations` 의 상황을 나누고 합침), 장소 10(`assets/data/map_places.json`, ko ix·iy 그대로, 편의점 → 가게), 그림 `assets/images/map/l0_town.jpg`(종교 건물·국기·글자 없음 확인, 가운데 둥근 지붕은 화덕 식당), 위젯 `lib/widgets/l0_map.dart`(de 판). 옛 12문장 묶음 완료 기록(v2)은 v3 로 한 번 옮김.
+- 해당 없음 2: 종합 이용권 덮어쓰기(fa 는 이미 합쳐 저장) · 글꼴(페르시아어 글자·숫자는 아랍어와 다른 코드라 기기 글꼴이 그대로 그림).
+- 남김 4: Wi-Fi 에서만 받기 선택(안내 문구만) · 아이폰처럼 페르시아어 목소리 없는 기기용 녹음(새 음성) · 문장 카드·말하기 연습이 무료 L1 연습 묶음만 씀(유료 회화 포함은 제품 결정) · CI 워크플로의 키 비밀번호(안드로이드 기본값 — 바꾸려면 키·시크릿 교체, 키는 바꾸면 안 됨).
+- 확인 컷: `integration_test/review1213_shots_test.dart`(이 시뮬레이터에선 SHOT 줄이 안 나와 2.5초마다 찍어 고름).
+
+## 이전 상태 — 12-10 세션 닫음(uk 전달 사용자 지시: 화면 리뷰가 끝난 세션은 일단 닫기)
 
 - **심사 준비**: uk 화면 리뷰 통과(12-08 밤, 확인 컷 `~/talkverse/READY/shots/fa/confirm61/`). 그 뒤 새 회화 50편이 더해짐(화면은 기존 회화 화면 그대로).
 - **최종 빌드 63**(ffaa178) — Zealot https://apps.talkverse.uk/O2wYW/1259 · · Zealot 앱 이름 「페르시아어유니버스」 · 서명 SHA-1 `9cc4bc93…476b`(§1 키).

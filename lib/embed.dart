@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'core/display_feature_inset.dart';
 import 'core/embed_env.dart';
 import 'core/l10n.dart';
 import 'core/theme.dart';
@@ -16,6 +17,9 @@ import 'services/content_sync.dart';
 import 'services/dialogue_audio.dart';
 import 'services/script_sync.dart';
 import 'services/usage.dart';
+import 'services/tts_service.dart';
+import 'services/audio_service.dart';
+import 'services/speech_service.dart';
 import 'screens/ui_lang_select_screen.dart';
 import 'services/turn_lemmas.dart';
 import 'services/ko_reading.dart';
@@ -41,13 +45,18 @@ Future<void> embedInit({bool standalone = false}) async {
   embedded = !standalone;
   WidgetsFlutterBinding.ensureInitialized();
   appDb = AppDatabase();
-  await SeedLoader(appDb).seedIfNeeded();
+  try {
+    await SeedLoader(appDb).seedIfNeeded();
+  } catch (e) {
+    debugPrint('seed 실패 $e'); // 기본 자료 넣기 실패로 첫 화면에서 멈추지 않게(외부 리뷰 12-13) — 다음 실행 때 다시 넣는다
+  }
   await KoReadingPrefs.load();
   await UiLang.init(); // 화면 언어(설명 언어) — 번역 묶음은 서버 원고로도 받는다
   await LearnerPrefs.load();
   await AchievementService.instance.load();
   // Talkverse ID(선택 로그인) — 기다리지 않는다(오프라인이어도 앱은 바로 뜬다)
   Account.load();
+  WidgetsBinding.instance.addObserver(_PauseMedia()); // 앱이 뒤로 가면 소리·마이크 멈춤(외부 리뷰 12-13)
   Usage.init().ignore(); // 화면 열람 기록(환불 규정의 열람률) — 실패해도 앱에는 영향 없음
   // 스토어 결제 — 통합 앱이면 구매 스트림은 공용 결제가 넘겨준다(Purchase.ownStream = false)
   Purchase.ownStream = standalone;
@@ -55,13 +64,14 @@ Future<void> embedInit({bool standalone = false}) async {
   Purchase.configure('fa', kPlans);
   // 회화 원고는 켤 때마다 무조건 서버 판을 확인해 받는다 — 그림·음성 내려받기(선택·「나중에」)와 따로(일본어앱 빌드 114, 2026-11-18 전달).
   // 느린 망에서는 startupWait 까지만 기다리고 앱을 연다(받기는 뒤에서 이어지고, 끝나면 회화 목록을 다시 읽는다).
+  // 외부 리뷰 12-13: 첫 화면을 오래 막지 않는다 — 3초만 기다리고 나머지는 뒤에서(끝나면 목록을 다시 읽음).
   try {
-    await ScriptSync.instance.refresh().timeout(ScriptSync.startupWait);
+    await ScriptSync.instance.refresh().timeout(const Duration(seconds: 3));
   } catch (_) {}
   // 그림(장면 컷·단어 그림) 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작(2026-11-04)
   final v = WidgetsBinding.instance.platformDispatcher.views.first;
   final wide = v.physicalSize.shortestSide / v.devicePixelRatio >= 600;
-  _syncFirst = await ContentSync.instance.init(large: wide);
+  _syncFirst = await ContentSync.instance.init(large: wide).timeout(const Duration(seconds: 5), onTimeout: () => false).catchError((_) => false);
   unawaited(TurnLemmas.init()); // 회화 줄의 낱말 표(새 낱말 줄·「누적 단어 포함」)
   unawaited(DialogueAudio.instance.init()); // 회화 녹음 목록 — 뒤에서 받는다(없으면 기기 음성)
 }
@@ -85,6 +95,7 @@ class PersianUniverseApp extends StatelessWidget {
       valueListenable: UiLang.notifier,
       builder: (context, lang, _) => MaterialApp(
         key: ValueKey(lang),
+        scaffoldMessengerKey: TtsService.messenger,
         title: tr('페르시아어유니버스'),
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
@@ -96,7 +107,8 @@ class PersianUniverseApp extends StatelessWidget {
           if (onOrientation != null) WidgetsBinding.instance.addPostFrameCallback((_) => onOrientation!(mq.size.shortestSide));
           return MediaQuery(
             data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2)),
-            child: child ?? const SizedBox.shrink(),
+            // 두 화면 기기(듀오)·좌우 시스템 여백 — 모든 화면 공통(외부 리뷰 12-13, vi 판)
+            child: DisplayFeatureInset(child: child ?? const SizedBox.shrink()),
           );
         },
         // 첫 실행 순서(12-08 통일): 내려받기 → 화면 언어 고르기 → 홈
@@ -117,4 +129,16 @@ class _FirstLang extends StatefulWidget {
 class _FirstLangState extends State<_FirstLang> {
   @override
   Widget build(BuildContext context) => UiLang.chosen ? widget.child : UiLangSelectScreen(onDone: () => setState(() {}));
+}
+
+/// 앱이 뒤로 갈 때(전화·홈 단추) 재생 중인 소리와 듣고 있는 마이크를 멈춘다.
+class _PauseMedia with WidgetsBindingObserver {
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.paused && state != AppLifecycleState.hidden) return;
+    TtsService.instance.stop().ignore();
+    AudioService.instance.stop().ignore();
+    DialogueAudio.instance.stop().ignore();
+    SpeechService.instance.cancel().ignore();
+  }
 }

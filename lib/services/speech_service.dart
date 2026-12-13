@@ -1,5 +1,10 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../core/platform.dart';
+
 import 'package:speech_to_text/speech_recognition_error.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
@@ -46,7 +51,9 @@ class SpeechService {
     } catch (_) {
       _available = false;
     }
-    return _available!;
+    final r = _available!;
+    if (!r) _available = null; // 실패는 기억하지 않는다 — 권한을 허용하고 「다시 시도」하면 다시 연다(외부 리뷰 12-13)
+    return r;
   }
 
   Future<void> _pickLocale() async {
@@ -102,6 +109,17 @@ class SpeechService {
   /// 듣기 종료 → 지금까지 들은 것을 최종 결과로 확정.
   Future<void> stop() async {
     if (_stt.isListening) await _stt.stop();
+  }
+
+  /// 이 앱의 설정 화면(마이크 권한)을 연다.
+  static Future<void> openSettings() async {
+    try {
+      if (isIOS) {
+        await launchUrl(Uri.parse('app-settings:'));
+      } else if (isAndroid) {
+        await const MethodChannel('talkverse/settings').invokeMethod('openAppSettings');
+      }
+    } catch (_) {}
   }
 
   /// 결과 없이 즉시 취소.

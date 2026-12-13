@@ -21,7 +21,7 @@ class SpeakMatch {
 
   /// 비교용 단어 목록.
   static List<String> words(String s) {
-    var t = s.toLowerCase();
+    var t = fa(s).toLowerCase();
     final b = StringBuffer();
     for (final ch in t.split('')) {
       b.write(_fold[ch] ?? ch);
@@ -31,6 +31,25 @@ class SpeakMatch {
     t = t.replaceAll(
         RegExp(r"[^\p{L}\p{M}\p{N}\s]", unicode: true), ' ');
     return t.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+  }
+
+  /// 페르시아 글자 정리(외부 리뷰 12-13 — 키보드 연습의 norm 과 같은 규칙):
+  /// 모음 부호·타트윌 제거, 아랍식 ي ى ك → ی ک, 알레프 변형 → ا, ة → ه, 아랍·페르시아 숫자 → 0-9,
+  /// 반칸(ZWNJ)은 붙여 쓰고 「می / نمی + 띄어쓰기」도 붙인다(인식기가 میخوام·می خوام 어느 쪽으로 줘도 같은 낱말).
+  static String fa(String s) {
+    var t = s
+        .replaceAll(RegExp('[ً-ْٰـ]'), '')
+        .replaceAll('ي', 'ی')
+        .replaceAll('ى', 'ی')
+        .replaceAll('ك', 'ک')
+        .replaceAll(RegExp('[أإآ]'), 'ا')
+        .replaceAll('ة', 'ه')
+        .replaceAll('‌', '');
+    t = t.replaceAllMapped(RegExp('[۰-۹٠-٩]'), (m) {
+      final c = m[0]!.codeUnitAt(0);
+      return '${c >= 0x06F0 ? c - 0x06F0 : c - 0x0660}';
+    });
+    return t.replaceAllMapped(RegExp(r'(^|\s)(ن?می)\s+'), (m) => '${m[1]}${m[2]}');
   }
 
   /// 0~1. 목표 단어 중 순서대로 맞힌 비율.

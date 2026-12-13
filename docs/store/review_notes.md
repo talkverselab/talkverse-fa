@@ -1,22 +1,24 @@
 # 심사 메모(App Review Notes) · 개인정보처리방침 추가 문안 — 2026-11-09 다시 씀
 
 > Talkverse ID 로그인(선택) + 인앱 구입 6개(`docs/store/STORE_PRODUCTS.md`, 가격 = `~/talkverse/PRICING.md`). 4.3 차별화 근거·스토어 설명 = `docs/store/listing.md`.
-> ⛔ 아직 출시하지 않는다 — 남은 것은 `listing.md` 맨 위. 잠긴 기능이 없으므로, 잠금 없이 내면 [In-app purchases] 문단을 빼고 IAP 를 등록하지 않는다(아무것도 열지 않는 상품은 지침 3.1.1 거절 위험).
+> ⛔ 아직 출시하지 않는다 — 남은 것은 `listing.md` 맨 위. 잠금은 있다(커리큘럼 2단계 이상·회화 L2·L3·문법·언어감각 뒷부분, `STORE_PRODUCTS.md` 맨 끝) — 아래 [Locked content] 경로를 그대로 쓴다. (2026-12-13 외부 리뷰에 맞춰 고침)
 
 ## App Store Connect "심사 정보 → 메모"
 
 ```
 [Language-specific app — Guideline 4.3]
-This app is one of a family of language-specific apps by Universal Talking Lab (Talkverse). Each app is built from scratch for one target language for Korean speakers and is NOT a re-skin: the Persian app has its own script & pronunciation module (32 letters and 6 vowels in a right-to-left chart with IPA, articulation and the four positional letter forms, same-sound letter groups, a glyph sheet that decomposes any word in a dialogue, typing practice with the Persian keyboard), its own grammar tools (every line shown as written Persian and spoken Tehrani Persian side by side), [N] original conversation episodes with recorded audio written for this language, and a vocabulary list measured from a Persian conversation corpus (50 words = 55%, 561 words = 80%, 1,500 words = 87.3% of dialogue). Content, curriculum and UI flows differ between apps; we keep them separate because learners search for and buy one language at a time.
+This app is one of a family of language-specific apps by Universal Talking Lab (Talkverse). Each app is built from scratch for one target language for Korean speakers and is NOT a re-skin: the Persian app has its own script & pronunciation module (32 letters and 6 vowels in a right-to-left chart with IPA, articulation and the four positional letter forms, same-sound letter groups, a glyph sheet that decomposes any word in a dialogue, typing practice with the Persian keyboard), its own grammar tools (every line shown as written Persian and spoken Tehrani Persian side by side), 110 original conversation episodes written for this language (recorded audio for the earlier 60, device voice for the rest), and a vocabulary list measured from a Persian conversation corpus (41 words = 60%, 230 words = 82%, 754 words = 93% of the 2,000 most frequent words; 1,317 words taught in 20-word units). Content, curriculum and UI flows differ between apps; we keep them separate because learners search for and buy one language at a time.
 
 [Sign-in] Optional. Every learning feature works without an account; sign-in is only for sharing purchases across devices.
 - Where: Profile tab → Account → Sign in (Sign in with Apple, or email sign-in for review/testing).
 - Demo account (email sign-in): review@talkverse.uk / password: <paste from Doppler keys/prd TALKVERSE_REVIEW_ACCOUNT>
 - Account deletion: Profile → Account → Delete account (confirmation) → personal data is deleted on the server and all sessions are revoked.
 
-[In-app purchases] Auto-renewable subscriptions lang_fa_1m / lang_fa_3m / lang_fa_1y and all_1y (all Talkverse language apps), non-consumables lang_fa_life and all_life ("for as long as the service runs"). Profile → Account → Pass → choose a plan (none pre-selected) → Buy; the sheet shows price, period, auto-renewal and how to cancel next to the button, plus Restore purchases and Terms / Privacy links. Works with a Sandbox account; sign-in is not required to buy or restore.
+[In-app purchases] Auto-renewable subscriptions lang_fa_1m / lang_fa_3m / lang_fa_1y and all_1y (all Talkverse language apps), non-consumables lang_fa_life and all_life ("for as long as the service runs"). Profile → Account → Pass → choose a plan (none pre-selected) → Buy; the sheet shows the store price, period, auto-renewal and how to cancel next to the button, a close (X) button, Restore purchases and Terms / Privacy links. Works with a Sandbox account; sign-in is not required to buy or restore.
 
-[Microphone] Used only in Speaking Practice while the user holds the record button; audio is not stored or sent.
+[Locked content] Free: curriculum stage 1, the free L1 conversations, all L0 sentences, letters & sounds, words, the first grammar steps and language-sense stages. To reach a paid item: Home → Conversations → any L2 episode (lock icon) → the purchase sheet opens.
+
+[Microphone] Used only in Speaking Practice. Before the first system prompt the app explains why; each sentence then listens automatically for a few seconds after it is shown. Audio is not stored or sent.
 [Network] Scene pictures, word pictures and dialogue audio are downloaded and cached; offline the app keeps working with what is cached.
 ```
 

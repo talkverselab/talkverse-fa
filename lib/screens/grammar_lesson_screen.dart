@@ -262,7 +262,7 @@ class _PatternCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SelectableText('${ex['tl'] ?? ''}',
+                          SelectableText('${ex['tl'] ?? ''}', textDirection: TextDirection.rtl,
                               style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w700,

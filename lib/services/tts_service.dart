@@ -1,6 +1,8 @@
+import 'package:flutter/material.dart' show ScaffoldMessengerState, GlobalKey, SnackBar, Text;
 import 'dialogue_audio.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import '../core/platform.dart';
+import '../core/l10n.dart';
 
 /// flutter_tts 기반 — 시스템 fa-IR voice 사용.
 ///
@@ -11,6 +13,11 @@ class TtsService {
   static final TtsService instance = TtsService._();
 
   static const String locale = 'fa-IR';
+
+  /// 앱 맨 바깥 ScaffoldMessenger — 목소리가 없을 때 어느 화면에서든 한 줄 안내(외부 리뷰 12-13).
+  static final messenger = GlobalKey<ScaffoldMessengerState>();
+  bool? _hasVoice;
+  bool _told = false;
 
   final FlutterTts _tts = FlutterTts();
   bool _initialized = false;
@@ -41,6 +48,12 @@ class TtsService {
     _tts.setCompletionHandler(() => _speaking = null);
     _tts.setCancelHandler(() => _speaking = null);
     _tts.setErrorHandler((msg) => _speaking = null);
+    try {
+      final a = await _tts.isLanguageAvailable(locale);
+      _hasVoice = a == true || a == 1;
+    } catch (_) {
+      _hasVoice = null; // 모름 — 안내하지 않는다
+    }
     _initialized = true;
   }
 
@@ -96,6 +109,16 @@ class TtsService {
     }
     await _tts.setPitch(pitch);
     await _tts.setSpeechRate(rate ?? 0.45);
+    if (_hasVoice == false) {
+      // 기기에 페르시아어 목소리가 없으면 아무 소리도 안 난다 — 조용히 넘기지 않고 한 번 알린다
+      if (!_told) {
+        _told = true;
+        messenger.currentState?.showSnackBar(SnackBar(
+            duration: const Duration(seconds: 6),
+            content: Text(tr('이 기기에 페르시아어 음성이 없어 소리를 낼 수 없어요. 기기 설정의 「텍스트 음성 변환」에서 페르시아어 음성을 내려받아 주세요.'))));
+      }
+      return;
+    }
     _speaking = text;
     await _tts.speak(text);
   }

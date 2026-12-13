@@ -416,6 +416,7 @@ class _WordTileState extends State<_WordTile> {
                         fit: BoxFit.scaleDown,
                         child: Text(
                           hideTx ? '???' : word.tx,
+                        textDirection: hideTx ? null : TextDirection.rtl,
                           maxLines: 1,
                           style: TextStyle(
                             fontSize: 15,
@@ -500,6 +501,7 @@ class _WordDetailSheet extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               word.tx,
+              textDirection: TextDirection.rtl,
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 28,
@@ -603,6 +605,7 @@ class _WordRowState extends State<_WordRow> {
                     children: [
                       Text(
                         hideTx ? '???' : word.tx,
+                        textDirection: hideTx ? null : TextDirection.rtl,
                         style: TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.w800,

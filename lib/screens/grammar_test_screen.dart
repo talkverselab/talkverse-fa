@@ -9,6 +9,7 @@ import '../services/ko_reading.dart';
 import '../services/tts_service.dart';
 import 'grammar_lesson_screen.dart';
 import '../core/l10n.dart';
+import '../widgets/confirm_leave.dart';
 
 class _Q {
   final String ko;
@@ -89,7 +90,7 @@ class _GrammarTestScreenState extends State<GrammarTestScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ConfirmLeave(active: _i > 0 && _i < _qs.length, child: Scaffold(
       backgroundColor: AppColors.cal,
       appBar: AppBar(
         title: Text(trf('{0} · 테스트', [widget.lesson.title])),
@@ -102,7 +103,7 @@ class _GrammarTestScreenState extends State<GrammarTestScreen> {
           : _i >= _qs.length
               ? _summary()
               : _question(),
-    );
+    ));
   }
 
   Widget _question() {
@@ -174,7 +175,7 @@ class _GrammarTestScreenState extends State<GrammarTestScreen> {
           child: Row(
             children: [
               Expanded(
-                child: Text(c,
+                child: Text(c, textDirection: TextDirection.rtl,
                     style: const TextStyle(
                         fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.tinta)),
               ),
@@ -204,7 +205,7 @@ class _GrammarTestScreenState extends State<GrammarTestScreen> {
           Card(
             color: Colors.white,
             child: ListTile(
-              title: Text(q.answer, style: const TextStyle(fontWeight: FontWeight.w700)),
+              title: Text(q.answer, textDirection: TextDirection.rtl, style: const TextStyle(fontWeight: FontWeight.w700)),
               subtitle: Text(trf('{0}\n내 답: {1}', [q.ko, mine]),
                   style: const TextStyle(fontSize: 12, height: 1.4)),
               isThreeLine: true,

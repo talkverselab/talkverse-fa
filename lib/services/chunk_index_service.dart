@@ -2,6 +2,8 @@ import '../embed.dart';
 import '../screens/episode_screen.dart';
 import '../screens/grammar_lesson_screen.dart';
 import 'speak_match.dart';
+import 'dialogue_service.dart';
+import 'learner_prefs.dart';
 import '../core/l10n.dart';
 
 /// 검색 대상 문장 — 회화 턴 + 문법 예문.
@@ -49,6 +51,18 @@ class ChunkIndexService {
         EpisodeCatalog.instance.speaker(t.level, t.speaker).gender,
       ));
     }
+    // 회화 메뉴의 원고(서버·앱의 새 회화 110편)도 색인한다 — 위 DB 는 문장 연습용 무료 L1 묶음뿐이라 새 회화가 검색되지 않았다(외부 리뷰 12-13).
+    try {
+      await DialogueService.instance.ensureLoaded();
+      final seen = {for (final x in _all) x.tl};
+      for (final d in DialogueService.instance.all) {
+        for (final t in d.turns) {
+          final tl = LearnerPrefs.fill(t.tl);
+          if (tl.isEmpty || !seen.add(tl)) continue;
+          _add(IndexedSentence(tl, LearnerPrefs.fill(t.rd, ko: true), LearnerPrefs.fill(t.ko, ko: true), trf('회화 · {0}', [d.title]), d.voiceGender(t.speaker)));
+        }
+      }
+    } catch (_) {}
     for (final l in await GrammarLesson.loadAll()) {
       for (final p in l.patterns) {
         for (final ex in (p['examples'] as List? ?? const []).whereType<Map>()) {

@@ -22,7 +22,8 @@ class Usage {
   static String refundLine([int? pct]) => trf('유료 화면의 {0}% 이상을 열람하면 환불되지 않습니다', ['${pct ?? refundCutPct}']);
 
   /// 이용권 사는 화면(앱 안 결제)에 쓰는 한 줄 — 30% 문구는 쓰지 않는다(앱 안 결제 환불은 스토어가 정함, 사용자 확정 2026-11-28).
-  static String get storeRefundLine => tr('환불 심사 때 이용 기록이 스토어에 제공될 수 있습니다.');
+  /// 외부 리뷰 12-13: 앱이 「N% 열람하면 환불 안 됨」을 못 박지 않는다 — 스토어 정책을 따른다고만 적는다.
+  static String get storeRefundLine => tr('환불은 구입한 스토어의 정책에 따릅니다.');
 
   static bool _on = false;
 

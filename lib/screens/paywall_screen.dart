@@ -98,7 +98,11 @@ class _PaywallScreenState extends State<PaywallScreen> {
               child: SingleChildScrollView(
                 padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + bottomInset(context)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text(tr('Talkverse 이용권'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.beni)),
+                  Row(children: [
+                    Expanded(child: Text(tr('Talkverse 이용권'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.beni))),
+                    // 닫기 단추는 언제나 보이게(스토어 심사, 외부 리뷰 12-13)
+                    IconButton(tooltip: tr('닫기'), icon: const Icon(Icons.close, color: AppColors.sumi), onPressed: () => Navigator.maybePop(context)),
+                  ]),
                   Text(tr('이용권 선택'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.sumi)),
                   const SizedBox(height: 10),
                   // 혜택 = PAYWALL_SPEC §2 유료 목록
@@ -129,11 +133,12 @@ class _PaywallScreenState extends State<PaywallScreen> {
                     )
                   else
                     for (final p in Purchase.plans.where((x) => !x.bundle)) _planTile(p, busy),
-                  const SizedBox(height: 8),
-                  Text(tr('종합 패키지 — Talkverse 모든 언어 앱'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.sumiLight)),
-                  const SizedBox(height: 6),
-                  if (!Purchase.productsFailed.value)
+                  if (!Purchase.productsFailed.value) ...[
+                    const SizedBox(height: 8),
+                    Text(tr('종합 패키지 — Talkverse 모든 언어 앱'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.sumiLight)),
+                    const SizedBox(height: 6),
                     for (final p in Purchase.plans.where((x) => x.bundle)) _planTile(p, busy),
+                  ],
                   const SizedBox(height: 10),
                   if (st == 'error') Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(tr('결제를 마치지 못했습니다. 다시 시도해 주세요.'), style: const TextStyle(color: AppColors.fem, fontWeight: FontWeight.w700))),
                   if (st == 'nothing') Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(tr('복원할 구매가 없습니다.'), style: const TextStyle(color: AppColors.muted, fontWeight: FontWeight.w700))),
@@ -148,6 +153,8 @@ class _PaywallScreenState extends State<PaywallScreen> {
                         style: const TextStyle(fontSize: 12, color: AppColors.sumi, height: 1.45, fontWeight: FontWeight.w600),
                       ),
                     ),
+                  // 상품을 못 받았으면 구매 단추·해지 안내를 숨긴다(위 「다시 시도」·「닫기」만, 외부 리뷰 12-13)
+                  if (!Purchase.productsFailed.value) ...[
                   FilledButton(
                     style: FilledButton.styleFrom(backgroundColor: AppColors.beni, foregroundColor: Colors.white, minimumSize: const Size.fromHeight(54), textStyle: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w900), shape: const StadiumBorder()),
                     onPressed: busy || sel == null || selPrice == null ? null : () => Purchase.buy(sel.id),
@@ -162,11 +169,12 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   const SizedBox(height: 8),
                   Text(
                     isIOS
-                        ? tr('구독 해지: 아이폰 설정 → 내 이름(Apple ID) → 구독 → Talkverse → 구독 취소')
-                        : tr('구독 해지: Google Play → 프로필 → 결제 및 정기 결제 → 정기 결제 → Talkverse → 해지'),
+                        ? tr('구독 해지: 설정 → 내 이름(Apple ID) → 구독 → 페르시아어유니버스 → 구독 취소')
+                        : tr('구독 해지: Google Play → 프로필 → 결제 및 정기 결제 → 정기 결제 → 페르시아어유니버스 → 해지'),
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 11.5, color: AppColors.sumiLight, height: 1.4),
                   ),
+                  ],
                   const SizedBox(height: 6),
                   OutlinedButton(
                     style: OutlinedButton.styleFrom(shape: const StadiumBorder(), side: const BorderSide(color: AppColors.line)),

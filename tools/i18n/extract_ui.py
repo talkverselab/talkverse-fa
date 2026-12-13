@@ -55,6 +55,7 @@ def literals(src):
                                 while src[j] != qq:
                                     j += 2 if src[j] == '\\' else 1
                             j += 1
+                        out.extend(literals(src[i + 2:j - 1]))  # 「'${tr('…')}'」처럼 식 안에 든 문구도 뽑는다(hi be3b293)
                         parts.append(buf); buf = ''; parts.append(None); i = j
                     else:
                         m = re.match(r'\$[A-Za-z_][A-Za-z0-9_]*', src[i:])
@@ -90,6 +91,17 @@ def main():
                     nonlocal k; k += 1; return '{%d}' % (k - 1)
                 tpl = re.sub('\0', rep, text)
                 if HAN.search(re.sub(r'\{\d+\}', '', tpl)): T.setdefault(tpl, Path(p).name)
+    # 코드 밖 화면 문구: L0 동네 지도 장소 이름·상황 묶음 제목(12-13) — 화면에서 tr() 로 옮긴다
+    for f, field in (('assets/data/map_places.json', 'name'), ('assets/data/sentences/fa_l0_bundles.json', 'title')):
+        fp = ROOT / f
+        if not fp.exists():
+            continue
+        d = json.loads(fp.read_text(encoding='utf-8'))
+        items = d if isinstance(d, list) else next((v for v in d.values() if isinstance(v, list)), [])
+        for it in items:
+            t = it.get(field) if isinstance(it, dict) else None
+            if isinstance(t, str) and HAN.search(t):
+                S.setdefault(t, fp.name)
     out = ROOT / 'data/i18n/ui_src.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({'s': sorted(S), 't': sorted(T)}, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')

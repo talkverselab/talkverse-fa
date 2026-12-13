@@ -15,6 +15,7 @@ import '../core/platform.dart';
 import '../core/theme.dart';
 import '../embed.dart';
 import '../widgets/spanish_decor.dart';
+import '../services/achievements.dart';
 import 'about_screen.dart';
 import 'chunk_search_screen.dart';
 import 'conversation_screen.dart';
@@ -213,7 +214,13 @@ class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const StreakChip(days: 1),
+                    ValueListenableBuilder<int>(
+                      valueListenable: Achieve.tick,
+                      builder: (c, _, _) => FutureBuilder<int>(
+                        future: Achieve.currentStreak(),
+                        builder: (c, s) => (s.data ?? 0) > 0 ? StreakChip(days: s.data!) : const SizedBox.shrink(),
+                      ),
+                    ),
                     const SizedBox(width: 8),
                     Container(
                       width: 36,
@@ -453,10 +460,7 @@ class _MenuGrid extends StatelessWidget {
           builder: (_) => const TopicVocabScreen()),
         _MenuItem(label: tr('단어 카드'), sub: 'کارت‌ها', badge: 'R', color: AppColors.gualdaDeep,
           builder: (_) => const WordFlashcardScreen()),
-        _MenuItem(label: tr('표현'), sub: 'عبارت‌ها', badge: 'E', color: AppColors.rojoLight,
-          builder: (_) => TopicVocabScreen(
-              title: tr('주제별 표현'),
-              asset: 'assets/data/vocab/travel_expressions.json')),
+        // 「표현」은 숨김(외부 리뷰 12-13) — travel_expressions.json 에 묶음이 0개라 빈 화면이 열렸다. 자료를 채우면 다시 넣는다.
         _MenuItem(label: tr('청크 검색'), sub: 'جستجو', badge: '🔍', color: AppColors.gualdaDeep,
           builder: (_) => const ChunkSearchScreen()),
       ]),

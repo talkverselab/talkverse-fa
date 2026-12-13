@@ -37,6 +37,7 @@ dependencies:
   crypto: ^3.0.8
   in_app_purchase: ^3.3.1
   in_app_purchase_storekit: ^0.4.16
+  in_app_purchase_android: ^0.5.5 # 구독 바꿀 때 지금 구독 넘김(외부 리뷰 12-13)
   url_launcher: ^6.3.3
 
 dev_dependencies:
@@ -60,6 +61,8 @@ flutter:
     - assets/data/audio_manifest.json
     - assets/data/version.json
     - assets/data/sentences/
+    - assets/data/map_places.json
+    - assets/images/map/
     - assets/data/dialogues/
     - assets/data/dialogues/R1/culture/
     - assets/data/dialogues/R1/friends/

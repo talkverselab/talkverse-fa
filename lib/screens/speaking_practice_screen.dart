@@ -258,6 +258,26 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
     if (!mounted) return;
     setState(() {});
     if (_turns.isEmpty) return;
+    // 마이크 권한 창 전에 왜 필요한지 한 번 알린다(외부 리뷰 12-13)
+    if (!(prefs.getBool('mic_explained') ?? false)) {
+      if (!mounted) return;
+      final go = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(tr('마이크를 써요')),
+          content: Text(tr('말한 문장을 듣고 맞았는지 알려 주려면 마이크와 음성 인식 권한이 필요해요. 녹음은 저장하거나 보내지 않아요.')),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('나중에'))),
+            FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('계속'))),
+          ],
+        ),
+      );
+      if (go != true) {
+        if (mounted) Navigator.maybePop(context);
+        return;
+      }
+      await prefs.setBool('mic_explained', true);
+    }
     final ok = await SpeechService.instance.init();
     if (!ok) {
       setState(() {
@@ -404,7 +424,7 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
       body: _turns.isEmpty
           ? const Center(child: CircularProgressIndicator())
           : switch (_phase) {
-              _Phase.error => _message(_error ?? tr('오류')),
+              _Phase.error => _message(_error ?? tr('오류'), retry: true),
               _Phase.batchResult => _resultView(
                   _results.sublist(_results.length - _batch.clamp(0, _results.length)),
                   button: tr('계속'),
@@ -416,10 +436,19 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
     );
   }
 
-  Widget _message(String text) => Center(
+  Widget _message(String text, {bool retry = false}) => Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
-          child: Text(text, textAlign: TextAlign.center, style: const TextStyle(height: 1.6)),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text(text, textAlign: TextAlign.center, style: const TextStyle(height: 1.6)),
+            if (retry) ...[
+              const SizedBox(height: 16),
+              Wrap(spacing: 10, alignment: WrapAlignment.center, children: [
+                OutlinedButton(onPressed: () => SpeechService.openSettings(), child: Text(tr('설정 열기'))),
+                FilledButton(onPressed: _load, child: Text(tr('다시 시도'))),
+              ]),
+            ],
+          ]),
         ),
       );
 
@@ -441,6 +470,7 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
           const SizedBox(height: 14),
           if (_showHint || judged) ...[
             Text(t.es,
+                textDirection: TextDirection.rtl,
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 18, color: AppColors.rojoDeep, fontWeight: FontWeight.w700)),
             if ((t.rd ?? '').isNotEmpty)
@@ -508,7 +538,7 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
                   child: ListTile(
                     leading: Icon(r.pass ? Icons.check_circle : Icons.cancel,
                         color: r.pass ? AppColors.oliva : AppColors.rojo),
-                    title: Text(r.turn.es, style: const TextStyle(fontWeight: FontWeight.w700)),
+                    title: Text(r.turn.es, textDirection: TextDirection.rtl, style: const TextStyle(fontWeight: FontWeight.w700)),
                     subtitle: Text(
                         trf('{0}\n인식: {1}', [r.turn.ko ?? '', r.heard.isEmpty ? '(없음)' : r.heard]),
                         style: const TextStyle(fontSize: 12, height: 1.4)),

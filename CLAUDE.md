@@ -4,8 +4,8 @@
 
 ## 1. 서명 (가장 자주 사고 나는 곳)
 
-이 앱은 GitHub 릴리스로 **앱 안에서 스스로 업데이트**한다.
-폰에 이미 깔린 앱과 **서명 키가 같아야만** 덮어쓰기 설치가 된다.
+폰에 이미 깔린 앱과 **서명 키가 같아야만** 덮어쓰기 설치가 된다(Zealot·스토어 모두).
+(앱 안 자체 업데이트는 2026-12-13 외부 리뷰로 뺐다 — 스토어 정책상 APK 설치 권한 불가.)
 
 ### 쓰는 키 — 새로 만들지 말 것
 
@@ -60,14 +60,9 @@ adb -s R3CY20HDN2K install --user 0 -r <apk>
   앱은 자기 빌드 번호와 `latest.json`의 `build`를 견주어 새 빌드를 판단한다.
   로컬 `flutter build apk`로 만든 APK는 pubspec의 작은 번호를 써서 앱이 늘 "새 빌드 있음"으로 보인다 — 정상.
 - `**.md`만 고친 푸시는 빌드하지 않는다(`paths-ignore`). 헛된 업데이트 알림 방지.
-- **폰 업데이트**: 앱 → 설정(프로필) 화면 → **「앱 업데이트」** → 내려받아 설치. 케이블·adb 불필요.
-  첫 설치 때 「출처를 알 수 없는 앱 설치」 허용이 한 번 필요하다(안드로이드 강제).
-
-관련 파일: `lib/services/update_service.dart`, `lib/screens/update_screen.dart`,
-`android/app/src/main/kotlin/**/MainActivity.kt`(설치 메서드 채널),
-`android/app/src/main/res/xml/file_paths.xml`, `.github/workflows/release.yml`
-
-구현 안내서: https://github.com/talkverselab/talkverse-th/blob/master/docs/in-app-update-via-github.md
+- **폰 업데이트**: Zealot(apps.talkverse.uk, §8)에서 새 버전을 받는다. 앱 안 「앱 업데이트」·`update_service.dart`·`update_screen.dart`·
+  `REQUEST_INSTALL_PACKAGES`·FileProvider 는 2026-12-13 지웠다(다시 넣지 말 것 — 스토어 거절). `MainActivity.kt` 는 「설정 열기」 채널만.
+- release 서명은 `android/key.properties` 가 있을 때만, 없으면 release 빌드가 멈춘다(debug 키로 몰래 서명하지 않음, 12-13).
 
 ## 3. 리포
 

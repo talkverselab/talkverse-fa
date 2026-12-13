@@ -221,7 +221,7 @@ class _SentenceFlashcardScreenState extends State<SentenceFlashcardScreen> {
                       const SizedBox(height: 14),
                       if (_flipped || !_koFirst) ...[
                         // 뒷면(정답) 또는 대상어 앞면
-                        Text(t.es,
+                        Text(t.es, textDirection: TextDirection.rtl, textAlign: TextAlign.center,
                             style: const TextStyle(
                                 fontSize: 26,
                                 height: 1.35,

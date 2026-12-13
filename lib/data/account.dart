@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 import 'package:http/http.dart' as http;
+import '../usage_log.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import '../core/embed_env.dart';
 
@@ -109,7 +110,7 @@ class Account {
   static Future<void> _token(Map<String, dynamic> body) async {
     final r = await http.post(Uri.parse('$base/token'),
         headers: {'Content-Type': 'application/json', 'X-Device': _device},
-        body: jsonEncode({...body, 'client_id': clientId}));
+        body: jsonEncode({...body, 'client_id': clientId})).timeout(const Duration(seconds: 20)); // 로그인 마무리에 시간 제한(외부 리뷰 12-13)
     final j = jsonDecode(r.body) as Map<String, dynamic>;
     if (r.statusCode != 200) throw AccountError(j['error']?.toString() ?? 'http_${r.statusCode}');
     await _save(j);
@@ -164,12 +165,13 @@ class Account {
   static Future<void> deleteAccount() async {
     final at = await accessToken();
     if (at == null) throw AccountError('no_session');
-    final r = await http.delete(Uri.parse('$base/me'), headers: {'Authorization': 'Bearer $at'});
+    final r = await http.delete(Uri.parse('$base/me'), headers: {'Authorization': 'Bearer $at'}).timeout(const Duration(seconds: 20));
     if (r.statusCode != 200 && r.statusCode != 204) throw AccountError('http_${r.statusCode}'); // 서버는 200 {ok:true}, 204 도 허용
     await _clear();
   }
 
   static Future<void> _clear() async {
+    await UsageLog.clear(); // 로그아웃·탈퇴 — 보내지 않은 이용 기록도 지운다(외부 리뷰 12-13)
     _access = null;
     user.value = null;
     entitlements.value = const [];

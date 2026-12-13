@@ -14,6 +14,7 @@ import '../services/dialogue_service.dart';
 import '../services/tts_service.dart';
 import '../services/usage.dart';
 import '../widgets/spanish_decor.dart';
+import '../widgets/confirm_leave.dart';
 
 /// 회화 한 줄을 읽고 끝날 때까지 기다린다 — 녹음이 있으면 녹음, 없으면 기기 TTS(11-22 전 언어 지시). 끝 신호가 안 오면 글 길이로 넘어간다.
 Future<void> _speakLine(Dialogue d, DialogueTurn t) async {
@@ -656,7 +657,7 @@ class _CurriculumQuizScreenState extends State<CurriculumQuizScreen> {
   @override
   Widget build(BuildContext context) {
     final done = _i >= qs.length;
-    return Scaffold(
+    return ConfirmLeave(active: _i > 0 && !done, child: Scaffold(
       backgroundColor: AppColors.washi,
       appBar: AppBar(title: Text(widget.title, style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 15))),
       body: Padding(
@@ -667,7 +668,7 @@ class _CurriculumQuizScreenState extends State<CurriculumQuizScreen> {
                 ? _end(trf('{0}문제 중 {1}개 맞힘 · {2}점', [qs.length, _correct, scorePercent(_correct, qs.length)]))
                 : _question(qs[_i]),
       ),
-    );
+    ));
   }
 
   Widget _end(String msg) => Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [

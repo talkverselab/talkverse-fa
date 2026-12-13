@@ -60,6 +60,16 @@ class Achieve {
     tick.value++;
   }
 
+  /// 지금 연속 학습 날 수(홈 칩, 외부 리뷰 12-13 「늘 1」 고침).
+  static Future<int> currentStreak() async {
+    try {
+      final p = await Prefs.getInstance();
+      return streakOf({...?p.getStringList(_kDays)}, DateTime.now());
+    } catch (_) {
+      return 0;
+    }
+  }
+
   /// 오늘(또는 어제)까지 이어진 날 수.
   static int streakOf(Set<String> days, DateTime now) {
     var d = DateTime(now.year, now.month, now.day);

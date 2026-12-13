@@ -6,19 +6,27 @@ import 'package:persian_universe/core/theme.dart';
 import 'package:persian_universe/screens/ui_lang_select_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// 화면 언어 고르기(사용자 12-03) — 22개(한국어 + 번역 21개, 페르시아어는 가르치는 말이라 없음), 묶음에 없는 문장은 한국어.
+/// 화면 언어 고르기(사용자 12-03) — 29개(한국어 + 번역 28개, 12-13 7개 더함 · 페르시아어는 가르치는 말이라 없음), 묶음에 없는 문장은 한국어.
 void main() {
   tearDown(() {
     UiLang.code = 'ko';
     UiLang.chosen = false;
   });
 
-  test('목록: 22개, 겹침 없음, 페르시아어 없음·베트남어 있음', () {
+  test('목록: 29개, 겹침 없음, 페르시아어 없음·베트남어 있음, 12-13 7개는 뒤에, 아랍어만 RTL', () {
     final codes = [for (final l in UiLang.langs) l.$1];
-    expect(codes.length, 22);
-    expect(codes.toSet().length, 22);
+    expect(codes.length, 29);
+    expect(codes.toSet().length, 29);
     expect(codes.contains('fa'), isFalse);
     expect(codes, containsAll(['ko', 'en', 'zh-Hant', 'vi', 'nl']));
+    expect(codes.sublist(22), ['zh-Hans', 'ru', 'tr', 'pl', 'hu', 'el', 'ar']);
+    expect(codes.where(UiLang.isRtl).toList(), ['ar']);
+    UiLang.code = 'ar';
+    expect(UiLang.rtl, isTrue);
+    expect(UiLang.arrowFwd, '←');
+    UiLang.code = 'en';
+    expect(UiLang.rtl, isFalse);
+    expect(UiLang.arrowFwd, '→');
   });
 
   test('옮기기: 묶음에 있으면 번역, 없으면 한국어, 자리표 채움, 한글 없는 글은 그대로', () {

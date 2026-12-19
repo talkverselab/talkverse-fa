@@ -1,5 +1,10 @@
 # HANDOFF — talkverse-fa (페르시아어 유니버스)
 
+## 12-19 필수 회화 5편 Fable 재작성 — 서버 원고 rev 28 (빌드 없음)
+- Fable 하위 에이전트가 tv_01~05 를 새로 씀(written_by fable 2026-12-19, 검사 오류 0) → `script_publish.py --publish` rev 28, 커밋 232c251 [skip ci]. 앱 빌드는 사용자가 「빌드」라 할 때 일괄(NOTICES 12-14 12:20).
+- 그림 요청서 `~/talkverse/READY/fa_tv_scene_request_20261214.md` 를 Fable 원고 기준 38컷으로 다시 씀. uk 에 보고함.
+- 남은 것: 제미나이 검수(fa 크롬 로그인 창 없음 — 창이 생기면 Opus 하위 에이전트로; 값 석류 주스 10만 토만·카펫 20억~1,000만 토만 시세, tv_01 전화번호 021-8765-4390 이 실제 번호일 수 있음 확인), 필수 줄 화면 컷(다음 일괄 빌드), 20개 언어 번역(정지).
+
 ## 12-14 토크버스 필수 회화 — 빌드 66 끝, 원고 재작성은 Fable 한도로 멈춤
 
 - **빌드 66**(5755a07) — Zealot https://apps.talkverse.uk/O2wYW/1445 · PC 백업. 원고 `series` 를 읽어 회화 목록 맨 위 「⭐ 토크버스 필수 회화」 줄 + 「★ 필수」 뱃지(`dialogue_service.dart` essentials, `dialogue_screen.dart` _EssentialRow·EssentialBadge), 편 id 를 코드에 두지 않음. 테스트 `test/essential_series_test.dart`.

@@ -69,16 +69,21 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
               children: [
                 const _TodayCut(),
                 const SizedBox(height: 10),
+                if (svc.essentials.isNotEmpty) ...[
+                  _EssentialRow(count: svc.essentials.length, onTap: () => openPane(context, (_) => const DialogueListScreen(region: '', island: '', essential: true))),
+                  const SizedBox(height: 4),
+                ],
                 for (final lv in svc.regions)
                   if (svc.count(lv) > 0) ...[
                     _LevelHeader(lv: lv, count: svc.count(lv)),
                     for (final isl in svc.islandsOf(lv))
-                      _IslandRow(
-                        lv: lv,
-                        island: isl,
-                        count: svc.list(region: lv, island: isl).length,
-                        onTap: () => openPane(context, (_) => DialogueListScreen(region: lv, island: isl)),
-                      ),
+                      if (svc.list(region: lv, island: isl).any((d) => !d.essential))
+                        _IslandRow(
+                          lv: lv,
+                          island: isl,
+                          count: svc.list(region: lv, island: isl).where((d) => !d.essential).length,
+                          onTap: () => openPane(context, (_) => DialogueListScreen(region: lv, island: isl)),
+                        ),
                     const SizedBox(height: 10),
                   ],
               ],
@@ -145,6 +150,40 @@ class _LevelHeader extends StatelessWidget {
       );
 }
 
+/// 「★ 필수」 뱃지 — 필수 회화 편(원고 `series`).
+class EssentialBadge extends StatelessWidget {
+  const EssentialBadge({super.key});
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+        decoration: BoxDecoration(color: const Color(0xFFC44536), borderRadius: BorderRadius.circular(10)),
+        child: Text('★ ${tr('필수')}', style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800)),
+      );
+}
+
+/// 회화 목록 맨 위 줄 — 「토크버스 필수 회화」(편은 서버 원고의 series 로 정해진다, 12-14).
+class _EssentialRow extends StatelessWidget {
+  final int count;
+  final VoidCallback onTap;
+  const _EssentialRow({required this.count, required this.onTap});
+  @override
+  Widget build(BuildContext context) => Container(
+        key: const ValueKey('essential-row'),
+        margin: const EdgeInsets.only(bottom: 8),
+        decoration: BoxDecoration(color: AppColors.washiDeep, border: Border.all(color: const Color(0xFFC44536), width: 1.4), borderRadius: BorderRadius.circular(14), boxShadow: kCardShadow),
+        child: Material(
+          color: Colors.transparent,
+          child: ListTile(
+            onTap: onTap,
+            leading: const Text('⭐', style: TextStyle(fontSize: 26)),
+            title: Text(tr('토크버스 필수 회화'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+            subtitle: Text(trf('{0}편', [count]), style: const TextStyle(fontSize: 11, color: AppColors.muted)),
+            trailing: const Row(mainAxisSize: MainAxisSize.min, children: [EssentialBadge(), SizedBox(width: 4), Icon(Icons.chevron_right, color: AppColors.muted)]),
+          ),
+        ),
+      );
+}
+
 class _IslandRow extends StatelessWidget {
   final String lv;
   final String island;
@@ -172,15 +211,17 @@ class _IslandRow extends StatelessWidget {
 class DialogueListScreen extends StatelessWidget {
   final String region;
   final String island;
-  const DialogueListScreen({super.key, required this.region, required this.island});
+  final bool essential; // 맨 위 「토크버스 필수 회화」 줄에서 열었으면 필수 편만
+  const DialogueListScreen({super.key, required this.region, required this.island, this.essential = false});
 
   @override
   Widget build(BuildContext context) {
-    final list = DialogueService.instance.list(region: region, island: island);
+    final svc = DialogueService.instance;
+    final list = essential ? svc.essentials : svc.list(region: region, island: island).where((d) => !d.essential).toList();
     return Scaffold(
       backgroundColor: AppColors.washi,
       appBar: AppBar(
-        title: Text('${DialogueService.islandEmoji[island] ?? ''} ${tr(DialogueService.islandKo[island] ?? island)} · ${tr(DialogueService.levelKo[region] ?? region)}',
+        title: Text(essential ? '⭐ ${tr('토크버스 필수 회화')}' : '${DialogueService.islandEmoji[island] ?? ''} ${tr(DialogueService.islandKo[island] ?? island)} · ${tr(DialogueService.levelKo[region] ?? region)}',
             style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 15)),
       ),
       body: ListView.separated(
@@ -199,7 +240,13 @@ class DialogueListScreen extends StatelessWidget {
                   if (await Access.ensure(context, Access.canDialogue(d)) && context.mounted) openPane(context, (_) => DialogueScreen(dialogue: d));
                 },
                 leading: Text(d.emoji, style: const TextStyle(fontSize: 24)),
-                title: Text(d.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+                title: d.essential
+                    ? Row(children: [
+                        Flexible(child: Text(tr(d.title), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi))),
+                        const SizedBox(width: 6),
+                        const EssentialBadge(),
+                      ])
+                    : Text(d.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
                 subtitle: Text(d.scene, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.3)),
                 trailing: Access.canDialogue(d)
                     ? Text(trf('{0}턴', [d.turns.length]), style: const TextStyle(fontSize: 11, color: AppColors.muted))

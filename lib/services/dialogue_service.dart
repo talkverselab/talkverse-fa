@@ -93,6 +93,9 @@ class Dialogue {
   final String? art;
   final String goal; // 이 편에서 익힐 것(파일의 `goal`) — 「문법 한 장」
   final bool? free; // 이용권 없이 열리는 편인가(편 파일의 free — 서버 원고로 바꿀 수 있음). 없으면 레벨 규칙.
+  /// 묶음 이름(편 파일의 `series`, 서버 원고로 바꿀 수 있음) — 「토크버스 필수 회화」 편은 회화 목록 맨 위 줄에 「★ 필수」로 보인다(12-14).
+  final String series;
+  bool get essential => series.isNotEmpty;
   const Dialogue({
     required this.id,
     required this.region,
@@ -107,6 +110,7 @@ class Dialogue {
     this.art,
     this.free,
     this.goal = '',
+    this.series = '',
   });
 
   /// 새 편 파일(`R<n>/<주제>/<편 id>.json`). 화자 성별은 편 `cast` 목소리 이름으로(없으면 학습자 설정).
@@ -127,6 +131,7 @@ class Dialogue {
       art: j['art'] as String?,
       free: j['free'] as bool?,
       goal: j['goal'] as String? ?? '',
+      series: j['series'] as String? ?? '',
     );
   }
 
@@ -258,6 +263,9 @@ class DialogueService {
 
   Dialogue? byId(String id) => _all.where((d) => d.id == id).firstOrNull;
   List<Dialogue> get all => List.unmodifiable(_all);
+  /// 필수 회화 편(편 id 순) — 편 id 를 코드에 두지 않고 원고의 `series` 로만 고른다.
+  List<Dialogue> get essentials => _all.where((d) => d.essential).toList();
+
   List<String> get regions => (_all.map((d) => d.region).toSet().toList()..sort());
 
   List<Dialogue> list({String? region, String? island}) =>

@@ -1,5 +1,19 @@
 # HANDOFF — talkverse-fa (페르시아어 유니버스)
 
+## 12-19 필수 회화 5편 Fable 재작성 — 서버 원고 rev 28 (빌드 없음)
+- Fable 하위 에이전트가 tv_01~05 를 새로 씀(written_by fable 2026-12-19, 검사 오류 0) → `script_publish.py --publish` rev 28, 커밋 232c251 [skip ci]. 앱 빌드는 사용자가 「빌드」라 할 때 일괄(NOTICES 12-14 12:20).
+- 그림 요청서 `~/talkverse/READY/fa_tv_scene_request_20261214.md` 를 Fable 원고 기준 38컷으로 다시 씀. uk 에 보고함.
+- 남은 것: 제미나이 검수(fa 크롬 로그인 창 없음 — 창이 생기면 Opus 하위 에이전트로; 값 석류 주스 10만 토만·카펫 20억~1,000만 토만 시세, tv_01 전화번호 021-8765-4390 이 실제 번호일 수 있음 확인), 필수 줄 화면 컷(다음 일괄 빌드), 20개 언어 번역(정지).
+
+## 12-14 토크버스 필수 회화 — 빌드 66 끝, 원고 재작성은 Fable 한도로 멈춤
+
+- **빌드 66**(5755a07) — Zealot https://apps.talkverse.uk/O2wYW/1445 · PC 백업. 원고 `series` 를 읽어 회화 목록 맨 위 「⭐ 토크버스 필수 회화」 줄 + 「★ 필수」 뱃지(`dialogue_service.dart` essentials, `dialogue_screen.dart` _EssentialRow·EssentialBadge), 편 id 를 코드에 두지 않음. 테스트 `test/essential_series_test.dart`.
+- 편 tv_01~05(`assets/data/dialogues/R1/<주제>/`, 무료) — 서버 원고 rev 27. **지금 원고는 Opus 판** — 사용자 지시(12-14)로 Fable 하위 에이전트가 다시 써야 하는데 **Fable 한도(12-19 13:00 풀림)로 실패**, uk 에 알림. 풀리면 Fable 에이전트에 다시 맡기고(원고 꼴 = scratchpad 의 `tv_src.py` 와 같음, 검사기 `tools/check_dialogues_fa.py` 는 series 편 14줄 허용) → `script_publish.py --publish`(빌드 불필요) → 그림 요청서 첫 줄 「Fable 작성 원고」 → uk 「fa 필수 회화 Fable 재작성 끝」.
+- 제미나이 검수 못 함(M4 `~/chrome-grok-fa` 프로필 없음, PC 9244 크롬은 로그온 세션이 없어 안 뜸). 앞으로 검수는 Opus 하위 에이전트로.
+- 그림 요청서 `~/talkverse/READY/fa_tv_scene_request_20261214.md`(Opus 원고 기준 35컷 — 아직 그리지 말라고 uk 에 말함).
+- 번역 정지(사용자 12-14): 뱃지 두 문구만 vi 묶음에서 복사(vi 화면 언어는 없음), 5편 제목·뜻 번역 남음.
+- 시뮬레이터 컷 `integration_test/essential_shots_test.dart` — 빌드 잠금 대기로 아직 못 찍음.
+
 ## 12-13 외부 앱 리뷰 수정·L0 동네 지도 — 끝 (uk 전달 사용자 지시, `RELAY_from_uk_20261213.md`)
 
 - **빌드 65**(69df91b) — Zealot https://apps.talkverse.uk/O2wYW/1394 · PC `D:\OneDrive\app project\talkverse-fa\` · SHA-1 `9cc4bc93…476b`. iOS 는 올리지 않음.

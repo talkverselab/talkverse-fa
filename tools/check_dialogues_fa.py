@@ -43,6 +43,9 @@ def check(path, pool):
         err.append(f"twist_type {d['twist_type']}")
     t = d['turns']
     lo, hi = TURNS[reg]
+    ess = bool(d.get('series'))  # 토크버스 필수 회화(12-14): 기초 하나를 한 장면으로 — 14줄 안팎, 숫자 줄은 길다, 표현 풀 기준 없음
+    if ess:
+        lo, hi = 10, 16
     if not lo <= len(t) <= hi:
         err.append(f'턴 수 {len(t)} (기준 {lo}~{hi})')
     if not 2 <= d['twist'] <= len(t):
@@ -51,6 +54,8 @@ def check(path, pool):
         err.append('A 는 {name}')
     used = 0
     lo, hi = WORDS[reg]
+    if ess:
+        hi = 16
     for i, u in enumerate(t, 1):
         tag = f"턴{u.get('num')}"
         if u.get('num') != i:
@@ -89,7 +94,7 @@ def check(path, pool):
             err.append(f'{tag}: 채팅 편 ui=bubble')
         if any(e in col or e in tl for e in pool):
             used += 1
-    if used < 2:
+    if used < 2 and not ess:
         err.append(f'표현 풀 턴 {used}개(최소 2)')
     for e in d['expressions']:
         if e not in pool:

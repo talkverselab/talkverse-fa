@@ -1,5 +1,10 @@
 # HANDOFF — talkverse-fa (페르시아어 유니버스)
 
+## 12-21 화면 언어 7개(간체·러·튀·폴·헝·그·아랍) 번역 넣음 — 브랜치 ui-lang-8 (머지 전)
+- 화면 문구 852/854(정규식 2개 빈 값) × 7, 뜻풀이 4,434줄 × 7(`data/i18n/content_tr/<code>/`). 페르시아어는 가르치는 말이라 화면 언어에 없음. 아랍어만 RTL, 화살표 방향 맞춤(28곳).
+- master 합침(필수 회화 5편): 새 문구 「토크버스 필수 회화」「필수」 7개 언어 번역. 필수 회화 5편(tv_01~05) 뜻풀이 162줄은 기존 21개 언어처럼 아직 없음(번역 정지 — content_src/dialogues.json 도 다시 뽑지 않음).
+- 서버 단계(주인): `python3 tools/script_publish.py --publish`(화면 묶음) · `python3 tools/i18n/pack_content.py --upload zh-Hans ru tr pl hu el ar`(뜻풀이 — 올리기 전에는 새 언어 사용자에게 한국어 뜻풀이). flutter test 는 돌리지 못함.
+
 ## 12-19 필수 회화 5편 Fable 재작성 — 서버 원고 rev 28 (빌드 없음)
 - Fable 하위 에이전트가 tv_01~05 를 새로 씀(written_by fable 2026-12-19, 검사 오류 0) → `script_publish.py --publish` rev 28, 커밋 232c251 [skip ci]. 앱 빌드는 사용자가 「빌드」라 할 때 일괄(NOTICES 12-14 12:20).
 - 그림 요청서 `~/talkverse/READY/fa_tv_scene_request_20261214.md` 를 Fable 원고 기준 38컷으로 다시 씀. uk 에 보고함.

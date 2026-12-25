@@ -50,9 +50,7 @@
         "expr:ببخشید",
         "form:shoma"
       ],
-      "new": [
-        "کتاب"
-      ],
+      "new": [],
       "emotion": "polite"
     },
     {
@@ -163,9 +161,7 @@
       "tags": [
         "form:shoma_to"
       ],
-      "new": [
-        "خوندن"
-      ],
+      "new": [],
       "emotion": "teasing",
       "segs": [
         [

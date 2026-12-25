@@ -68,9 +68,7 @@
       "tags": [
         "expr:نمی‌دونم"
       ],
-      "new": [
-        "پیشنهاد"
-      ],
+      "new": [],
       "emotion": "polite"
     },
     {
@@ -85,7 +83,6 @@
         "expr:خیلی"
       ],
       "new": [
-        "دارچین",
         "تازه"
       ],
       "emotion": "cheerful"
@@ -135,9 +132,7 @@
         "expr:آقا",
         "expr:چقدر میشه؟"
       ],
-      "new": [
-        "نفر"
-      ],
+      "new": [],
       "emotion": "surprised"
     },
     {
@@ -151,9 +146,7 @@
       "tags": [
         "expr:دیگه"
       ],
-      "new": [
-        "مهمان"
-      ],
+      "new": [],
       "emotion": "teasing"
     }
   ],

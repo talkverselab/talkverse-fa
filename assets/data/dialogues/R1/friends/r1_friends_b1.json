@@ -104,9 +104,7 @@
         "expr:دیگه",
         "expr:بیا"
       ],
-      "new": [
-        "فقط"
-      ],
+      "new": [],
       "emotion": "cheerful"
     },
     {
@@ -136,9 +134,7 @@
       "tags": [
         "form:باید"
       ],
-      "new": [
-        "باید"
-      ],
+      "new": [],
       "emotion": "amused"
     },
     {
@@ -152,9 +148,7 @@
       "tags": [
         "expr:نه بابا"
       ],
-      "new": [
-        "سیر"
-      ],
+      "new": [],
       "emotion": "shout"
     },
     {

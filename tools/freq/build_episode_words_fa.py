@@ -26,5 +26,7 @@ for f in sorted(glob.glob('assets/data/dialogues/R[0-4]/*/*.json')):
             if not hit or not hit[0]: miss.append(w); continue
             out[w] = {'ko': hit[0], 'rd': hit[1], **({'rank': hit[2]} if hit[2] < 9999 else {})}
 assert not miss, miss
+# 새 낱말은 아니지만 회화 줄에서 누르면 뜻이 떠야 하는 낱말(단어표에 없음)
+for w, (b, c, _) in add.items(): out.setdefault(w, {'ko': b, 'rd': c})
 json.dump({'_meta': '회화 편 새 낱말의 뜻·독음 · tools/freq/build_episode_words_fa.py', 'words': out}, open('assets/data/vocab/episode_words.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
 print(len(out), 'L0', sum(1 for v in out.values() if v.get('rank', 9999) <= 41))

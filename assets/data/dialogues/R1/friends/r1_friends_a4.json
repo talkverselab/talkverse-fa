@@ -81,10 +81,7 @@
         "expr:ببین",
         "expr:دیگه"
       ],
-      "new": [
-        "هنوز",
-        "دوست"
-      ],
+      "new": [],
       "emotion": "teasing"
     },
     {
@@ -114,9 +111,7 @@
         "expr:آره",
         "expr:چطوری؟"
       ],
-      "new": [
-        "بار"
-      ],
+      "new": [],
       "emotion": "cheerful"
     },
     {
@@ -146,9 +141,7 @@
         "expr:وای",
         "expr:چه خوب"
       ],
-      "new": [
-        "بهتر"
-      ],
+      "new": [],
       "emotion": "excited"
     },
     {

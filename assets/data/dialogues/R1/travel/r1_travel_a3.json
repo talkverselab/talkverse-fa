@@ -80,8 +80,7 @@
         "expr:بفرمایید"
       ],
       "new": [
-        "اتاق",
-        "هفت"
+        "اتاق"
       ],
       "emotion": "polite"
     },
@@ -127,9 +126,7 @@
       "tags": [
         "expr:وای"
       ],
-      "new": [
-        "چرا"
-      ],
+      "new": [],
       "emotion": "excited"
     },
     {
@@ -143,9 +140,7 @@
       "tags": [
         "expr:یه کم"
       ],
-      "new": [
-        "بدهکار"
-      ],
+      "new": [],
       "emotion": "flustered"
     }
   ],

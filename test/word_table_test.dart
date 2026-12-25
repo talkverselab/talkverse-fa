@@ -24,4 +24,49 @@ void main() {
     expect((en['신'], en['눈']), ('Sin', 'Nun'), reason: '글자 이름');
     expect([for (final r in rows) if (r[4] == '신' || r[4] == '눈') r[1]], isEmpty);
   });
+
+  Map<String, dynamic> read(String p) => json.decode(File(p).readAsStringSync()) as Map<String, dynamic>;
+
+  /// 낱말 → 뜻(단어표 → 여행 낱말 → 회화 낱말) — 단어 창(VocabService)과 같은 차례.
+  Map<String, String> glosses() {
+    final out = <String, String>{for (final r in rows) '${r[1]}': '${r[4]}'};
+    for (final t in read('assets/data/vocab/travel_words.json')['themes'] as List) {
+      for (final s in t['sections'] as List) {
+        for (final w in s['words'] as List) {
+          out.putIfAbsent('${w['tx']}', () => '${w['ko']}');
+        }
+      }
+    }
+    (read('assets/data/vocab/episode_words.json')['words'] as Map).forEach((k, v) => out.putIfAbsent('$k', () => '${v['ko']}'));
+    return out;
+  }
+
+  test('낱말 뜻이 화면 문구 번역에 가려지지 않는다', () {
+    // 화면 문구와 글자가 같아도 되는 것 — 21개 언어에서 같은 뜻임을 확인한 이름씨뿐(12-26). 새로 겹치면 뜻을 갈라 적는다.
+    const same = {'공원', '병원', '비밀번호', '속도', '식당', '영어', '정보', '카페', '학교'};
+    final ui = (read('data/i18n/ui_src.json')['s'] as List).toSet();
+    expect({for (final g in glosses().values) if (ui.contains(g)) g}.difference(same), isEmpty);
+  });
+
+  test('회화 낱말 칩: 줄에 있는 낱말만, 모두 뜻이 있고, 새 낱말은 그 편에 나온다', () {
+    final table = read('assets/data/vocab/turn_lemmas.json')['turns'] as Map, known = glosses();
+    final bad = <String>[];
+    for (final f in Directory('assets/data/dialogues').listSync(recursive: true).whereType<File>().where((f) => RegExp(r'/R\d/[a-z]+/[^/]+\.json$').hasMatch(f.path))) {
+      final d = read(f.path), m = table[d['id']] as Map, bases = <String>{};
+      for (final t in d['turns'] as List) {
+        for (final p in (m['${t['num']}'] as List? ?? const [])) {
+          bases.add('${p[1]}');
+          if (!'${t['tl_col'] ?? t['tl']}'.contains('${p[0]}')) bad.add('${d['id']} ${t['num']} ${p[0]}: 줄에 없음');
+          if (known[p[1]] == null) bad.add('${d['id']} ${t['num']} ${p[1]}: 뜻 없음');
+        }
+      }
+      for (final t in d['turns'] as List) {
+        for (final w in (t['new'] as List? ?? const [])) {
+          if (!bases.contains(w)) bad.add('${d['id']} $w: 편에 없는 새 낱말');
+        }
+      }
+    }
+    expect(bad, isEmpty);
+    expect(((table['r1_love_a1'] as Map)['4'] as List).any((p) => p[0] == 'بدون' && p[1] == 'بدون'), isTrue, reason: '~없이 가 「알다」로 뜨지 않는다');
+  });
 }

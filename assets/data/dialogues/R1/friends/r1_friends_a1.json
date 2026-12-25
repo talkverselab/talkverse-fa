@@ -91,9 +91,7 @@
         "expr:چه خوب",
         "expr:خب"
       ],
-      "new": [
-        "فارسی"
-      ],
+      "new": [],
       "emotion": "excited"
     },
     {
@@ -123,9 +121,7 @@
         "expr:خواهش می‌کنم",
         "form:taarof"
       ],
-      "new": [
-        "تعارف"
-      ],
+      "new": [],
       "emotion": "teasing"
     },
     {

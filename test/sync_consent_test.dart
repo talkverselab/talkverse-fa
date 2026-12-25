@@ -70,6 +70,14 @@ void main() {
       await t.pump(const Duration(milliseconds: 500));
     }
 
+    // 맥이 바쁘면 정해 둔 시간 안에 안 끝난다 — 될 때까지(최대 10초) 기다린 뒤 확인한다
+    Future<void> until(bool Function() ok) async {
+      for (var i = 0; i < 50 && !ok(); i++) {
+        await settle(200);
+      }
+      await settle();
+    }
+
     final sync = ContentSync.instance;
     expect(await t.runAsync(sync.init), isTrue); // 처음 = 물어야 한다
     await t.pumpWidget(const MaterialApp(home: SyncScreen(next: Text('HOME'))));
@@ -89,7 +97,7 @@ void main() {
     unawaited(nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => const SyncScreen())));
     await settle();
     await t.runAsync(() => t.tap(find.text('받기')));
-    await settle();
+    await until(() => images >= 6);
     expect(images, 6); // 한 번에 여섯 장
     await t.runAsync(() => t.tap(find.text('멈추기')));
     await settle();
@@ -103,10 +111,16 @@ void main() {
     gate = Completer<void>();
     await t.runAsync(() async {
       unawaited(sync.download());
-      await Future<void>.delayed(const Duration(milliseconds: 200));
+      Future<void> reach(int n) async {
+        for (var i = 0; i < 50 && images < n; i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 200));
+        }
+      }
+
+      await reach(12);
       sync.cancel();
       final again = sync.download();
-      await Future<void>.delayed(const Duration(milliseconds: 200));
+      await reach(18);
       expect(images, 18); // 6(앞에서) + 6(멈춘 것) + 6(새로)
       sync.cancel();
       final third = sync.download();
@@ -123,7 +137,7 @@ void main() {
     unawaited(nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => const SyncScreen())));
     await settle();
     await t.runAsync(() => t.tap(find.text('받기')));
-    await settle();
+    await until(() => images >= 24);
     expect(images, 24);
     nav.currentState!.pop();
     await settle();
@@ -137,10 +151,7 @@ void main() {
     await settle();
     expect(find.textContaining('그림 40장'), findsOneWidget);
     await t.runAsync(() => t.tap(find.text('받기')));
-    for (var i = 0; i < 20 && sync.missing > 0; i++) {
-      await settle(200);
-    }
-    await settle();
+    await until(() => sync.missing == 0 && find.byType(SyncScreen).evaluate().isEmpty);
     expect(sync.missing, 0);
     expect(images, total + 24);
     expect(find.text('SET'), findsOneWidget);

@@ -1,5 +1,10 @@
 # HANDOFF — talkverse-fa (페르시아어 유니버스)
 
+## 12-26 — 자료를 다시 넣어도 학습 기록이 남게(사용자 결정 「모두 고치기」, 빌드 안 함)
+- `seed_loader.dart`: 턴을 다시 넣을 때 배운 문장·즐겨찾기·복습 횟수를 (단계·편·턴 번호)로 기억했다가 새 턴 id 에 되붙임, 한 트랜잭션. 그래서 `stored < 6` 조건을 없애고 **db 번호가 바뀌면 턴도 늘 다시 채움**(L1.json 을 고치면 번호만 올리면 됨).
+- 말하기 통과 기록도 턴 id 로 적혀 있어 같은 문제 → 키를 `speak_best_<단계/편/번호>` 로 바꾸고 옛 키는 켤 때 한 번 옮김. 외운 낱말은 글자, 동사는 원형으로 적혀 문제없음. L0 완료 기록은 묶음 번호로 적힘(DB 와 무관) — 묶음 차례를 바꾸면 옮겨 붙으니 그때 볼 것.
+- 시험 `test/seed_progress_test.dart`. `sync_consent_test` 는 맥이 바쁘면 실패하던 것을 될 때까지 기다리게 고침.
+
 ## 12-26 — 낱말 그림은 낱말이 맞을 때만(빌드 안 함)
 - `ArtService` 에서 순위로 찾는 길을 없앰(반띄움만 다른 것은 같은 낱말). 화면은 12-03(6667971)부터 순위를 넘기지 않아 **지금 앱에서 실제로 틀린 그림은 0**(코드에 남은 길만 309개). 시험 `test/word_art_test.dart`.
 - 내려받기: 받기→멈춤을 빨리 되풀이해도 다시 받지 않음, 뒤로 가기로 나가는 순간 멈춤(uk 공지 23:50 ①⑤).
@@ -86,7 +91,7 @@
 
 ### 다시 열면
 1. `~/logs/rc/start_fa_lab.sh` 로 이어서 연다 → `~/talkverse/CHANGES.md`·`VI_STANDARD.md`·이 파일 순서로 읽기.
-2. 회화를 고치면: `python3 tools/check_dialogues_fa.py` → `~/.venvs/fa/bin/python tools/freq/build_turn_lemmas_fa.py`·`build_episode_words_fa.py` → `python3 tools/build_l1_practice.py`(L1.json 이 바뀌면 `version.json` db·`seed_loader.dart` 조건 올림) → `python3 tools/i18n/extract_content.py` → 새 문장 번역(`data/i18n/content_new/TASK.md` 방식, 21개 언어) → `pack_content.py --upload` → `script_publish.py --publish`.
+2. 회화를 고치면: `python3 tools/check_dialogues_fa.py` → `~/.venvs/fa/bin/python tools/freq/build_turn_lemmas_fa.py`·`build_episode_words_fa.py` → `python3 tools/build_l1_practice.py`(L1.json 이 바뀌면 `version.json` db 번호 올림 — 학습 기록은 남음) → `python3 tools/i18n/extract_content.py` → 새 문장 번역(`data/i18n/content_new/TASK.md` 방식, 21개 언어) → `pack_content.py --upload` → `script_publish.py --publish`.
 3. 빌드는 CI APK(`gh release download latest`) → apksigner SHA-1 확인 → `~/bin/zealot-upload … "페르시아어유니버스"` → `BUILD_DONE.tsv`. 마지막 푸시 커밋 제목에 `[skip ci]` 가 있으면 CI 가 돌지 않는다.
 
 ---

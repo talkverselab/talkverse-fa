@@ -35,10 +35,9 @@ class _SyncScreenState extends State<SyncScreen> {
     if (!_sync.listed) _list();
   }
 
-  @override
-  void dispose() {
-    if (_started && !_left) _sync.cancel(); // 뒤로 가기로 나가도 뒤에서 계속 받지 않는다
-    super.dispose();
+  /// 뒤로 가기로 나가도 뒤에서 계속 받지 않는다. 나가는 순간 한 번만 — dispose 는 늦게 와서 다시 연 화면의 받기를 끊을 수 있다.
+  void _popped(bool didPop, Object? _) {
+    if (didPop && _started && !_left) _sync.cancel();
   }
 
   /// 켤 때 목록을 못 받았으면 여기서 다시 받는다.
@@ -143,7 +142,7 @@ class _SyncScreenState extends State<SyncScreen> {
       ];
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => PopScope(onPopInvokedWithResult: _popped, child: Scaffold(
         backgroundColor: AppColors.washi,
         appBar: _settings ? AppBar(backgroundColor: AppColors.washi) : null, // 뒤로 가기
         body: SafeArea(
@@ -166,5 +165,5 @@ class _SyncScreenState extends State<SyncScreen> {
             ),
           ),
         ),
-      );
+      ));
 }

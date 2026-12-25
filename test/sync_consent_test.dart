@@ -109,9 +109,27 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 200));
       expect(images, 18); // 6(앞에서) + 6(멈춘 것) + 6(새로)
       sync.cancel();
+      final third = sync.download();
+      sync.cancel(); // 기다리는 사이 또 멈춤 = 받지 않는다
       await again;
+      await third;
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      expect(images, 18);
     });
     gate.complete();
+
+    // 받다가 뒤로 가기로 나가도 멈춘다
+    gate = Completer<void>();
+    unawaited(nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => const SyncScreen())));
+    await settle();
+    await t.runAsync(() => t.tap(find.text('받기')));
+    await settle();
+    expect(images, 24);
+    nav.currentState!.pop();
+    await settle();
+    gate.complete();
+    await settle();
+    expect(images, 24);
 
     // 이어 받으면 나머지를 받고 저절로 닫힌다
     gate = Completer<void>()..complete();
@@ -124,7 +142,7 @@ void main() {
     }
     await settle();
     expect(sync.missing, 0);
-    expect(images, total + 18);
+    expect(images, total + 24);
     expect(find.text('SET'), findsOneWidget);
     expect(find.byType(SyncScreen), findsNothing);
   });

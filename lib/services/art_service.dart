@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart' show debugPrint;
+import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
 
 import '../core/prefs.dart';
 import 'content_sync.dart';
@@ -31,36 +31,16 @@ class ArtService {
 
   String _base = '';
   final Map<String, String> _byWord = {}; // word → key_512
-  final Map<int, String> _byRank = {}; // rank → key_512
-  final Map<String, int> _rankByWord = {}; // word → rank
   Future<void>? _loading;
   bool get isLoaded => _byWord.isNotEmpty;
 
-  /// 단어(표제어) 또는 빈도 순위로 512px 그림 주소. 없으면 null.
-  Future<String?> urlFor(String word, {int? rank}) async {
+  /// 단어(표제어)로 512px 그림 주소. 없으면 null. 반띄움(U+200C)만 다른 것은 같은 낱말로 본다(می‌بینمت = میبینمت).
+  /// 순위로는 찾지 않는다 — 그림 목록의 순위가 단어표와 달라 엉뚱한 그림이 붙는다(اون → لوبیا پلو, 12-26).
+  Future<String?> urlFor(String word) async {
     await _ensure();
-    final key = _byWord[word] ?? (rank != null ? _byRank[rank] : null);
+    final key = _byWord[word] ?? _byWord[word.replaceAll('\u200c', '')];
     if (key == null || _base.isEmpty) return null;
     return _base.endsWith('/') ? '$_base$key' : '$_base/$key';
-  }
-
-  /// 이 한자를 품은 단어의 그림(한자 팝업용): 빈도 순위가 가장 높은 단어 하나. 없으면 null.
-  Future<MapEntry<String, String>?> wordArtForKanji(String ch) async {
-    await _ensure();
-    if (_base.isEmpty) return null;
-    String? bestWord;
-    int bestRank = 1 << 30;
-    for (final e in _byWord.entries) {
-      if (!e.key.contains(ch)) continue;
-      final r = _rankByWord[e.key] ?? (1 << 29);
-      if (r < bestRank) {
-        bestRank = r;
-        bestWord = e.key;
-      }
-    }
-    if (bestWord == null) return null;
-    final key = _byWord[bestWord]!;
-    return MapEntry(bestWord, _base.endsWith('/') ? '$_base$key' : '$_base/$key');
   }
 
   /// 문장 안에 들어 있는 그림 단어(2자 이상) 중 가장 긴 것의 그림. 새 단어·핵심 표현에 그림이 없을 때의 보조(2026-11-02 — 초보 턴 24%→54% 에 그림).
@@ -126,13 +106,6 @@ class ArtService {
     return _scene[key] ?? const {};
   }
 
-  /// 로드 없이 즉시 조회(이미 받아 둔 경우만).
-  String? urlForSync(String word, {int? rank}) {
-    final key = _byWord[word] ?? (rank != null ? _byRank[rank] : null);
-    if (key == null || _base.isEmpty) return null;
-    return _base.endsWith('/') ? '$_base$key' : '$_base/$key';
-  }
-
   Future<void> _ensure() => _loading ??= _load();
 
   Future<void> _load() async {
@@ -161,6 +134,13 @@ class ArtService {
     if (cached != null) _apply(cached); // 오래된 캐시라도 쓴다
   }
 
+  /// 시험용 — 그림 목록을 바로 넣는다.
+  @visibleForTesting
+  void setForTest(String manifest) {
+    _apply(manifest);
+    _loading = Future.value();
+  }
+
   bool _apply(String body) {
     try {
       final j = json.decode(body) as Map<String, dynamic>;
@@ -169,20 +149,12 @@ class ArtService {
       if (base.isEmpty || items.isEmpty) return false;
       _base = base;
       _byWord.clear();
-      _byRank.clear();
-      _rankByWord.clear();
       for (final it in items) {
         final m = it as Map<String, dynamic>;
         final key = m['key_512'] as String? ?? m['key_1024'] as String?;
         if (key == null) continue;
         final w = m['word'] as String?;
         if (w != null && w.isNotEmpty) _byWord[w] = key;
-        final r = m['rank'];
-        final rank = r is int ? r : (r is String ? int.tryParse(r) : null);
-        if (rank != null) {
-          _byRank[rank] = key;
-          if (w != null && w.isNotEmpty) _rankByWord[w] = rank;
-        }
       }
       return _byWord.isNotEmpty;
     } catch (e) {

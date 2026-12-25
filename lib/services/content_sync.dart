@@ -149,10 +149,13 @@ class ContentSync {
 
   /// 모자란 파일을 내려받는다(여러 번 불러도 한 번만 돈다). 끝나면 버전을 저장.
   Future<void>? _running;
+  int _stops = 0; // 멈춘 횟수 — 기다리는 사이 또 멈췄으면 받지 않는다(받기→멈춤→받기→멈춤을 빨리 누를 때)
   Future<void> download() async {
+    final stops = _stops;
     while (_cancel && _running != null) {
       await _running; // 막 멈춘 것이 정리될 때까지 기다렸다 새로 받는다
     }
+    if (stops != _stops) return;
     await (_running ??= _download().whenComplete(() => _running = null));
   }
 
@@ -191,6 +194,7 @@ class ContentSync {
 
   /// 받던 파일도 끊고 멈춘다. 받은 것은 남아서 다음에 이어 받는다.
   void cancel() {
+    _stops++;
     if (_running == null) return;
     _cancel = true;
     for (final c in _clients.toList()) {

@@ -1,5 +1,11 @@
 # HANDOFF — talkverse-fa (페르시아어 유니버스)
 
+## 12-25 필수 회화 10편 검수·번역·서버 올림 — rev 29 (빌드 없음)
+- 제미나이 검수 두 건(01~05, 06~10), 고칠 줄 판단과 번역은 Opus 5.6(`claude -p --model claude-opus-5-6`). 답·프롬프트·패치 = `data/newdlg/TV/*20261225*`.
+- tv_06~10 을 assets 로 옮겨 서버에 새로 올림. tv_01 13·tv_02 11 은 글말만 고침. 뜻풀이 21개 언어(ess_00 162 · ess_01 172) 번역해 서버 묶음에 올리고 다시 읽어 확인함.
+- **보류**: 입말이 바뀌는 5줄(tv_02 8 · tv_04 9 · tv_05 11·12·14) — 이미 만든 음성과 어긋남. 패치 `data/newdlg/TV/tv_01_05_gemini_patch_20261225.json`. 다시 녹음(PC 작업)할지 사용자 답을 기다림(uk 경유).
+- tv_06~10 은 음성·그림이 아직 없음. 필수 줄 화면 컷은 다음 일괄 빌드 때.
+
 ## 12-19 필수 회화 5편 Fable 재작성 — 서버 원고 rev 28 (빌드 없음)
 - Fable 하위 에이전트가 tv_01~05 를 새로 씀(written_by fable 2026-12-19, 검사 오류 0) → `script_publish.py --publish` rev 28, 커밋 232c251 [skip ci]. 앱 빌드는 사용자가 「빌드」라 할 때 일괄(NOTICES 12-14 12:20).
 - 그림 요청서 `~/talkverse/READY/fa_tv_scene_request_20261214.md` 를 Fable 원고 기준 38컷으로 다시 씀. uk 에 보고함.

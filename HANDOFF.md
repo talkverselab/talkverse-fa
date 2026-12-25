@@ -1,5 +1,9 @@
 # HANDOFF — talkverse-fa (페르시아어 유니버스)
 
+## 12-25 밤 — 켤 때 로고만 오래 보이던 것 고침(다음 빌드 68 에 들어감, 빌드 안 함)
+- `embedInit` 은 저장된 설정만 읽고 바로 돌아옴 → `StartingScreen`(فارسی + 도는 표시) → 자료 넣기·서버 원고(3초까지)·그림 목록(5초까지)을 함께 한 뒤 다음 화면(`_startupWork`, `lib/embed.dart`). 늦게 받은 원고·번역은 뒤에서 다시 읽음. 시험 `test/startup_test.dart`(통합 앱 꼴 + 답 없는 서버). **기기에서 시간을 재 보지 않음** — 빌드 뒤 새로 설치해 확인할 것.
+- 다음 아이폰을 올리기 전: `tools/ios_release.sh` 가 `** EXPORT SUCCEEDED **` 로만 성공을 판정하게 고치기(el 89e4a859, uk 공지 18:40).
+
 ## 12-25 빌드 67 — Zealot 에 올림(world 계정에서 재개)
 1. **빌드 67**(앱 코드 b3d847b, 원고 rev 32) https://apps.talkverse.uk/O2wYW/1542 — 서명 확인함, 폰 설치 확인은 아직. 빌드 뒤 `flutter clean` 함. `android/gradle.properties` 두 줄은 Flutter 가 빌드 때 저절로 넣은 것.
 2. 남음: PC 백업(PC 재개 뒤, APK 는 Zealot 에서 받기). 다음 빌드는 68 부터 — CI 실행 번호가 다음에 67 이라 CI 빌드를 쓰면 번호가 겹침.

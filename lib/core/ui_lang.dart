@@ -92,10 +92,15 @@ class UiLang {
     notifier.value = c;
   }
 
-  static Future<void> _load({bool fetch = true, bool wait = false}) async {
-    _memo.clear();
-    _s = const {};
-    _t = const [];
+  /// 서버 원고를 새로 받은 뒤 번역 묶음을 다시 읽는다(다음에 그리는 화면부터). 읽는 동안에는 지금 번역을 그대로 쓴다.
+  static Future<void> reload() => _load(fetch: false, keep: true);
+
+  static Future<void> _load({bool fetch = true, bool wait = false, bool keep = false}) async {
+    if (!keep) {
+      _memo.clear();
+      _s = const {};
+      _t = const [];
+    }
     if (code == 'ko') return;
     // 화면 문구 묶음(앱 안 + 서버 원고) → 학습 자료 뜻풀이 묶음(기기에 받아 둔 것, 고른 언어 것만)
     try {

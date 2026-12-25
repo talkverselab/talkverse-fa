@@ -40,7 +40,7 @@ void main() {
     await UiLang.set('ko');
     await LearnerPrefs.load();
     await AchievementService.instance.load();
-    await t.pumpWidget(const PersianUniverseApp());
+    await t.pumpWidget(PersianUniverseApp(startup: ValueNotifier<bool?>(false)));
     await wait(t, 1500);
     await shot(t, '01_home_wide');
 

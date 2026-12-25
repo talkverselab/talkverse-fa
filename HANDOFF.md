@@ -1,8 +1,8 @@
 # HANDOFF — talkverse-fa (페르시아어 유니버스)
 
-## 12-25 재개(world 계정) — 빌드 67 줄 서 있음
-1. **빌드 67**: 12-25 16:57 에 `~/talkverse/READY/build_turn.sh fa flutter build apk --release --build-number=67` 로 줄 세움(세션이 죽으면 줄도 사라짐 → 같은 명령으로 다시). 코드 b3d847b, 시험 72개 통과.
-2. 빌드 뒤: `bash tools/zealot_push.sh "<변경 한 줄>"`(서명 확인 포함) → `flutter clean` → uk 에 한 줄(번호·커밋·설치 주소·빠진 것). 아이폰은 uk 가 알릴 때. PC 백업은 PC 재개 뒤. 다음 CI 실행 번호도 67 이라, CI 빌드를 쓰게 되면 번호가 겹치지 않게 볼 것.
+## 12-25 빌드 67 — Zealot 에 올림(world 계정에서 재개)
+1. **빌드 67**(앱 코드 b3d847b, 원고 rev 32) https://apps.talkverse.uk/O2wYW/1542 — 서명 확인함, 폰 설치 확인은 아직. 빌드 뒤 `flutter clean` 함. `android/gradle.properties` 두 줄은 Flutter 가 빌드 때 저절로 넣은 것.
+2. 남음: 아이폰(uk 가 알릴 때 같은 커밋으로) · PC 백업(PC 재개 뒤, APK 는 Zealot 에서 받기). 다음 빌드는 68 부터 — CI 실행 번호가 다음에 67 이라 CI 빌드를 쓰면 번호가 겹침.
 3. 기다리는 것: 녹음(`~/talkverse/READY/rerecord/fa.tsv`, PC 재개 뒤 uk 차례) · 새 낱말 그림(uk). 보류 5줄(tv_02 8 · tv_04 9 · tv_05 11·12·14)은 음성과 함께 올림.
 - 화면 목록(`tool/usage_catalog.json`) 160개로 다시 냄(회화 120편, 필수 회화 10편 포함) — 서버 올리기는 uk.
 - 서버 원고 rev 32. 서버 읽기·쓰기는 바로, 지우기만 uk · 물을 것은 고르는 창 + 알림 · 번역은 Opus 5.6(`claude -p`).

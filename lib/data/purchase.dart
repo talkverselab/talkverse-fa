@@ -5,7 +5,7 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:in_app_purchase/in_app_purchase.dart';
-import 'package:in_app_purchase_android/billing_client_wrappers.dart' show ReplacementMode;
+import 'package:in_app_purchase_android/billing_client_wrappers.dart' show PurchaseStateWrapper, ReplacementMode;
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -60,7 +60,6 @@ class Purchase {
   /// 단독 앱은 true(예전과 같음). `embedInit()` 이 정한다.
   static bool ownStream = true;
   static bool _restoring = false, _restoredAny = false;
-  static final List<GooglePlayPurchaseDetails> _androidSubs = []; // 안드로이드 지금 구독(바꿀 때 넘김, 외부 리뷰 12-13)
   /// 옛 평생 상품 ID(2026-11-02 첫 판) — 복원·영수증에 오면 `lang_<코드>_life` 로 친다.
   static const _legacy = {'com.talkverse.persianUniverse.lifetime': 'lang_fa_life', 'lang_fa': 'lang_fa_life'};
 
@@ -140,6 +139,20 @@ class Purchase {
   /// 스토어 표시 가격(예 ₩3,900). 상품을 못 받았으면 null.
   static String? price(String id) => products.value[id]?.price;
 
+  /// 이 언어의 기간 구독(1m·3m·1y)인가 — 평생·종합·다른 언어는 아님.
+  static bool isLangSub(String id) => RegExp('^lang_${RegExp.escape(lang)}_\\d+[my]\$').hasMatch(id);
+
+  /// [id] 를 살 때 대신 끝낼 옛 구독 — Play 가 준 살아 있는 구매 중 이 언어의 다른 기간 구독(가장 최근 것). 없으면 null.
+  @visibleForTesting
+  static GooglePlayPurchaseDetails? subToReplace(String id, List<GooglePlayPurchaseDetails> live) {
+    if (!isLangSub(id)) return null;
+    final subs = [
+      for (final p in live)
+        if (p.productID != id && isLangSub(p.productID) && p.billingClientPurchase.purchaseState == PurchaseStateWrapper.purchased) p,
+    ]..sort((a, b) => b.billingClientPurchase.purchaseTime.compareTo(a.billingClientPurchase.purchaseTime));
+    return subs.firstOrNull;
+  }
+
   static Future<bool> buy(String id) async {
     final d = products.value[id];
     if (d == null) {
@@ -149,26 +162,28 @@ class Purchase {
     status.value = 'pending';
     // 자동 갱신 구독도 이 호출로 산다(in_app_purchase 는 구독·비소모성을 같은 경로로 처리).
     try {
-      final ok = await InAppPurchase.instance.buyNonConsumable(purchaseParam: _param(d));
+      // 안드로이드: 이 언어의 다른 기간 구독이 살아 있으면 그 구독을 「바꾸는」 것으로 산다 — 두 구독이 겹쳐 결제되지 않게.
+      // 살아 있는지는 사기 직전에 Play 에 묻는다(기억해 둔 목록은 복원이 안 됐거나 이미 바꾼 뒤면 틀림, 12-25).
+      GooglePlayPurchaseDetails? old;
+      if (!kIsWeb && Platform.isAndroid && isLangSub(id)) {
+        final past = await InAppPurchase.instance.getPlatformAddition<InAppPurchaseAndroidPlatformAddition>().queryPastPurchases().timeout(const Duration(seconds: 10));
+        if (past.error != null) {
+          status.value = 'error'; // 옛 구독이 있는지 모르는 채로 새 구독을 팔지 않는다
+          return false;
+        }
+        old = subToReplace(id, past.pastPurchases);
+      }
+      final ok = await InAppPurchase.instance.buyNonConsumable(
+          purchaseParam: old == null
+              ? PurchaseParam(productDetails: d)
+              : GooglePlayPurchaseParam(
+                  productDetails: d, changeSubscriptionParam: ChangeSubscriptionParam(oldPurchaseDetails: old, replacementMode: ReplacementMode.withTimeProration)));
       if (!ok) status.value = 'error';
       return ok;
     } catch (_) {
       status.value = 'error'; // 스토어 호출 예외 — 'pending' 에 멈추지 않게(외부 리뷰 12-13)
       return false;
     }
-  }
-
-  /// 안드로이드에서 다른 기간의 언어 구독을 이미 쓰고 있으면 그 구독을 넘겨 「교체」로 산다(두 구독이 같이 결제되지 않게).
-  static PurchaseParam _param(ProductDetails d) {
-    if (!kIsWeb && Platform.isAndroid && d.id.startsWith('lang_') && (plan(d.id)?.months ?? 0) > 0) {
-      for (final o in _androidSubs) {
-        if (o.productID != d.id) {
-          return GooglePlayPurchaseParam(
-              productDetails: d, changeSubscriptionParam: ChangeSubscriptionParam(oldPurchaseDetails: o, replacementMode: ReplacementMode.withTimeProration));
-        }
-      }
-    }
-    return PurchaseParam(productDetails: d);
   }
 
   /// 구매 복원(스토어 심사 요구). 결과는 [status] 로: 'restored' 또는 'nothing'.
@@ -211,10 +226,6 @@ class Purchase {
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
           if (id != null) {
-            if (!kIsWeb && Platform.isAndroid && pd is GooglePlayPurchaseDetails && id.startsWith('lang_') && !id.endsWith('_life')) {
-              _androidSubs.removeWhere((x) => x.productID == pd.productID);
-              _androidSubs.add(pd);
-            }
             final exp = await _grant(id, pd);
             final live = exp == 0 || exp > DateTime.now().millisecondsSinceEpoch;
             if (pd.status == PurchaseStatus.purchased) {
@@ -231,7 +242,8 @@ class Purchase {
     }
   }
 
-  static int _expiry(String id, PurchaseDetails pd) {
+  @visibleForTesting
+  static int expiryOf(String id, PurchaseDetails pd) {
     final months = plan(id)?.months ?? (id.endsWith('_1m') ? 1 : id.endsWith('_3m') ? 3 : id.endsWith('_1y') ? 12 : 0);
     if (months == 0) return 0;
     final t = DateTime.fromMillisecondsSinceEpoch(int.tryParse(pd.transactionDate ?? '') ?? DateTime.now().millisecondsSinceEpoch);
@@ -239,7 +251,7 @@ class Purchase {
     // 안드로이드 Play 는 지금 살아 있는 구독만 돌려주는데 거래 시각은 첫 구매 그대로다 — 자동 갱신된 구독이
     // 「첫 구매 + 기간」으로 닫히지 않게, 스토어가 돌려준 구독은 지금부터 3일을 보장하고 앱을 켤 때마다(조용한 복원) 늘린다.
     // 최종 판단은 서버(계정 이용권). (외부 리뷰 12-13 「거래 시각 + 기간으로 계산하지 않기」)
-    if (!kIsWeb && Platform.isAndroid) {
+    if (pd is GooglePlayPurchaseDetails) {
       final floor = DateTime.now().add(const Duration(days: 3)).millisecondsSinceEpoch;
       return byDate > floor ? byDate : floor;
     }
@@ -248,7 +260,7 @@ class Purchase {
 
   /// 이용권을 기록하고 그 기한(ms, 평생 0)을 돌려준다.
   static Future<int> _grant(String id, PurchaseDetails pd) async {
-    final exp = _expiry(id, pd);
+    final exp = expiryOf(id, pd);
     final cur = owned.value[id];
     final keep = cur != null && (cur == 0 || (exp != 0 && cur > exp)); // 더 긴 기한이 있으면 유지
     if (!keep) owned.value = {...owned.value, id: exp};

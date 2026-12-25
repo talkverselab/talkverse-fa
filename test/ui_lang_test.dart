@@ -97,4 +97,29 @@ void main() {
     expect(bad, isEmpty);
     UiLang.apply('{"s":{}}');
   });
+
+  test('실제 번역 묶음 21개로: 💡·✎ 를 붙인 회화 메모가 모두 옮겨진다', () {
+    final content = Directory('build/i18n_content');
+    final notes = <String>{
+      for (final f in Directory('assets/data/dialogues').listSync(recursive: true).whereType<File>().where((f) => RegExp(r'/R\d/[a-z]+/[^/]+\.json$').hasMatch(f.path)))
+        for (final t in (json.decode(f.readAsStringSync()) as Map)['turns'] as List)
+          if ('${t['note'] ?? ''}'.isNotEmpty) '${t['note']}',
+    };
+    final bad = <String>[];
+    for (final l in UiLang.langs.where((l) => l.$1 != 'ko')) {
+      final c = File('${content.path}/${l.$1}.json').readAsStringSync(), s = (json.decode(c) as Map)['s'] as Map;
+      final ui = (json.decode(File('assets/data/i18n/${l.$1}.json').readAsStringSync()) as Map)['s'] as Map, hangul = RegExp('[가-힣]');
+      UiLang.code = l.$1;
+      UiLang.apply(File('assets/data/i18n/${l.$1}.json').readAsStringSync());
+      UiLang.apply(c, add: true);
+      for (final n in notes) {
+        for (final p in ['', '💡 ', '✎ ']) {
+          if (tr('$p$n') != '$p${ui[n] ?? s[n] ?? n}' || hangul.hasMatch(tr('$p$n'))) bad.add('${l.$1} $p$n → ${tr('$p$n')}');
+        }
+      }
+    }
+    expect(notes.length, greaterThan(1000));
+    expect(bad, isEmpty);
+    UiLang.apply('{"s":{}}');
+  }, skip: Directory('build/i18n_content').existsSync() ? false : 'tools/i18n/pack_content.py 를 먼저 돌릴 것');
 }

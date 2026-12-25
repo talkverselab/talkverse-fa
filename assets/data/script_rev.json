@@ -146,9 +146,9 @@
 "sentences/fa_l0_bundles.json": "59246e217110",
 "sentences/fa_l0_sentences.json": "5b932ea72aa9",
 "sentences/fa_l0_situations.json": "ae3890ef6a3b",
-"sentences/fa_l0_words.json": "a4beeaa40cf1",
-"vocab/episode_words.json": "ff80f7d078c4",
+"sentences/fa_l0_words.json": "9eaff2cc67ca",
+"vocab/episode_words.json": "0bb6bd02a222",
 "vocab/turn_lemmas.json": "ea797b7b5e31"
 },
-"rev": 35
+"rev": 36
 }

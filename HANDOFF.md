@@ -2,7 +2,9 @@
 
 ## 12-25 빌드 67 — Zealot 에 올림(world 계정에서 재개)
 1. **빌드 67**(앱 코드 b3d847b, 원고 rev 32) https://apps.talkverse.uk/O2wYW/1542 — 서명 확인함, 폰 설치 확인은 아직. 빌드 뒤 `flutter clean` 함. `android/gradle.properties` 두 줄은 Flutter 가 빌드 때 저절로 넣은 것.
-2. 남음: 아이폰(uk 가 알릴 때 같은 커밋으로) · PC 백업(PC 재개 뒤, APK 는 Zealot 에서 받기). 다음 빌드는 68 부터 — CI 실행 번호가 다음에 67 이라 CI 빌드를 쓰면 번호가 겹침.
+2. 남음: PC 백업(PC 재개 뒤, APK 는 Zealot 에서 받기). 다음 빌드는 68 부터 — CI 실행 번호가 다음에 67 이라 CI 빌드를 쓰면 번호가 겹침.
+- 다음에 번역 묶음을 올릴 때 `data/i18n/content_tr/*/ess_00.json` 의 옛 문장 2개(「4, 3, 9, 0. 끝.」「4, 3, 9, 0. 지금 걸어 볼게.」)를 함께 빼기(uk). tv_01 번호는 지금대로 확정(021 + 일곱 자리).
+- **아이폰 TestFlight 2612251817**(12-25 18:20 올림, 커밋 cf002d4 = 앱 코드 b3d847b 와 같음, 원고 rev 32) — Apple 처리·기기 설치는 확인 안 함. 심사 제출 안 함. PC 백업 없음(`tools/ios_release.sh --no-backup`, IPA 는 지움).
 3. 기다리는 것: 녹음(`~/talkverse/READY/rerecord/fa.tsv`, PC 재개 뒤 uk 차례) · 새 낱말 그림(uk). 보류 5줄(tv_02 8 · tv_04 9 · tv_05 11·12·14)은 음성과 함께 올림.
 - 화면 목록(`tool/usage_catalog.json`) 160개로 다시 냄(회화 120편, 필수 회화 10편 포함) — 서버 올리기는 uk.
 - 서버 원고 rev 32. 서버 읽기·쓰기는 바로, 지우기만 uk · 물을 것은 고르는 창 + 알림 · 번역은 Opus 5.6(`claude -p`).

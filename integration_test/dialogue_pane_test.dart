@@ -2,7 +2,7 @@
 // 실행: python3 tools/pane_shots.py <아이패드 UDID> <출력폴더> integration_test/dialogue_pane_test.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:persian_universe/core/l10n.dart';
+import 'package:persian_universe/core/ui_lang.dart';
 import 'package:persian_universe/data/db/app_database.dart';
 import 'package:persian_universe/data/db/seed_loader.dart';
 import 'package:persian_universe/main.dart';
@@ -37,7 +37,7 @@ void main() {
     appDb = AppDatabase();
     await SeedLoader(appDb).seedIfNeeded();
     await KoReadingPrefs.load();
-    await AppLangPrefs.load();
+    await UiLang.set('ko');
     await LearnerPrefs.load();
     await AchievementService.instance.load();
     await t.pumpWidget(const PersianUniverseApp());

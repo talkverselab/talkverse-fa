@@ -19,6 +19,9 @@
   "A": "{name}",
   "B": "نگار"
  },
+ "speakers_ko": {
+  "B": "네가르"
+ },
  "register": "casual",
  "twist": 11,
  "twist_type": "reveal",

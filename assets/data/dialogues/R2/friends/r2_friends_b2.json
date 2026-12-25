@@ -19,6 +19,10 @@
     "B": "رضا",
     "C": "سارا"
   },
+  "speakers_ko": {
+    "B": "레자",
+    "C": "사라"
+  },
   "register": "casual",
   "twist": 7,
   "twist_type": "slip",

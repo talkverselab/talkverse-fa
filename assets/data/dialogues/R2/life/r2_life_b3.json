@@ -18,7 +18,11 @@
   "speakers": {
     "A": "{name}",
     "B": "آرش",
-    "C": "خانم"
+    "C": "پروین"
+  },
+  "speakers_ko": {
+    "B": "아라시",
+    "C": "파르빈"
   },
   "register": "casual",
   "twist": 9,

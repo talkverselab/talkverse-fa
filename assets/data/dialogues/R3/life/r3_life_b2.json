@@ -18,7 +18,11 @@
   "speakers": {
     "A": "{name}",
     "B": "آرش",
-    "C": "افسر"
+    "C": "پویا"
+  },
+  "speakers_ko": {
+    "B": "아라시",
+    "C": "푸야"
   },
   "register": "mixed",
   "twist": 9,

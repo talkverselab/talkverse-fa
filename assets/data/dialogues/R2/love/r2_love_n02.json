@@ -18,6 +18,9 @@
   "A": "{name}",
   "B": "سارا"
  },
+ "speakers_ko": {
+  "B": "사라"
+ },
  "register": "casual",
  "twist": 9,
  "twist_type": "reveal",

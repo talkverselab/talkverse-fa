@@ -6,6 +6,7 @@ import 'package:flutter/services.dart' show AssetManifest, rootBundle;
 
 import '../core/embed_env.dart';
 import '../core/prefs.dart';
+import '../core/ui_lang.dart';
 import 'learner_prefs.dart';
 import 'script_sync.dart';
 
@@ -87,6 +88,7 @@ class Dialogue {
   final String emoji;
   final String scene;
   final Map<String, String> speakers;
+  final Map<String, String> speakersKo; // 화자 이름의 한글(편 파일의 `speakers_ko`) — 이름표를 화면 언어로 보일 때 번역 열쇠(12-25)
   final Map<String, String> genders;
   final List<String> expressions;
   final List<DialogueTurn> turns;
@@ -111,6 +113,7 @@ class Dialogue {
     this.free,
     this.goal = '',
     this.series = '',
+    this.speakersKo = const {},
   });
 
   /// 새 편 파일(`R<n>/<주제>/<편 id>.json`). 화자 성별은 편 `cast` 목소리 이름으로(없으면 학습자 설정).
@@ -125,6 +128,7 @@ class Dialogue {
       emoji: j['emoji'] as String? ?? '💬',
       scene: j['scene'] as String? ?? '',
       speakers: sp,
+      speakersKo: ((j['speakers_ko'] as Map?) ?? const {}).map((k, v) => MapEntry('$k', '$v')),
       genders: {for (final e in cast.entries) if (kVoiceGender[e.value] != null) e.key: kVoiceGender[e.value]!},
       expressions: ((j['expressions'] as List?) ?? const []).map((e) => '$e').toList(),
       turns: ((j['turns'] as List?) ?? const []).map((t) => DialogueTurn.fromL1(t as Map<String, dynamic>)).toList(),
@@ -135,10 +139,15 @@ class Dialogue {
     );
   }
 
-  /// 화자 표시 이름. `{name}` 자리는 학습자 이름(없으면 「나」).
+  /// 화자 표시 이름 — 화면 언어로(번역이 없으면 페르시아어 이름). `{name}` 자리는 학습자 이름(없으면 「나」).
   String speakerName(String sp) {
     final raw = speakers[sp] ?? sp;
     if (raw.contains('{name}')) return LearnerPrefs.name.value.isNotEmpty ? LearnerPrefs.name.value : tr('화자@나');
+    final ko = speakersKo[sp] ?? '';
+    if (ko.isNotEmpty) {
+      final shown = UiLang.tr(ko);
+      if (UiLang.code == 'ko' || shown != ko) return shown;
+    }
     return raw.replaceAll(RegExp(r'[{}]'), '');
   }
 

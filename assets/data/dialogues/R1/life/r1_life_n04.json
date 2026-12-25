@@ -16,7 +16,10 @@
  "where": "과일 가게",
  "speakers": {
   "A": "{name}",
-  "B": "خانم"
+  "B": "زهرا"
+ },
+ "speakers_ko": {
+  "B": "자흐라"
  },
  "register": "polite",
  "twist": 6,

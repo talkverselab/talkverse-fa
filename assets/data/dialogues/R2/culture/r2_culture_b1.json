@@ -18,7 +18,11 @@
   "speakers": {
     "A": "{name}",
     "B": "نگار",
-    "C": "خانم"
+    "C": "شیرین"
+  },
+  "speakers_ko": {
+    "B": "네가르",
+    "C": "시린"
   },
   "register": "mixed",
   "twist": 9,

@@ -19,6 +19,10 @@
   "B": "سارا",
   "C": "نگار"
  },
+ "speakers_ko": {
+  "B": "사라",
+  "C": "네가르"
+ },
  "register": "casual",
  "twist": 14,
  "twist_type": "emotion",

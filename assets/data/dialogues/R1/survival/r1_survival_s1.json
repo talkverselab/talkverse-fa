@@ -17,7 +17,10 @@
   "where": "동네 슈퍼",
   "speakers": {
     "A": "{name}",
-    "B": "مغازه‌دار"
+    "B": "علی"
+  },
+  "speakers_ko": {
+    "B": "알리"
   },
   "register": "polite",
   "twist": 5,

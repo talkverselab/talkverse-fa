@@ -19,6 +19,9 @@
   "A": "{name}",
   "B": "رضا"
  },
+ "speakers_ko": {
+  "B": "레자"
+ },
  "register": "casual",
  "twist": 12,
  "twist_type": "reveal",

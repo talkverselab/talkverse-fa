@@ -16,7 +16,10 @@
   "where": "옛 동네 골목",
   "speakers": {
     "A": "{name}",
-    "B": "پیرمرد"
+    "B": "حسن"
+  },
+  "speakers_ko": {
+    "B": "하산"
   },
   "register": "polite",
   "twist": 4,

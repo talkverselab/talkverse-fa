@@ -18,7 +18,11 @@
   "speakers": {
     "A": "{name}",
     "B": "آرش",
-    "C": "دکتر"
+    "C": "امیر"
+  },
+  "speakers_ko": {
+    "B": "아라시",
+    "C": "아미르"
   },
   "register": "polite",
   "twist": 9,

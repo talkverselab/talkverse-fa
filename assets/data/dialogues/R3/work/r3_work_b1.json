@@ -19,6 +19,10 @@
     "B": "رضا",
     "C": "آقای کریمی"
   },
+  "speakers_ko": {
+    "B": "레자",
+    "C": "카리미 씨"
+  },
   "register": "polite",
   "twist": 10,
   "twist_type": "chaos",

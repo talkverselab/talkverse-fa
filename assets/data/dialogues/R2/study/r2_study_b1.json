@@ -17,7 +17,11 @@
   "speakers": {
     "A": "{name}",
     "B": "رضا",
-    "C": "استاد"
+    "C": "احمد"
+  },
+  "speakers_ko": {
+    "B": "레자",
+    "C": "아흐마드"
   },
   "register": "mixed",
   "twist": 8,

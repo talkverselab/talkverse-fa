@@ -17,7 +17,11 @@
   "speakers": {
     "A": "{name}",
     "B": "سارا",
-    "C": "رئیس کمیته"
+    "C": "جلال"
+  },
+  "speakers_ko": {
+    "B": "사라",
+    "C": "잘랄"
   },
   "register": "mixed",
   "twist": 12,

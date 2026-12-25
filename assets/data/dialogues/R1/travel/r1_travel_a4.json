@@ -16,7 +16,10 @@
   "where": "공원 분수 앞",
   "speakers": {
     "A": "{name}",
-    "B": "خانم"
+    "B": "لیلا"
+  },
+  "speakers_ko": {
+    "B": "레일라"
   },
   "register": "polite",
   "twist": 6,

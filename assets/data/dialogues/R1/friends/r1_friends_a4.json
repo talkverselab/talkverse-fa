@@ -18,6 +18,9 @@
     "A": "{name}",
     "B": "سارا"
   },
+  "speakers_ko": {
+    "B": "사라"
+  },
   "register": "mixed",
   "twist": 6,
   "twist_type": "emotion",

@@ -19,7 +19,11 @@
   "speakers": {
     "A": "{name}",
     "B": "نگار",
-    "C": "کتاب‌فروش"
+    "C": "فرهاد"
+  },
+  "speakers_ko": {
+    "B": "네가르",
+    "C": "파르하드"
   },
   "register": "casual",
   "twist": 12,

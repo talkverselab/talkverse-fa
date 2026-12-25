@@ -18,6 +18,9 @@
   "A": "{name}",
   "B": "کریمی"
  },
+ "speakers_ko": {
+  "B": "카리미"
+ },
  "register": "polite",
  "twist": 6,
  "twist_type": "reveal",

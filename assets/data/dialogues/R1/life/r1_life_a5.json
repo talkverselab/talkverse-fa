@@ -17,7 +17,10 @@
   "where": "집, 전화",
   "speakers": {
     "A": "{name}",
-    "B": "تعمیرکار"
+    "B": "محسن"
+  },
+  "speakers_ko": {
+    "B": "모흐센"
   },
   "register": "polite",
   "twist": 8,

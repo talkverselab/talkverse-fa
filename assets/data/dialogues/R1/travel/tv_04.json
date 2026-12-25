@@ -16,7 +16,10 @@
  "where": "시장 주스 가게",
  "speakers": {
   "A": "{name}",
-  "B": "فروشنده"
+  "B": "اکبر"
+ },
+ "speakers_ko": {
+  "B": "아크바르"
  },
  "register": "polite",
  "twist": 10,

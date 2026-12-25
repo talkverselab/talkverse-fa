@@ -16,7 +16,10 @@
   "where": "회사 면접실",
   "speakers": {
     "A": "{name}",
-    "B": "مدیر"
+    "B": "کاوه"
+  },
+  "speakers_ko": {
+    "B": "카베"
   },
   "register": "polite",
   "twist": 7,

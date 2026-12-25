@@ -16,7 +16,10 @@
   "where": "버스 터미널",
   "speakers": {
     "A": "{name}",
-    "B": "راننده"
+    "B": "مهدی"
+  },
+  "speakers_ko": {
+    "B": "메흐디"
   },
   "register": "polite",
   "twist": 5,

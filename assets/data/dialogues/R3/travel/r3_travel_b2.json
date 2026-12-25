@@ -17,7 +17,11 @@
   "speakers": {
     "A": "{name}",
     "B": "سارا",
-    "C": "صاحبخانه"
+    "C": "معصومه"
+  },
+  "speakers_ko": {
+    "B": "사라",
+    "C": "마수메"
   },
   "register": "mixed",
   "twist": 9,

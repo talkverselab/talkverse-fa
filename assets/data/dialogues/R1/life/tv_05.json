@@ -18,6 +18,9 @@
   "A": "{name}",
   "B": "آقای کریمی"
  },
+ "speakers_ko": {
+  "B": "카리미 씨"
+ },
  "register": "polite",
  "twist": 14,
  "twist_type": "reveal",

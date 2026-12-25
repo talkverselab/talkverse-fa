@@ -18,7 +18,11 @@
   "speakers": {
     "A": "{name}",
     "B": "نگار",
-    "C": "پیرمرد"
+    "C": "یوسف"
+  },
+  "speakers_ko": {
+    "B": "네가르",
+    "C": "유세프"
   },
   "register": "casual",
   "twist": 7,

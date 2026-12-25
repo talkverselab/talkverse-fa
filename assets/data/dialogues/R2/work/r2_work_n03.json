@@ -18,6 +18,9 @@
   "A": "{name}",
   "B": "خانم محمدی"
  },
+ "speakers_ko": {
+  "B": "모함마디 씨"
+ },
  "register": "polite",
  "twist": 8,
  "twist_type": "reveal",

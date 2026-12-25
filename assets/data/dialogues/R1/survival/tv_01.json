@@ -19,6 +19,10 @@
   "B": "نگار",
   "C": "آرش"
  },
+ "speakers_ko": {
+  "B": "네가르",
+  "C": "아라시"
+ },
  "register": "casual",
  "twist": 10,
  "twist_type": "reveal",

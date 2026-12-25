@@ -20,6 +20,11 @@
     "C": "سارا",
     "D": "رضا"
   },
+  "speakers_ko": {
+    "B": "네가르",
+    "C": "사라",
+    "D": "레자"
+  },
   "register": "casual",
   "twist": 7,
   "twist_type": "chaos",

@@ -17,7 +17,11 @@
   "speakers": {
     "A": "{name}",
     "B": "سارا",
-    "C": "خانم"
+    "C": "اکرم"
+  },
+  "speakers_ko": {
+    "B": "사라",
+    "C": "아크람"
   },
   "register": "casual",
   "twist": 8,

@@ -17,7 +17,10 @@
   "where": "동네 길가",
   "speakers": {
     "A": "{name}",
-    "B": "خانم"
+    "B": "فاطمه"
+  },
+  "speakers_ko": {
+    "B": "파테메"
   },
   "register": "polite",
   "twist": 7,

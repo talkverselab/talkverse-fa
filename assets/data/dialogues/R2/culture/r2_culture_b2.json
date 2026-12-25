@@ -18,7 +18,11 @@
   "speakers": {
     "A": "{name}",
     "B": "نگار",
-    "C": "کتاب‌فروش"
+    "C": "محمود"
+  },
+  "speakers_ko": {
+    "B": "네가르",
+    "C": "마흐무드"
   },
   "register": "mixed",
   "twist": 8,

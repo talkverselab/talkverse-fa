@@ -17,7 +17,10 @@
   "where": "집 앞 계단",
   "speakers": {
     "A": "{name}",
-    "B": "صاحب‌خانه"
+    "B": "مریم"
+  },
+  "speakers_ko": {
+    "B": "마리암"
   },
   "register": "mixed",
   "twist": 7,

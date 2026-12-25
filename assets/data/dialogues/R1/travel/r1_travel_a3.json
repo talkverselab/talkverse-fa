@@ -16,7 +16,10 @@
   "where": "호텔 접수대",
   "speakers": {
     "A": "{name}",
-    "B": "هتل‌دار"
+    "B": "سعید"
+  },
+  "speakers_ko": {
+    "B": "사이드"
   },
   "register": "polite",
   "twist": 5,

@@ -17,7 +17,10 @@
  "where": "옛 시장 카펫 가게",
  "speakers": {
   "A": "{name}",
-  "B": "خانم"
+  "B": "سمیرا"
+ },
+ "speakers_ko": {
+  "B": "사미라"
  },
  "register": "polite",
  "twist": 12,

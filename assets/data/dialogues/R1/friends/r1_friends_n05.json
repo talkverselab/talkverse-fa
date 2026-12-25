@@ -19,6 +19,9 @@
   "A": "{name}",
   "B": "آرش"
  },
+ "speakers_ko": {
+  "B": "아라시"
+ },
  "register": "casual",
  "twist": 6,
  "twist_type": "reveal",

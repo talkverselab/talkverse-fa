@@ -17,7 +17,11 @@
   "speakers": {
     "A": "{name}",
     "B": "سارا",
-    "C": "گارسون"
+    "C": "کامران"
+  },
+  "speakers_ko": {
+    "B": "사라",
+    "C": "캄란"
   },
   "register": "casual",
   "twist": 10,

@@ -27,7 +27,7 @@ for r in csv.DictReader(open(ART, encoding='utf-8')):
     cum += n
     out.append([rank, word, r['pos'], '', r['ko'], round(n / total * 100, 4), round(cum / total * 100, 2), r['level'], '', r['reading']])
 top = {r[1] for r in out}
-HIDE = {l.strip() for l in open('tools/freq/hide_12plus_fa.txt', encoding='utf-8') if l.strip() and not l.startswith('#')}  # 12+ 숨김
+HIDE = {l.strip() for f in ('hide_12plus_fa.txt', 'hide_names_fa.txt') for l in open('tools/freq/' + f, encoding='utf-8') if l.strip() and not l.startswith('#')}  # 12+ 숨김
 with open(TOP, 'w', encoding='utf-8', newline='') as f:
     w = csv.writer(f, lineterminator='\n')
     w.writerow(HEAD)

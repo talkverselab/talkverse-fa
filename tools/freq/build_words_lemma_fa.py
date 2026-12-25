@@ -24,7 +24,7 @@ for i, r in enumerate(rows[:ENDS[-1][0]]):
     out.append([rank, w, 'x' if excl else o.get('pos', ''), '', ko, round(int(r['freq']) / tot * 100, 4), round(cum / tot * 100, 2), next(k for e, k in ENDS if rank <= e), '', rd])
 top = {r[1] for r in out}
 extra = [r for r in old.values() if int(r['rank']) > 3000 and r['word'] not in top]
-HIDE = {l.strip() for l in open('tools/freq/hide_12plus_fa.txt', encoding='utf-8') if l.strip() and not l.startswith('#')}  # 12+ 숨김
+HIDE = {l.strip() for f in ('hide_12plus_fa.txt', 'hide_names_fa.txt') for l in open('tools/freq/' + f, encoding='utf-8') if l.strip() and not l.startswith('#')}  # 12+ 숨김
 with open(TOP, 'w', encoding='utf-8', newline='') as f:
     w = csv.writer(f, lineterminator='\n')
     w.writerow(HEAD); w.writerows(r for r in out if r[1] not in HIDE); w.writerows([r[h] for h in HEAD] for r in extra if r['word'] not in HIDE)

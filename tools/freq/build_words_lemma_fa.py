@@ -15,7 +15,7 @@ add = {a: (b, c) for a, b, c in (l.rstrip('\n').split('\t') for l in open('tools
 tot = sum(int(r['freq']) for r in rows)
 out, cum = [], 0
 for i, r in enumerate(rows[:ENDS[-1][0]]):
-    rank, w = i + 1, r['word']
+    rank, w = i + 1, {'تاختن': 'تازه'}.get(r['word'], r['word'])   # تازه(방금)가 «질주하다» 로 잘못 풀린 것
     cum += int(r['freq'])
     o = old.get(w, {})
     ko, rd = add.get(w, (o.get('ko', ''), o.get('rd', '')))
@@ -24,7 +24,7 @@ for i, r in enumerate(rows[:ENDS[-1][0]]):
     out.append([rank, w, 'x' if excl else o.get('pos', ''), '', ko, round(int(r['freq']) / tot * 100, 4), round(cum / tot * 100, 2), next(k for e, k in ENDS if rank <= e), '', rd])
 top = {r[1] for r in out}
 extra = [r for r in old.values() if int(r['rank']) > 3000 and r['word'] not in top]
-HIDE = {l.strip() for f in ('hide_12plus_fa.txt', 'hide_names_fa.txt') for l in open('tools/freq/' + f, encoding='utf-8') if l.strip() and not l.startswith('#')}  # 12+ 숨김
+HIDE = {l.strip() for f in ('hide_12plus_fa.txt', 'hide_names_fa.txt', 'hide_fragments_fa.txt') for l in open('tools/freq/' + f, encoding='utf-8') if l.strip() and not l.startswith('#')}  # 12+ 숨김
 with open(TOP, 'w', encoding='utf-8', newline='') as f:
     w = csv.writer(f, lineterminator='\n')
     w.writerow(HEAD); w.writerows(r for r in out if r[1] not in HIDE); w.writerows([r[h] for h in HEAD] for r in extra if r['word'] not in HIDE)

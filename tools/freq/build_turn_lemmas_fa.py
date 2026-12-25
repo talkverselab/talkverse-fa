@@ -12,8 +12,12 @@ for r in csv.DictReader(open('assets/data/freq/lang_es_top.csv', encoding='utf-8
     if r['pos'] not in ('x', 'particle') and not r['ko'].startswith('제외'): known.setdefault(r['word'], 1)
 for w in json.load(open('assets/data/vocab/episode_words.json', encoding='utf-8'))['words']: known.setdefault(w, 1)
 WORD = re.compile(r'(?:(?![،؛؟])[؀-ۿ‌])+')   # 앱 TappablePersianText 와 같은 낱말 자르기
+# 기본형 풀이가 틀리는 입말 꼴 → 맞는 기본형
+FIX = {'تازه': 'تازه', 'جون': 'جون', 'کاری': 'کار', 'کارم': 'کار', 'خوابم': 'خواب', 'پیدات': 'پیدا', 'بیارم': 'آوردن', 'بیارید': 'آوردن', 'میارید': 'آوردن', 'میارم': 'آوردن', 'می‌گذره': 'گذشتن', 'ببندش': 'بستن',
+       'باهام': 'با', 'باهات': 'با', 'باهاش': 'با', 'باهاتون': 'با', 'برمی‌گردیم': 'برگشتن'}
 def base(w):
     if w.startswith('بابا'): return 'بابا'   # بابام(우리 아빠)이 باب 으로 잘못 풀린다
+    if w in FIX: return FIX[w]
     for x in analyse(w):
         for y in (M.resolve(x) or [x]):
             if y in known and not y.startswith('-') and not y.endswith('-'): return y

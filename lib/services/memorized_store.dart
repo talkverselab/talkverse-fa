@@ -14,10 +14,13 @@ class MemorizedStore {
   static final ValueNotifier<int> version = ValueNotifier(0);
   static bool _loaded = false;
 
+  /// 단어표에서 철자를 고친 낱말(옛 글자 → 새 글자) — 외운 기록이 이어지게(12-26).
+  static const _renamed = {'گدشتن': 'گذشتن', 'بزار': 'بذار'};
+
   static Future<void> load() async {
     if (_loaded) return;
     final p = await Prefs.getInstance();
-    _set.addAll(p.getStringList(_key) ?? const []);
+    _set.addAll([for (final w in p.getStringList(_key) ?? const <String>[]) _renamed[w] ?? w]);
     _loaded = true;
     version.value++;
   }

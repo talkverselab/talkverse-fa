@@ -61,8 +61,8 @@
 "dialogues/R2/friends/r2_friends_b1.json": "82abd213d4c0",
 "dialogues/R2/friends/r2_friends_b2.json": "dd3b551e2755",
 "dialogues/R2/friends/r2_friends_b3.json": "dfb21ea5f118",
-"dialogues/R2/friends/r2_friends_n01.json": "94ae8a423fd9",
-"dialogues/R2/friends/r2_friends_n02.json": "83d60d4374bf",
+"dialogues/R2/friends/r2_friends_n01.json": "f025796033c2",
+"dialogues/R2/friends/r2_friends_n02.json": "c2af3634785c",
 "dialogues/R2/friends/r2_friends_n03.json": "fe1b21a1a368",
 "dialogues/R2/friends/r2_friends_n04.json": "bd8517ce721c",
 "dialogues/R2/friends/r2_friends_n05.json": "fa45afa2c090",
@@ -76,7 +76,7 @@
 "dialogues/R2/life/r2_life_b3.json": "939555055dcb",
 "dialogues/R2/life/r2_life_n01.json": "8ac7a239cd13",
 "dialogues/R2/life/r2_life_n02.json": "551eb27cb019",
-"dialogues/R2/life/r2_life_n03.json": "26674eabbb1e",
+"dialogues/R2/life/r2_life_n03.json": "43ff7571768a",
 "dialogues/R2/life/r2_life_n04.json": "77dcd5c5b14a",
 "dialogues/R2/life/r2_life_n05.json": "011e3a8297bf",
 "dialogues/R2/life/r2_life_n06.json": "5dc46f1798ed",
@@ -85,7 +85,7 @@
 "dialogues/R2/love/r2_love_b1.json": "99915d86bcef",
 "dialogues/R2/love/r2_love_b2.json": "a83e775686fd",
 "dialogues/R2/love/r2_love_b3.json": "2335fa1cc370",
-"dialogues/R2/love/r2_love_n01.json": "27314010e545",
+"dialogues/R2/love/r2_love_n01.json": "5cad2ecd5035",
 "dialogues/R2/love/r2_love_n02.json": "8121afe9d8c1",
 "dialogues/R2/love/r2_love_n03.json": "aa96ee14dd60",
 "dialogues/R2/love/r2_love_n04.json": "73d3a0487352",
@@ -103,7 +103,7 @@
 "dialogues/R2/work/r2_work_b1.json": "a0b7e6a54e4d",
 "dialogues/R2/work/r2_work_b3.json": "5132a75ecd2e",
 "dialogues/R2/work/r2_work_n01.json": "9249543ddd15",
-"dialogues/R2/work/r2_work_n02.json": "77edc9b46478",
+"dialogues/R2/work/r2_work_n02.json": "6f0f00c044b7",
 "dialogues/R2/work/r2_work_n03.json": "a6fc8dfa74e2",
 "dialogues/R3/culture/r3_culture_b1.json": "cf899a116bc8",
 "dialogues/R3/culture/r3_culture_b2.json": "f1ec67363cda",
@@ -146,9 +146,9 @@
 "sentences/fa_l0_bundles.json": "59246e217110",
 "sentences/fa_l0_sentences.json": "5b932ea72aa9",
 "sentences/fa_l0_situations.json": "ae3890ef6a3b",
-"sentences/fa_l0_words.json": "adedb28b275c",
-"vocab/episode_words.json": "e3ee9ab386f5",
-"vocab/turn_lemmas.json": "f9b5c1cdbbe0"
+"sentences/fa_l0_words.json": "a4beeaa40cf1",
+"vocab/episode_words.json": "ff80f7d078c4",
+"vocab/turn_lemmas.json": "ea797b7b5e31"
 },
-"rev": 34
+"rev": 35
 }

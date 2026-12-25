@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:persian_universe/core/tr_text.dart' as tt;
 import 'package:flutter_test/flutter_test.dart';
@@ -63,5 +66,35 @@ void main() {
     expect(UiLang.code, 'ja');
     expect(UiLang.chosen, isTrue);
     expect(t.takeException(), isNull);
+  });
+
+  test('뜻으로 찾기: 한국어 뜻과 화면에 보이는 뜻 모두에서', () {
+    expect(UiLang.meaningHas('회사 · 기업', '기업'), isTrue);
+    UiLang.code = 'en';
+    UiLang.apply('{"s":{"회사 · 기업":"Company · firm"}}');
+    expect(UiLang.meaningHas('회사 · 기업', 'company'), isTrue);
+    expect(UiLang.meaningHas('회사 · 기업', 'FIRM'), isTrue);
+    expect(UiLang.meaningHas('회사 · 기업', 'office'), isFalse);
+    UiLang.apply('{"s":{}}');
+  });
+
+  test('앞에 기호·그림 글자를 붙인 회화 메모와 제목도 옮겨진다', () {
+    UiLang.code = 'en';
+    final notes = <String>{}, titles = <String>{};
+    for (final f in Directory('assets/data/dialogues').listSync(recursive: true).whereType<File>().where((f) => RegExp(r'/R\d/[a-z]+/[^/]+\.json$').hasMatch(f.path))) {
+      final d = json.decode(f.readAsStringSync()) as Map<String, dynamic>;
+      titles.add('${d['emoji']} |${d['title']}');
+      for (final t in d['turns'] as List) {
+        if ('${t['note'] ?? ''}'.isNotEmpty) notes.add('${t['note']}');
+      }
+    }
+    UiLang.apply(json.encode({'s': {for (final n in notes) n: 'T:${n.hashCode}', for (final t in titles) t.split('|')[1]: 'T:${t.split('|')[1].hashCode}'}}));
+    final bad = [
+      for (final n in notes) for (final p in ['💡 ', '✎ ']) if (tr('$p$n') != '$p${tr(n)}') '$p$n',
+      for (final t in titles) if (tr(t.replaceFirst('|', '')) != '${t.split('|')[0]}${tr(t.split('|')[1])}') t,
+    ];
+    expect(notes.length, greaterThan(500));
+    expect(bad, isEmpty);
+    UiLang.apply('{"s":{}}');
   });
 }

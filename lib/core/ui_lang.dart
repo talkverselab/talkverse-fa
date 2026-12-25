@@ -177,6 +177,12 @@ class UiLang {
   static final _lead = RegExp(r'^([^\p{L}\p{N}"“]+)(.+)$', unicode: true, dotAll: true);
   static String _plain(String ko) => ko.replaceFirst(_ctx, '');
 
+  /// 뜻으로 찾기 — 한국어 뜻뿐 아니라 지금 화면에 보이는 말에서도 찾는다(대소문자 무시, 12-26).
+  static bool meaningHas(String ko, String query) {
+    final q = query.trim().toLowerCase();
+    return ko.toLowerCase().contains(q) || (code != 'ko' && tr(ko).toLowerCase().contains(q));
+  }
+
   /// 한국어 문장을 고른 화면 언어로. 표에 없으면 그대로.
   static String tr(String ko) {
     if (ko.isEmpty || !_hangul.hasMatch(ko)) return ko;

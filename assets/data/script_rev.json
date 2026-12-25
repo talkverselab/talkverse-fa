@@ -2,7 +2,7 @@
 "files": {
 "dialogues/R1/culture/r1_culture_a1.json": "94d0015431fd",
 "dialogues/R1/culture/r1_culture_a2.json": "bc02a643bbcd",
-"dialogues/R1/culture/r1_culture_a3.json": "a06d916725cb",
+"dialogues/R1/culture/r1_culture_a3.json": "2f689a4f520f",
 "dialogues/R1/culture/r1_culture_a4.json": "e9591733e776",
 "dialogues/R1/friends/r1_friends_a1.json": "f81651645f7e",
 "dialogues/R1/friends/r1_friends_a2.json": "19390775b4b2",
@@ -57,7 +57,7 @@
 "dialogues/R1/work/r1_work_n02.json": "31edf9fc9685",
 "dialogues/R1/work/r1_work_n03.json": "10df90015678",
 "dialogues/R2/culture/r2_culture_b1.json": "6a89fdd88a3c",
-"dialogues/R2/culture/r2_culture_b2.json": "e4ca10e90039",
+"dialogues/R2/culture/r2_culture_b2.json": "cb750345a228",
 "dialogues/R2/friends/r2_friends_b1.json": "6ee0f9eb8b05",
 "dialogues/R2/friends/r2_friends_b2.json": "87d3c352e4da",
 "dialogues/R2/friends/r2_friends_b3.json": "1d4685a90791",
@@ -150,5 +150,5 @@
 "vocab/episode_words.json": "0515daad2483",
 "vocab/turn_lemmas.json": "7c07d857ad9b"
 },
-"rev": 37
+"rev": 38
 }

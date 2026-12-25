@@ -47,7 +47,7 @@ class ChunkIndexService {
         t.es,
         t.rd ?? '',
         t.ko ?? '',
-        trf('회화 · {0}', [titles['${t.level}/${t.episodeId}'] ?? t.level]),
+        trf('회화 · {0}', [tr(titles['${t.level}/${t.episodeId}'] ?? t.level)]),
         EpisodeCatalog.instance.speaker(t.level, t.speaker).gender,
       ));
     }
@@ -59,7 +59,7 @@ class ChunkIndexService {
         for (final t in d.turns) {
           final tl = LearnerPrefs.fill(t.tl);
           if (tl.isEmpty || !seen.add(tl)) continue;
-          _add(IndexedSentence(tl, LearnerPrefs.fill(t.rd, ko: true), LearnerPrefs.fill(t.ko, ko: true), trf('회화 · {0}', [d.title]), d.voiceGender(t.speaker)));
+          _add(IndexedSentence(tl, LearnerPrefs.fill(t.rd, ko: true), LearnerPrefs.fill(t.ko, ko: true), trf('회화 · {0}', [tr(d.title)]), d.voiceGender(t.speaker)));
         }
       }
     } catch (_) {}
@@ -69,7 +69,7 @@ class ChunkIndexService {
           final tl = '${ex['tl'] ?? ''}';
           if (tl.isEmpty) continue;
           _add(IndexedSentence(tl, '${ex['rd'] ?? ''}', '${ex['ko'] ?? ''}',
-              trf('문법 · {0}', [l.title]), 'female'));
+              trf('문법 · {0}', [tr(l.title)]), 'female'));
         }
       }
     }
@@ -96,7 +96,7 @@ class ChunkIndexService {
 
   static String _norm(String s) => SpeakMatch.words(s).join(' ');
 
-  static bool _hasHangul(String s) => RegExp(r'[가-힣]').hasMatch(s);
+  static final _persian = RegExp(r'[\u0600-\u06FF]');
 
   String _display(String key) {
     final sf = _surface[key];
@@ -117,11 +117,11 @@ class ChunkIndexService {
   List<ChunkHit> search(String query) {
     final q = query.trim();
     if (q.isEmpty) return const [];
-    // 한글 → 뜻·독음에서 찾는다.
-    if (_hasHangul(q)) {
+    // 페르시아 글자가 아니면(한글·로마자 등 화면 언어) 뜻에서 찾는다. 한글은 독음에서도.
+    if (!_persian.hasMatch(q)) {
       final hits = [
         for (final s in _all)
-          if (s.ko.contains(q) || s.rd.contains(q)) s,
+          if (UiLang.meaningHas(s.ko, q) || s.rd.contains(q)) s,
       ];
       return hits.isEmpty ? const [] : [ChunkHit(q, hits)];
     }

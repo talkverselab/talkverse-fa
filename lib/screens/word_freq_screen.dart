@@ -91,7 +91,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
     final q = _query.trim();
     final shown = [
       for (final w in _withConv ? [..._words, ..._conv] : _words)
-        if ((_filter == 'ALL' || w.region == _filter) && (q.isEmpty || w.word.contains(q) || w.ko.contains(q))) w,
+        if ((_filter == 'ALL' || w.region == _filter) && (q.isEmpty || w.word.contains(q) || UiLang.meaningHas(w.ko, q))) w,
     ];
     final units = [
       for (var i = 0; i < shown.length; i += kUnit) shown.sublist(i, (i + kUnit).clamp(0, shown.length)),

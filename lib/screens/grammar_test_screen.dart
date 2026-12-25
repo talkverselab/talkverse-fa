@@ -93,7 +93,7 @@ class _GrammarTestScreenState extends State<GrammarTestScreen> {
     return ConfirmLeave(active: _i > 0 && _i < _qs.length, child: Scaffold(
       backgroundColor: AppColors.cal,
       appBar: AppBar(
-        title: Text(trf('{0} · 테스트', [widget.lesson.title])),
+        title: Text(trf('{0} · 테스트', [tr(widget.lesson.title)])),
         actions: const [KoReadingToggleAction()],
       ),
       body: _qs.length < 2
@@ -125,7 +125,7 @@ class _GrammarTestScreenState extends State<GrammarTestScreen> {
             style: const TextStyle(
                 fontSize: 22, height: 1.4, fontWeight: FontWeight.w900, color: AppColors.tinta)),
         const SizedBox(height: 6),
-        Text(trf('패턴 · {0}', [q.label]),
+        Text(trf('패턴 · {0}', [tr(q.label)]),
             style: const TextStyle(fontSize: 12, color: AppColors.tintaLight)),
         const SizedBox(height: 18),
         for (final c in q.choices) _choice(q, c),
@@ -206,7 +206,7 @@ class _GrammarTestScreenState extends State<GrammarTestScreen> {
             color: Colors.white,
             child: ListTile(
               title: Text(q.answer, textDirection: TextDirection.rtl, style: const TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: Text(trf('{0}\n내 답: {1}', [q.ko, mine]),
+              subtitle: Text(trf('{0}\n내 답: {1}', [tr(q.ko), mine]),
                   style: const TextStyle(fontSize: 12, height: 1.4)),
               isThreeLine: true,
               trailing: IconButton(

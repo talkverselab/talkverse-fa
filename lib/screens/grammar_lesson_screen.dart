@@ -126,7 +126,7 @@ class _GrammarHubScreenState extends State<GrammarHubScreen> {
                           title: Text(l.title,
                               style: const TextStyle(fontWeight: FontWeight.w800)),
                           subtitle: Text(
-                              '${l.subtitle.isEmpty ? '' : '${l.subtitle}\n'}${trf('패턴 {0} · 예문 {1}', [l.patterns.length, l.exampleCount])}',
+                              '${l.subtitle.isEmpty ? '' : '${tr(l.subtitle)}\n'}${trf('패턴 {0} · 예문 {1}', [l.patterns.length, l.exampleCount])}',
                               style: const TextStyle(fontSize: 12, height: 1.4)),
                           // 무료 스텝(freeSteps, 기본 2) 뒤는 이용권 — 자물쇠, 누르면 결제 화면(PAYWALL_SPEC §2)
                           trailing: !Access.canStep(l.number)

@@ -907,6 +907,10 @@
 "📍 모음 위치": "📍 Klinkerpositie",
 "📍 모음 위치 — 페르시아어 vs 한국어": "📍 Klinkerpositie — Perzisch vs Koreaans",
 "🔥 {0}일 연속": "🔥 {0} dagen op rij",
-"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} dagen op rij · {1} leerdagen"
+"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} dagen op rij · {1} leerdagen",
+"그림 내려받기": "Afbeeldingen downloaden",
+"그림 {0}장을 받지 못했어요.": "{0} afbeeldingen konden niet worden gedownload.",
+"앱 열기": "App openen",
+"나중에 프로필의 「그림 내려받기」에서 이어 받을 수 있어요.": "Je kunt later verdergaan via ‘Afbeeldingen downloaden’ op het tabblad Profiel."
 }
 }

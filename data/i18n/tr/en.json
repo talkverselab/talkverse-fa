@@ -907,6 +907,10 @@
 "📍 모음 위치": "📍 Vowel position",
 "📍 모음 위치 — 페르시아어 vs 한국어": "📍 Vowel positions — Persian vs your language",
 "🔥 {0}일 연속": "🔥 {0}-day streak",
-"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0}-day streak · {1} days studied"
+"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0}-day streak · {1} days studied",
+"그림 내려받기": "Download pictures",
+"그림 {0}장을 받지 못했어요.": "Couldn't download {0} pictures.",
+"앱 열기": "Open app",
+"나중에 프로필의 「그림 내려받기」에서 이어 받을 수 있어요.": "You can continue later from “Download pictures” in the Profile tab."
 }
 }

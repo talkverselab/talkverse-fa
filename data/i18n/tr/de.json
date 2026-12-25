@@ -907,6 +907,10 @@
 "📍 모음 위치": "📍 Vokalposition",
 "📍 모음 위치 — 페르시아어 vs 한국어": "📍 Vokalposition — Persisch vs. Koreanisch",
 "🔥 {0}일 연속": "🔥 {0} Tage in Folge",
-"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} Tage in Folge · {1} Lerntage"
+"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} Tage in Folge · {1} Lerntage",
+"그림 내려받기": "Bilder herunterladen",
+"그림 {0}장을 받지 못했어요.": "{0} Bilder konnten nicht heruntergeladen werden.",
+"앱 열기": "App öffnen",
+"나중에 프로필의 「그림 내려받기」에서 이어 받을 수 있어요.": "Du kannst den Download später im Tab Profil unter „Bilder herunterladen“ fortsetzen."
 }
 }

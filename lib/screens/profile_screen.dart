@@ -4,6 +4,7 @@ import '../core/tr_text.dart';
 
 import 'about_screen.dart';
 import 'login_screen.dart';
+import 'sync_screen.dart';
 import 'ui_lang_select_screen.dart';
 
 import '../core/theme.dart';
@@ -15,6 +16,7 @@ import '../core/pane.dart';
 import '../data/account.dart';
 import '../data/entitlement.dart';
 import '../data/purchase.dart';
+import '../services/content_sync.dart';
 import '../services/ko_reading.dart';
 import '../services/learner_prefs.dart';
 import '../widgets/usage_rate_tile.dart';
@@ -92,9 +94,9 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 18),
           _SectionTitle(tr('설정')),
           const SizedBox(height: 8),
-          ValueListenableBuilder<bool>(
-            valueListenable: KoReadingPrefs.show,
-            builder: (context, on, _) => _SettingsGroup(items: [
+          ListenableBuilder(
+            listenable: Listenable.merge([KoReadingPrefs.show, ContentSync.instance.progress]),
+            builder: (context, _) => _SettingsGroup(items: [
               _SettingItem(
                   icon: Icons.language,
                   title: tr('언어 / Language'),
@@ -103,8 +105,15 @@ class ProfileScreen extends StatelessWidget {
               _SettingItem(
                   icon: Icons.text_fields,
                   title: tr('한글독음'),
-                  subtitle: on ? tr('표시 — 탭하면 숨김') : tr('미표시(기본) — 힘들어도 보지 않고 익혀보세요'),
+                  subtitle: KoReadingPrefs.show.value ? tr('표시 — 탭하면 숨김') : tr('미표시(기본) — 힘들어도 보지 않고 익혀보세요'),
                   onTap: () => KoReadingToggleAction.toggle(context)),
+              // 「나중에」로 남았거나 받다 멈춘 그림 이어 받기 — 다 받았으면 안 보인다(12-25). 목록을 못 받았으면 화면에서 다시 받는다.
+              if (!ContentSync.instance.listed || ContentSync.instance.missing > 0)
+                _SettingItem(
+                    icon: Icons.download_outlined,
+                    title: tr('그림 내려받기'),
+                    subtitle: ContentSync.instance.listed ? trf('그림 {0}장 · 약 {1}MB', [ContentSync.instance.estimate.$1, ContentSync.instance.estimate.$2]) : '…',
+                    onTap: () => openFull(context, (_) => const SyncScreen())),
             ]),
           ),
           const SizedBox(height: 16),

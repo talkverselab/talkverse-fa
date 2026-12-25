@@ -907,6 +907,10 @@
 "📍 모음 위치": "📍 Position de la voyelle",
 "📍 모음 위치 — 페르시아어 vs 한국어": "📍 Position des voyelles — persan vs coréen",
 "🔥 {0}일 연속": "🔥 {0} jours d'affilée",
-"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} jours d'affilée · {1} jours d'étude"
+"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} jours d'affilée · {1} jours d'étude",
+"그림 내려받기": "Télécharger les images",
+"그림 {0}장을 받지 못했어요.": "Impossible de télécharger {0} images.",
+"앱 열기": "Ouvrir l’appli",
+"나중에 프로필의 「그림 내려받기」에서 이어 받을 수 있어요.": "Vous pourrez reprendre plus tard depuis « Télécharger les images » dans l’onglet Profil."
 }
 }

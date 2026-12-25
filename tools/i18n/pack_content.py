@@ -40,6 +40,7 @@ def main():
                 if not tr: empty += 1; continue
                 if HAN.search(PH.sub('', tr)): han += 1; continue
                 if sorted(map(ph_key, PH.findall(ko))) != sorted(map(ph_key, PH.findall(tr))): ph += 1; continue
+                if '|' in PH.sub('', tr) and '|' not in ko: sys.exit(f'번역에 번호·막대가 남음 {d.name}/{p.name}: {tr[:60]}')   # 작업용 번호 「1|…」
                 if '{name}' in ko:
                     t.append([ko.replace('{name}', '{0}'), tr.replace('{name}', '{0}')])
                 else:

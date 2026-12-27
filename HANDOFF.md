@@ -1,7 +1,43 @@
-## 기다리는 것 (2026-12-26)
-- 기다리는 것: `rerecord/fa.tsv` 녹음(PC 재개 + uk 가 차례를 줄 때) → 보류한 5줄(tv_02 8 · tv_04 9 · tv_05 11·12·14, `data/newdlg/TV/tv_01_05_gemini_patch_20261225.json`)을 음성과 함께 서버에 올리고 바뀐 뜻을 21개 언어로 옮김.
-- 다음 iOS 업로드 전에 `tools/ios_release.sh` 가 `** EXPORT SUCCEEDED **` 로만 성공을 판단하게 고칠 것. 다음 빌드 번호 68, 빌드 뒤 기기에서 단어표·기록 확인.
-- `data/tts/plan/r1_travel_a3.json`·`a5.json` 변경은 다른 세션 것 — 그대로 둠.
+## 인계 (2026-12-27) — 아랍어 세션이 이 앱도 맡음
+사용자 결정: 아랍어·페르시아어 **세션**을 합침(중심 = 아랍어). **앱은 둘 그대로**(스토어 앱·번들 ID·상품·서버 경로 따로). 비교와 섞으면 안 되는 값은 `MERGE_ANSWERS.md`.
+
+### 지금 상태
+- 하던 일 없음, 돌고 있는 것 없음. 서버 원고 rev 38, DB 번호 8(아직 배포 안 됨). `flutter test` 91개 통과(12-26).
+- 깔린 앱 = 안드로이드 빌드 67(Zealot) · TestFlight 2612251817. 둘 다 앱 코드 b3d847b 라 **12-25 밤 이후 앱 쪽 고침이 안 들어 있음**: 켤 때 빈 화면, 그림 이어 받기, 자료를 다시 넣어도 기록 유지, 이름 27개·거친 말 뺀 단어표, 읽기·뜻 고침, 화면 언어의 뜻으로 찾기, 이어 붙인 글 번역 8곳, 회화 그림 나누기.
+
+### 기다리는 일
+1. **다음 빌드 68** — 사용자가 말할 때만. 빌드 뒤 새로 설치해 시작 화면·그림 내려받기·단어표·학습 기록·회화 낱말 칩을 기기에서 볼 것(지금까지 기기에서 안 봄).
+2. **녹음** — `~/talkverse/READY/rerecord/fa.tsv`(문화 점검 줄 + 보류 5줄 + tv_06~10 전체). PC 재개 뒤 uk 가 차례를 줌.
+3. **보류 5줄**(tv_02 8 · tv_04 9 · tv_05 11·12·14) — 패치 `data/newdlg/TV/tv_01_05_gemini_patch_20261225.json`. 음성이 되면 대사·음성을 함께 서버에 올리고 바뀐 뜻·메모를 21개 언어로 옮김. 사용자 답 「고치고 다시 녹음」.
+4. **그림(uk)** — `~/talkverse/READY/fa_redraw_20261225.md`, r1_life_n03·tv_10 새 장면, r1_love_a3 컷 3·4(5~7줄), tv_06~10 장면.
+
+### 남은 일(급한 순)
+- 다음 iOS 업로드 전에 `tools/ios_release.sh` 가 `** EXPORT SUCCEEDED **` 로만 성공을 판단하게 고칠 것(지금은 실패해도 「업로드 끝」이 나올 수 있음).
+- 홈 메뉴 「절벽 단어」 아래 글 「L0~L4 · 1,317」은 낱말을 빼기 전 수 — 지금 단어표는 1,255줄(보충 12 포함). `lib/screens/main_screen.dart`.
+- 단어 퀴즈 보기에 뜻이 겹치는 낱말이 함께 나오는지 확인(uk 12-26 공지, 아직 안 봄).
+- 녹음 목록의 `ko` 가 21개 번역 묶음에 다 있는지 확인(uk, 급하지 않음).
+- 빌드 67 APK 를 PC 에 백업(PC 재개 뒤, Zealot 에서 받기).
+- 페르시아어 원고·21개 언어 번역은 원어민 확인을 거치지 않음.
+
+### 자주 쓰는 명령
+- 회화를 고친 뒤: `python3 tools/check_dialogues_fa.py` → `~/.venvs/fa/bin/python tools/freq/build_episode_words_fa.py` → `~/.venvs/fa/bin/python tools/freq/build_turn_lemmas_fa.py`(그 줄의 `turn_lemma_fix_fa.json` 값도 볼 것) → L1 편이면 `python3 tools/build_l1_practice.py` + `assets/data/version.json` db 올림.
+- 번역: `python3 tools/i18n/extract_content.py` → 새 한국어 줄을 `data/i18n/content_tr/<코드>/<이름>.json` 에(21개 언어) → `python3 tools/i18n/pack_content.py`(수만 봄) → `--upload`.
+- 서버 원고: `python3 tools/script_publish.py`(견주기만) → `--publish`. **「빠짐」이 1 이상이면 멈추고 uk 에.** 올리기 전에 서버 사본을 받아 두고, 올린 뒤 되읽어 견줌.
+- 검사: `flutter analyze lib test` · `flutter test`(1분 반).
+- 안드로이드(백그라운드): `~/talkverse/READY/build_turn.sh fa flutter build apk --release --build-number=68` → `apksigner verify --print-certs` 로 SHA-1 확인 → `bash tools/zealot_push.sh "<바뀐 것>"` → `flutter clean`.
+- iOS: `~/talkverse/READY/build_turn.sh fa bash tools/ios_release.sh`(TestFlight 까지만).
+
+### 사용자가 정해 둔 것
+- 빌드는 시킬 때만, 한 번에 모아서. 커밋 제목은 「무엇을: 어떻게」 + `[skip ci]`(빼면 CI 가 빌드함).
+- 서버 읽기·쓰기는 묻지 않고, **지우기만 uk 승인**.
+- 번역·검수·코드 고치기 = Opus 5.6, 새 기능 기획과 필수 회화 원고 = Fable. 다른 모델로 몰래 바꾸지 말 것.
+- 사용자에게 물을 것은 고르는 창(추천을 맨 앞) + 알림.
+- iOS 는 TestFlight 까지만, 심사 제출·언어 공개는 따로 지시가 있을 때. 출시국에서 이란 제외.
+- 단어표에서 사람 이름·거친 말은 뺌, 무거운 말(시체·살인)은 둠. 서명 키는 새로 만들지 않음.
+
+### 커밋 안 된 것
+- `data/tts/plan/r1_travel_a3.json`·`r1_travel_a5.json` — 다른 세션이 바꾼 녹음 계획이라 커밋하지 않고 둠. 내용은 문화 점검 뒤의 지금 대사에 맞춘 것이라 녹음할 때 필요함. **되돌리지 말 것.**
+- git 밖(로컬에만): `data/cliff_2026-11-03/`(빈도 원자료), `android/key.properties`·`android/app/signing-key.jks`(서명).
 
 # HANDOFF — talkverse-fa (페르시아어 유니버스)
 

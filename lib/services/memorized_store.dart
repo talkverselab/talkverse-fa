@@ -30,8 +30,8 @@ class MemorizedStore {
   static Future<void> toggle(String key) async {
     if (!_set.remove(key)) _set.add(key);
     version.value++;
-    Achieve.tick.value++; // 달성률(절벽 단어) 다시 그림
     final p = await Prefs.getInstance();
     await p.setStringList(_key, _set.toList());
+    await Achieve.touch(); // 달성률(절벽 단어·단어 카드) 다시 그림 · 오늘 공부한 날
   }
 }

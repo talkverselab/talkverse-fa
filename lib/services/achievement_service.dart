@@ -64,6 +64,8 @@ class AchievementService {
   }
 
   int get glyphCount => _glyphs.length;
+  /// 기록이 하나라도 남은 날(yyyy-mm-dd) — 달성률의 「공부한 날」·연속 일수가 읽는다.
+  Set<String> get activeDays => {..._daily.keys, ..._episodes.values};
   int glyphsOn(String day) => _daily[day]?['glyphs'] ?? 0;
 
   /// 편을 끝까지 들었다. 처음 완주한 날만 기록(반복 횟수는 세지 않는다).

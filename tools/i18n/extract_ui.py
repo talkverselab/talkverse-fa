@@ -104,6 +104,10 @@ def main():
                 S.setdefault(t, fp.name)
     out = ROOT / 'data/i18n/ui_src.json'
     out.parent.mkdir(parents=True, exist_ok=True)
+    # 지금 코드에 없는 옛 문구도 남긴다 — 깔린 앱이 서버 묶음에서 찾는다
+    if out.exists():
+        old = json.loads(out.read_text(encoding='utf-8'))
+        S, T = set(S) | set(old.get('s', [])), set(T) | set(old.get('t', []))
     out.write_text(json.dumps({'s': sorted(S), 't': sorted(T)}, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
     print('문장', len(S), '틀', len(T), '글자', sum(map(len, S)) + sum(map(len, T)), '→', out.relative_to(ROOT))
 

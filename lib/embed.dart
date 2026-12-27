@@ -38,6 +38,9 @@ bool _inited = false;
 /// 켤 때 오래 걸리는 일(자료 넣기·서버 원고·그림 목록)의 결과 — null 이면 아직 하는 중(시작 화면), 끝나면 내려받기 화면을 띄울지.
 final ValueNotifier<bool?> _startup = ValueNotifier(null);
 
+/// 기본 자료를 넣지 못해 배울 자료가 하나도 없으면 그 내용 — 첫 화면에서 안내와 「다시 시도」(아랍어앱에서 옮김, 12-27).
+final ValueNotifier<String?> startupError = ValueNotifier(null);
+
 /// 「다른 언어 배우기」 — 통합 앱이 넘긴 콜백(없으면 메뉴를 안 보인다).
 VoidCallback? switchLanguage;
 
@@ -63,16 +66,23 @@ Future<void> embedInit({bool standalone = false}) async {
   unawaited(_startupWork().then((sync) => _startup.value = sync)); // 기다리지 않는다 — 시작 화면을 먼저 그린다(12-25)
 }
 
+/// 기본 자료 넣기. 실패해도 앞서 넣은 자료가 남아 있으면 그대로 연다(다음 실행 때 다시 넣는다) — 업데이트 때 실패한 사람을 막아 세우지 않는다.
+Future<void> _seed() async {
+  try {
+    await SeedLoader(appDb).seedIfNeeded();
+    startupError.value = null;
+  } catch (e) {
+    debugPrint('seed 실패 $e');
+    var usable = false;
+    try {
+      usable = await SeedLoader(appDb).turnCount() > 0 && await SeedLoader(appDb).wordCount() > 0;
+    } catch (_) {}
+    startupError.value = usable ? null : '$e';
+  }
+}
+
 /// 켤 때 오래 걸리는 일 — 시작 화면을 그려 둔 채 셋을 함께 한다. 무엇이 실패하거나 늦어도 앱은 열린다.
 Future<bool> _startupWork() async {
-  Future<void> seed() async {
-    try {
-      await SeedLoader(appDb).seedIfNeeded();
-    } catch (e) {
-      debugPrint('seed 실패 $e'); // 기본 자료 넣기 실패로 첫 화면에서 멈추지 않게(외부 리뷰 12-13) — 다음 실행 때 다시 넣는다
-    }
-  }
-
   // 회화 원고는 켤 때마다 무조건 서버 판을 확인해 받는다 — 그림·음성 내려받기(선택·「나중에」)와 따로(일본어앱 빌드 114, 2026-11-18 전달).
   // startupWait 까지만 기다리고 앱을 연다(받기는 뒤에서 이어지고, 끝나면 회화 목록과 번역 묶음을 다시 읽는다).
   Future<void> script() async {
@@ -95,7 +105,7 @@ Future<bool> _startupWork() async {
     }
   }
 
-  final (_, _, sync) = await (seed(), script(), art()).wait;
+  final (_, _, sync) = await (_seed(), script(), art()).wait;
   unawaited(TurnLemmas.init()); // 회화 줄의 낱말 표(새 낱말 줄·「누적 단어 포함」)
   unawaited(DialogueAudio.instance.init()); // 회화 녹음 목록 — 뒤에서 받는다(없으면 기기 음성)
   return sync;
@@ -138,13 +148,14 @@ class PersianUniverseApp extends StatelessWidget {
           );
         },
         // 첫 실행 순서(12-08 통일): 내려받기 → 화면 언어 고르기 → 홈
-        home: ValueListenableBuilder<bool?>(
-          valueListenable: startup,
-          builder: (_, sync, _) => sync == null
-              ? const StartingScreen()
-              : sync && !SyncScreen.passed
-                  ? const SyncScreen(next: _FirstLang(child: MainScreen()))
-                  : const _FirstLang(child: MainScreen()),
+        home: ListenableBuilder(
+          listenable: Listenable.merge([startup, startupError]),
+          builder: (_, _) {
+            final sync = startup.value;
+            if (sync == null) return const StartingScreen();
+            if (startupError.value != null) return const StartupErrorScreen();
+            return sync && !SyncScreen.passed ? const SyncScreen(next: _FirstLang(child: MainScreen())) : const _FirstLang(child: MainScreen());
+          },
         ),
       ),
     );
@@ -163,6 +174,43 @@ class StartingScreen extends StatelessWidget {
             SizedBox(height: 24),
             SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 3, color: AppColors.muted)),
           ]),
+        ),
+      );
+}
+
+/// 기본 자료를 넣지 못했을 때 — 빈 앱을 여는 대신 안내와 「다시 시도」. 성공하면 [startupError] 가 비어 다음 화면으로 넘어간다.
+class StartupErrorScreen extends StatefulWidget {
+  const StartupErrorScreen({super.key});
+  @override
+  State<StartupErrorScreen> createState() => _StartupErrorScreenState();
+}
+
+class _StartupErrorScreenState extends State<StartupErrorScreen> {
+  bool _busy = false;
+
+  Future<void> _retry() async {
+    setState(() => _busy = true);
+    await _seed();
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        backgroundColor: AppColors.washi,
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(28),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Text(tr('학습 자료를 준비하지 못했어요'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+                const SizedBox(height: 8),
+                Text(tr('저장 공간이 부족하지 않은지 확인한 뒤 다시 시도해 주세요. 계속 안 되면 앱을 지웠다가 다시 설치해 주세요.'),
+                    textAlign: TextAlign.center, style: const TextStyle(height: 1.5, color: AppColors.sumiLight)),
+                const SizedBox(height: 18),
+                FilledButton(onPressed: _busy ? null : _retry, child: Text(tr('다시 시도'))),
+              ]),
+            ),
+          ),
         ),
       );
 }

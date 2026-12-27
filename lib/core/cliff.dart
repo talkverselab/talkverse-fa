@@ -4,6 +4,7 @@
 const List<int> kCliffs = [41, 230, 400, 754];
 const List<int> kCliffPct = [60, 82, 87, 93];
 const int kWordCap = 1317;
+const String kCliffWordCount = '1,243'; // 단어표에 실제로 있는 L0~L4 낱말 수(뺀 낱말 때문에 순위 끝과 다르다) — 시험이 표를 세어 견준다
 const double kWordCapPct = 97.1;
 const int kAt80 = 193; // 누적 80% 에 닿는 순위
 const int kUnit = 20; // 한 단원 단어 수

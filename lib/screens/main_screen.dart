@@ -10,6 +10,7 @@ import '../core/tr_text.dart';
 import 'alphabet_screen.dart';
 import 'keyboard_screen.dart';
 import '../widgets/achieve_panel.dart';
+import '../core/cliff.dart';
 import '../core/pane.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
@@ -431,7 +432,7 @@ class _MenuGrid extends StatelessWidget {
           builder: (_) => const L0CourseScreen()),
         _MenuItem(label: tr('회화'), sub: 'گفتگو', badge: 'Ch', color: AppColors.beni,
           builder: (_) => const DialogueHomeScreen()),
-        _MenuItem(label: tr('절벽 단어'), sub: 'L0~L4 · 1,317', badge: 'F', color: AppColors.farsi,
+        _MenuItem(label: tr('절벽 단어'), sub: 'L0~L4 · $kCliffWordCount', badge: 'F', color: AppColors.farsi,
           builder: (_) => const WordFreqScreen()),
       ]),
       (tr('기초'), [

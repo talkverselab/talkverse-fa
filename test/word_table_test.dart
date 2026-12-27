@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:csv/csv.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:persian_universe/core/cliff.dart';
 
 /// 단어표 점검(12-26) — 뺀 낱말이 다시 들어오거나, 뜻이 화면 문구와 겹쳐 엉뚱한 말(신 → Sin)로 옮겨지지 않게.
 void main() {
@@ -17,6 +18,13 @@ void main() {
     expect([for (final r in rows) if (hidden.contains('${r[1]}')) r[1]], isEmpty);
     expect([for (final r in rows) if ('${r[4]}'.isEmpty || '${r[9]}'.isEmpty || '${r[4]}'.startsWith('제외')) r[1]], isEmpty);
     expect({for (final r in rows) r[1]}.length, rows.length, reason: '같은 낱말이 두 번 나오지 않는다');
+  });
+
+  test('홈 메뉴의 절벽 단어 수 = 단어표의 L0~L4 줄 수', () {
+    final n = rows.where((r) => int.parse('${r[0]}') <= kWordCap).length;
+    expect(kCliffWordCount.replaceAll(',', ''), '$n');
+    expect(File('lib/screens/word_freq_screen.dart').readAsStringSync(), contains("['${'$kWordCap'.replaceFirst('1', '1,')}', kUnit]"), reason: '머리글의 순위 끝 = 표의 끝');
+    expect(rows.where((r) => int.parse('${r[0]}') <= kWordCap).every((r) => cliffLabel('${r[7]}').startsWith('L')), isTrue);
   });
 
   test('글자 이름과 뜻이 겹치지 않는다', () {

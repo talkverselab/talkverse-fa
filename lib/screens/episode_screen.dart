@@ -10,6 +10,7 @@ import '../core/embed_env.dart';
 import '../core/theme.dart';
 import '../data/db/app_database.dart';
 import '../embed.dart';
+import '../services/achievements.dart';
 import '../services/tts_service.dart';
 import '../services/ko_reading.dart';
 import '../widgets/spanish_decor.dart';
@@ -142,6 +143,7 @@ class _EpisodeScreenState extends State<EpisodeScreen> {
             lastReviewed: Value(DateTime.now()),
           ),
         );
+    Achieve.touch(); // 달성률(문장 카드)·연속 일수
     setState(() {
       if (now) {
         _learned.add(t.id);

@@ -8,6 +8,7 @@ import '../core/theme.dart';
 import '../data/db/app_database.dart';
 import '../embed.dart';
 import '../services/ko_reading.dart';
+import '../services/achievements.dart';
 import '../services/tts_service.dart';
 import '../widgets/spanish_decor.dart';
 import 'episode_screen.dart';
@@ -97,6 +98,7 @@ class _SentenceFlashcardScreenState extends State<SentenceFlashcardScreen> {
             lastReviewed: Value(DateTime.now()),
           ),
         );
+    Achieve.touch(); // 달성률(문장 카드)·연속 일수
     setState(() => _state[t.id] = s);
     _go(1);
   }

@@ -15,8 +15,8 @@ import '../services/ko_reading.dart';
 import '../services/tts_service.dart';
 import '../widgets/word_art_thumb.dart';
 
-/// 절벽 단어 — 빈도 1~1,500위를 구간(R1~R3·EXT)별 **20어 단원**, 단어는 **네모 타일**(일본어앱 구조, 사용자 지시 2026-11-07).
-/// 「회화 단어 포함」이면 회화 레마 중 1,500위 밖 단어(assets/data/freq/conv_words_fa.json)가 「회화」 구간으로 뒤에 붙는다.
+/// 절벽 단어 — 빈도 1~1,317위([kWordCap])를 구간(R1~R3·EXT)별 **20어 단원**, 단어는 **네모 타일**(일본어앱 구조, 사용자 지시 2026-11-07).
+/// 「회화 단어 포함」이면 회화 레마 중 표 밖 단어(assets/data/freq/conv_words_fa.json)가 「회화」 구간으로 뒤에 붙는다.
 class WordFreqScreen extends StatefulWidget {
   const WordFreqScreen({super.key});
 
@@ -103,7 +103,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
         title: Column(mainAxisSize: MainAxisSize.min, children: [
           Text(tr('절벽 단어'), style: const TextStyle(color: AppColors.sumi, fontSize: 16, fontWeight: FontWeight.w800)),
           const SizedBox(height: 2),
-          Text(trf('회화 빈도 {0}위 · {1}어 단원 · 탭하면 발음', ['1,500', kUnit]), style: const TextStyle(color: AppColors.sumiLight, fontSize: 10, letterSpacing: 1)),
+          Text(trf('회화 빈도 {0}위 · {1}어 단원 · 탭하면 발음', ['1,317', kUnit]), style: const TextStyle(color: AppColors.sumiLight, fontSize: 10, letterSpacing: 1)),
         ]),
         actions: const [KoReadingToggleAction()],
       ),

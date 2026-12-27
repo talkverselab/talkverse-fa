@@ -17,7 +17,7 @@ class AchieveScreen extends StatelessWidget {
       );
 }
 
-/// 달성률 — 전체 %·갈래별 막대·배지 20개·연속 일수(베트남어앱 달성률 탭을 옮김, 2026-12-03).
+/// 달성률 — 전체 %·갈래별 막대·배지·연속 일수(베트남어앱 달성률 탭을 옮김, 2026-12-03).
 /// [compact] = 배우기 맨 위 요약 띠(전체 %·연속 일수·배지 수만).
 class AchievePanel extends StatelessWidget {
   final bool compact;
@@ -25,11 +25,10 @@ class AchievePanel extends StatelessWidget {
   const AchievePanel({super.key, this.compact = false, this.onTap});
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<int>(
-        valueListenable: Achieve.tick,
-        builder: (context, tick, _) => FutureBuilder<AchSnapshot>(
-          key: ValueKey(tick),
-          future: Achieve.snapshot(),
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: Achieve.signals,
+        builder: (context, _) => FutureBuilder<AchSnapshot>(
+          future: Achieve.cached(),
           builder: (context, snap) {
             final s = snap.data;
             if (s == null) return const SizedBox(height: 56);
@@ -95,6 +94,7 @@ class AchievePanel extends StatelessWidget {
         const SizedBox(height: 14),
         for (final a in s.areas)
           Padding(
+            key: ValueKey('ach-area-${a.key}'),
             padding: const EdgeInsets.only(bottom: 10),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [

@@ -5,8 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:persian_universe/core/ui_lang.dart';
+import 'package:persian_universe/core/prefs.dart';
+import 'package:persian_universe/data/db/seed_loader.dart';
 import 'package:persian_universe/embed.dart';
 import 'package:persian_universe/screens/ui_lang_select_screen.dart';
+import 'package:persian_universe/services/achievements.dart';
 import 'package:persian_universe/services/script_sync.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -41,6 +44,24 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  testWidgets('기본 자료를 못 넣었으면 안내 화면 — 「다시 시도」가 또 실패하면 그대로 남는다', (t) async {
+    addTearDown(() => startupError.value = null);
+    final st = ValueNotifier<bool?>(null);
+    startupError.value = 'disk full';
+    await t.pumpWidget(PersianUniverseApp(startup: st));
+    expect(find.byType(StartingScreen), findsOneWidget); // 다른 일이 끝나기 전에는 시작 화면
+    st.value = true; // 그림을 받을 차례여도 안내가 먼저
+    await t.pump();
+    expect(find.byType(StartupErrorScreen), findsOneWidget);
+    expect(find.text('학습 자료를 준비하지 못했어요'), findsOneWidget);
+    await t.tap(find.text('다시 시도')); // 이 시험에서는 DB 가 아직 없어 또 실패한다
+    await t.pump();
+    await t.pump();
+    expect(find.byType(StartupErrorScreen), findsOneWidget);
+    expect(t.widget<FilledButton>(find.byType(FilledButton)).onPressed, isNotNull);
+    expect(t.takeException(), isNull);
+  });
+
   test('서버 원고는 3초까지만 기다린다', () => expect(ScriptSync.startupWait, const Duration(seconds: 3)));
 
   // 통합 앱이 부르는 그대로(embedInit() → embedApp()) — 서버가 답하지 않아도 바로 돌아오고, 시간이 지나면 앱이 열린다.
@@ -66,5 +87,42 @@ void main() {
     }
     expect(find.byType(StartingScreen), findsNothing);
     expect(find.byType(UiLangSelectScreen), findsOneWidget);
+    expect(startupError.value, isNull);
+
+    // 달성률: 실제로 들어간 자료에서 갈래마다 전체 수를 센다(빈 갈래는 없음)
+    final s = (await t.runAsync(() => Achieve.snapshot()))!;
+    final total = {for (final a in s.areas) a.key: a.total};
+    expect(total.keys, containsAll(['glyph', 'l0', 'sense', 'dlg_R1', 'dlg_R2', 'dlg_R3', 'turns', 'speak', 'cliff', 'words']));
+    expect(total['turns'], greaterThan(100));
+    expect(total['speak'], total['turns']);
+    expect(total['words'], 40);
+
+    // 안내 화면에서 다시 시도해 성공하면 다음 화면으로
+    startupError.value = 'disk full';
+    await t.pump();
+    expect(find.byType(StartupErrorScreen), findsOneWidget);
+    await t.tap(find.byType(FilledButton));
+    for (var i = 0; i < 50 && startupError.value != null; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await t.pump();
+    }
+    await t.pump();
+    expect(find.byType(UiLangSelectScreen), findsOneWidget);
+
+    // 자료 넣기가 실패해도 앞서 넣은 자료가 있으면 막지 않는다
+    await t.runAsync(() async {
+      await (await Prefs.getInstance()).setInt('db_version', 1); // 다시 넣게 하고
+      await appDb.customStatement("CREATE TRIGGER no_words BEFORE INSERT ON words BEGIN SELECT RAISE(ABORT, 'full'); END"); // 넣기를 막는다
+    });
+    startupError.value = 'disk full';
+    await t.pump();
+    await t.tap(find.byType(FilledButton));
+    for (var i = 0; i < 50 && startupError.value != null; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await t.pump();
+    }
+    expect(startupError.value, isNull);
+    expect(await t.runAsync(() => SeedLoader(appDb).wordCount()), greaterThan(1000));
+    expect((await t.runAsync(() => Prefs.getInstance()))!.getInt('db_version'), 1, reason: '다음 실행 때 다시 넣는다');
   });
 }

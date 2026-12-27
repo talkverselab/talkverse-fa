@@ -43,10 +43,11 @@ plist() {  # $1 = export|upload
 P
 }
 plist export > build/ios/ExportOptions_export.plist
+rm -f "$OUT"/*.ipa # 지난번 IPA 가 남아 실패를 가리지 않게
 xcodebuild -exportArchive -allowProvisioningUpdates -archivePath "$ARCHIVE" \
   -exportOptionsPlist build/ios/ExportOptions_export.plist -exportPath "$OUT" | grep -E "error|EXPORT" || true
 # IPA 파일명은 pubspec name 이 아니라 Xcode PRODUCT_NAME(앱마다 다름) → 글롭으로 찾는다
-IPA="$(ls "$OUT"/*.ipa 2>/dev/null | head -1)"
+IPA="$(ls "$OUT"/*.ipa 2>/dev/null | head -1)" || true
 [ -n "$IPA" ] || { echo "export 실패($OUT 에 .ipa 없음)" >&2; exit 1; }
 
 VER="$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f1)"
@@ -64,8 +65,11 @@ fi
 
 if [[ " $* " != *" --no-upload "* ]]; then
   plist upload > build/ios/ExportOptions_upload.plist
-  if xcodebuild -exportArchive -allowProvisioningUpdates -archivePath "$ARCHIVE" \
-      -exportOptionsPlist build/ios/ExportOptions_upload.plist -exportPath build/ios/upload_log 2>&1 | grep -E "error|EXPORT|Upload"; then
+  # 성공은 「** EXPORT SUCCEEDED **」로만 판단한다 — 실패 때도 Upload·error 줄이 나와 「업로드 끝」으로 잘못 알렸다(uk 12-25, el 89e4a859).
+  UPLOG="build/ios/upload.log"
+  xcodebuild -exportArchive -allowProvisioningUpdates -archivePath "$ARCHIVE" \
+    -exportOptionsPlist build/ios/ExportOptions_upload.plist -exportPath build/ios/upload_log 2>&1 | tee "$UPLOG" | grep -E "error|EXPORT|Upload" || true
+  if grep -qF '** EXPORT SUCCEEDED **' "$UPLOG"; then
     echo "App Store Connect 업로드 끝(빌드 $BUILD) — 처리(5~15분) 뒤 TestFlight 에 나타난다."
   else
     echo "업로드 실패 — App Store Connect 에 앱 레코드(번들 ID com.talkverse.persianUniverse)가 있는지 확인. 상세: 최신 /var/folders/**/Runner_*.xcdistributionlogs/IDEDistribution.standard.log" >&2

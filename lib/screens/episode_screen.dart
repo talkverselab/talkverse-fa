@@ -11,6 +11,7 @@ import '../core/theme.dart';
 import '../data/db/app_database.dart';
 import '../embed.dart';
 import '../services/achievements.dart';
+import '../services/dialogue_audio.dart';
 import '../services/tts_service.dart';
 import '../services/ko_reading.dart';
 import '../widgets/spanish_decor.dart';
@@ -156,7 +157,7 @@ class _EpisodeScreenState extends State<EpisodeScreen> {
   Future<void> _speak(TurnRow t) async {
     final sp = EpisodeCatalog.instance.speaker(t.level, t.speaker);
     setState(() => _speakingEs = t.es);
-    await TtsService.instance.speakAs(t.es, gender: sp.gender);
+    await speakSaved(t.episodeId, t.num, t.es, gender: sp.gender);
     if (mounted) setState(() => _speakingEs = null);
   }
 

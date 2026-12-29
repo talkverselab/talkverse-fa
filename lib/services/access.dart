@@ -50,6 +50,13 @@ class Access {
   /// 회화 한 편 — 편 파일의 free 표시가 먼저(무료 범위 12-03: 1단계 절반 · 2·3단계 다섯 편씩), 없으면 레벨 규칙.
   static bool dialogueFree(Dialogue d) => d.free ?? regionFree(d.region);
   static bool canDialogue(Dialogue d) => premium || dialogueFree(d);
+
+  /// 회화 첫 화면 카드(첫 대사와 그림이 보인다)에 올릴 편 — 마지막으로 연 편, 그 편이 잠겼으면 열려 있는 첫 편(12-29).
+  static Dialogue? cardDialogue(List<Dialogue> all, String? lastId) {
+    final open = all.where(canDialogue);
+    return open.where((d) => d.id == lastId).firstOrNull ?? open.firstOrNull;
+  }
+
   static bool canStep(int step) => premium || stepFree(step);
   static bool canSense(int index) => premium || senseFree(index);
 

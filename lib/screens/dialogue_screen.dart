@@ -99,13 +99,12 @@ class _TodayCut extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final svc = DialogueService.instance;
-    final last = svc.lastOpenedId != null ? svc.byId(svc.lastOpenedId!) : null;
-    final d = last ?? (svc.all.isNotEmpty ? svc.all.first : null);
+    final d = Access.cardDialogue(svc.all, svc.lastOpenedId);
     if (d == null) return const SizedBox.shrink();
     final wide = isWide(context);
     final t = d.turns.first;
     final info = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-      Text(tr(last == null ? '오늘의 컷' : '이어서 읽기'), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.beni, letterSpacing: 1)),
+      Text(tr(d.id == svc.lastOpenedId ? '이어서 읽기' : '오늘의 컷'), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.beni, letterSpacing: 1)),
       const SizedBox(height: 4),
       Text('${d.emoji} ${tr(d.title)}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.sumi)),
       const SizedBox(height: 2),

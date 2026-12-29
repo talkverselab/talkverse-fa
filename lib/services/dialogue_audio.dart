@@ -162,6 +162,18 @@ Future<void> speakTurn(Dialogue d, DialogueTurn t) async {
   await TtsService.instance.speakAs(t.tl.replaceAll(RegExp(r'\([^)]*\)'), '').replaceAll(RegExp(r'\{[a-z_]+\}'), ''), gender: d.voiceGender(t.speaker));
 }
 
+/// 문장 카드·문장 말하기·청크 검색의 듣기 — 그 편의 녹음이 있고 글이 화면과 같으면 녹음, 아니면 기기 음성(12-29).
+Future<void> speakSaved(String? episode, int num, String text, {required String gender}) async {
+  await TtsService.instance.stop(); // 앞 녹음도 같이 멈춘다
+  final l = episode == null ? null : DialogueAudio.instance.line(episode, num);
+  final d = episode == null ? null : DialogueService.instance.byId(episode);
+  final t = d?.turns.where((x) => x.num == num).firstOrNull;
+  // 화면의 글이 녹음한 글과 같거나, 그 녹음을 쓰는 본문 줄이면 녹음을 튼다
+  if (l != null && DialogueAudio.sameText(l.text, text) && await DialogueAudio.instance.play(episode!, num)) return;
+  if (d != null && t != null && DialogueAudio.sameText(LearnerPrefs.fill(t.tl), LearnerPrefs.fill(text)) && await playTurnAudio(d, t)) return;
+  await TtsService.instance.speakAs(text, gender: gender);
+}
+
 /// 낱말·짧은 문장 듣기 — 서버에 그 글의 녹음이 있으면 그것, 없으면 기기 음성.
 Future<void> speakPhrase(String fa, {required String gender}) async {
   final hit = DialogueAudio.instance.phrase(fa);

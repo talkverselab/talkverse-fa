@@ -136,7 +136,16 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
   }
 
   Future<void> _review() async {
-    final due = _st.dueReview(_svc.today).take(20).toList();
+    // 잠긴 편의 복습은 이용권이 있을 때만 — 대기열에는 그대로 둔다(12-29)
+    final waiting = _st.dueReview(_svc.today);
+    final due = waiting.where((r) {
+      final d = DialogueService.instance.byId(r.dialogueId);
+      return d == null || Access.canDialogue(d);
+    }).take(20).toList();
+    if (due.isEmpty && waiting.isNotEmpty) {
+      if (await Access.ensure(context, Access.premium) && mounted) await _review();
+      return;
+    }
     final qs = <CurQuestion>[];
     final seed = DateTime.now().millisecondsSinceEpoch;
     for (final r in due) {

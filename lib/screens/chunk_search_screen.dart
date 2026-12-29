@@ -4,6 +4,7 @@ import '../core/tr_text.dart';
 
 import '../core/theme.dart';
 import '../services/chunk_index_service.dart';
+import '../services/dialogue_audio.dart';
 import '../services/ko_reading.dart';
 import '../services/speak_match.dart';
 import '../services/tts_service.dart';
@@ -40,6 +41,7 @@ class _ChunkSearchScreenState extends State<ChunkSearchScreen> {
   @override
   void dispose() {
     _ctrl.dispose();
+    TtsService.instance.stop();
     super.dispose();
   }
 
@@ -86,7 +88,7 @@ class _ChunkSearchScreenState extends State<ChunkSearchScreen> {
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Text(trf('문장 {0}개에서 찾습니다', [svc.all.length]),
+                  child: Text(trf('문장 {0}개에서 찾습니다', [svc.openCount]),
                       style: const TextStyle(fontSize: 11, color: AppColors.tintaLight)),
                 ),
                 const SizedBox(height: 6),
@@ -174,7 +176,10 @@ class _HitCardState extends State<_HitCard> {
               children: [
                 IconButton(
                   icon: const Icon(Icons.volume_up, color: AppColors.rojo),
-                  onPressed: () => TtsService.instance.speak(h.chunk),
+                  onPressed: () async {
+                    await TtsService.instance.stop();
+                    await TtsService.instance.speak(h.chunk);
+                  },
                 ),
                 Icon(_open ? Icons.expand_less : Icons.expand_more),
               ],
@@ -214,7 +219,7 @@ class _SentenceRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => TtsService.instance.speakAs(s.tl, gender: s.gender),
+      onTap: () => speakSaved(s.episodeId, s.num, s.tl, gender: s.gender),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
         child: Row(

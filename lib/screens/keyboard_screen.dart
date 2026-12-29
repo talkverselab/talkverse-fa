@@ -8,6 +8,7 @@ import '../core/embed_env.dart';
 import '../core/l10n.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
+import '../services/access.dart';
 import '../services/dialogue_service.dart';
 import '../services/learner_prefs.dart';
 import '../services/tts_service.dart';
@@ -60,7 +61,7 @@ class _KeyboardScreenState extends State<KeyboardScreen> {
     } else {
       await DialogueService.instance.ensureLoaded();
       final seen = <String>{};
-      for (final d in DialogueService.instance.all) {
+      for (final d in DialogueService.instance.all.where(Access.canDialogue)) { // 잠긴 편의 문장은 내지 않는다(12-29)
         for (final t in d.turns) {
           final s = LearnerPrefs.fill(t.tl).trim();
           if (s.isEmpty || !seen.add(s)) continue;

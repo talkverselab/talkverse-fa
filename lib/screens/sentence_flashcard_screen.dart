@@ -9,6 +9,7 @@ import '../data/db/app_database.dart';
 import '../embed.dart';
 import '../services/ko_reading.dart';
 import '../services/achievements.dart';
+import '../services/dialogue_audio.dart';
 import '../services/tts_service.dart';
 import '../widgets/spanish_decor.dart';
 import 'episode_screen.dart';
@@ -128,11 +129,12 @@ class _SentenceFlashcardScreenState extends State<SentenceFlashcardScreen> {
     await prefs.setBool(_kShowHint, _showHint);
   }
 
-  void _speak(TurnRow t) {
-    final gender = EpisodeCatalog.instance
-        .speaker(t.level, t.speaker)
-        .gender;
-    TtsService.instance.speakAs(t.es, gender: gender);
+  void _speak(TurnRow t) => speakSaved(t.episodeId, t.num, t.es, gender: EpisodeCatalog.instance.speaker(t.level, t.speaker).gender);
+
+  @override
+  void dispose() {
+    TtsService.instance.stop();
+    super.dispose();
   }
 
   @override

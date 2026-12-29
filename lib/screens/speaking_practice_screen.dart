@@ -14,6 +14,7 @@ import '../embed.dart';
 import '../services/ko_reading.dart';
 import '../services/speak_match.dart';
 import '../services/speech_service.dart';
+import '../services/dialogue_audio.dart';
 import '../services/tts_service.dart';
 import '../widgets/spanish_decor.dart';
 import 'episode_screen.dart';
@@ -246,6 +247,7 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
     _timer?.cancel();
     _delay?.cancel();
     SpeechService.instance.cancel();
+    TtsService.instance.stop();
     super.dispose();
   }
 
@@ -292,6 +294,7 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
 
   void _startTurn() {
     if (_disposed) return;
+    TtsService.instance.stop(); // 듣던 소리가 마이크에 들어가지 않게
     setState(() {
       _phase = _Phase.ready;
       _heard = '';
@@ -402,10 +405,7 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
     await prefs.setBool(_kHint, _showHint);
   }
 
-  void _say(TurnRow t) {
-    final g = EpisodeCatalog.instance.speaker(t.level, t.speaker).gender;
-    TtsService.instance.speakAs(t.es, gender: g);
-  }
+  void _say(TurnRow t) => speakSaved(t.episodeId, t.num, t.es, gender: EpisodeCatalog.instance.speaker(t.level, t.speaker).gender);
 
   @override
   Widget build(BuildContext context) {
